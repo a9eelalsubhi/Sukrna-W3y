@@ -491,6 +491,142 @@ body.portrait .roomside{display:grid;grid-template-columns:auto 1fr;column-gap:1
 body.portrait .roomfound{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
 body.portrait .roommore{grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- v4: types in depth, prediabetes, diabetic foot ---------- */
+.partners img.st{height:84px}
+body.portrait .partners img.st{height:66px}
+.dfchap{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700;background:rgba(255,93,177,.16);color:#FFC2E3}
+.dfchap .icon{width:20px;height:20px}
+/* type 1 */
+.deep{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:center;margin-top:18px}
+.deepimg{width:330px;height:330px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{display:flex;gap:14px;align-items:flex-start;padding:18px}
+.fact b{font-size:21px;display:block;margin-bottom:4px}
+.fact p{margin:0;font-size:17px;line-height:1.65;color:#C9D0EE}
+.fact.reveal:not(.shown){opacity:.12;transform:none}
+.alertf{background:linear-gradient(165deg,#4A1430,#2A0C25)}
+.alertf .hot{color:#FFB3BD;font-weight:700}
+.goodf{grid-column:span 2;background:linear-gradient(165deg,#0F4A3A,#0C1145)}
+/* type 1 day */
+.dayg{position:relative;margin-top:16px;height:190px;padding:14px 60px 14px 14px}
+.dchart{width:100%;height:100%;display:block}
+#dayLine{transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+.dlab{position:absolute;right:16px;font-size:15px;font-weight:700;color:var(--good)}
+.dlab.top{top:44px}.dlab.bot{bottom:44px}
+.dsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.dstep{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;opacity:.25;transition:.4s}
+.dstep.on{opacity:1}
+.dstep.cur{box-shadow:0 0 0 3px var(--warn) inset}
+.dstep .dt{font-size:14px;font-weight:700;color:var(--warn)}
+.dstep b{font-size:19px}
+.dstep small{font-size:15px;color:#C9D0EE;line-height:1.6}
+/* type 2 */
+.mech{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:18px}
+.mk{display:flex;gap:12px;align-items:center;padding:16px}
+.mk b{display:block;font-size:19px}
+.mk small{font-size:15px;color:#C9D0EE;line-height:1.5}
+.marr{width:30px;height:30px;color:var(--muted)}
+.ladt{font-size:23px;margin-top:22px}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px;align-items:end}
+.rung{border-radius:22px;padding:18px;background:linear-gradient(165deg,#161C63,#0C1145);display:flex;flex-direction:column;gap:6px}
+.rung:nth-child(1){min-height:170px}.rung:nth-child(2){min-height:200px}.rung:nth-child(3){min-height:230px}.rung:nth-child(4){min-height:260px}
+.rung.reveal:not(.shown){opacity:.14;transform:none}
+.rung .rn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--true);font-family:var(--serif);font-size:22px;font-weight:900}
+.rung b{font-size:21px}
+.rung small{font-size:15.5px;color:#C9D0EE;line-height:1.6}
+.goodline{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:19px;color:#BFF5DF}
+.goodline .icon{color:var(--good);flex:none}
+/* sort games */
+.tsort{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;margin-top:20px;align-items:stretch;height:560px}
+.tmid{display:flex;flex-direction:column;gap:14px;min-height:0}
+.tbin{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.tmid .tbin{flex:1}
+.bh{font-family:var(--serif);font-size:26px;font-weight:900;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.b1 .bh{color:var(--sky)}.b2 .bh{color:var(--pink2)}.b3 .bh{color:var(--warn)}
+.bl{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.srt{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);animation:pop .45s both}
+.srt.old{animation:none}
+.srt b{display:block;font-size:17px}
+.srt small{font-size:14px;color:#C9D0EE}
+.curcard{border-radius:24px;padding:22px;background:linear-gradient(150deg,#2A1240,#1B1F5E);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:200px;box-shadow:0 0 0 3px rgba(255,213,79,.6) inset}
+.curcard .cq{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.4}
+.curcard .cn{font-size:15px;color:var(--muted)}
+/* prediabetes */
+.pre{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;margin-top:20px;align-items:stretch}
+.prenums{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.pn2{padding:20px;display:flex;flex-direction:column;gap:4px}
+.pn2 small{font-size:16px;color:var(--muted)}
+.pn2 b{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--warn);direction:rtl}
+.pn2 b i{font-style:normal;font-size:26px}
+.pn2 span{font-size:15px;color:var(--muted);direction:ltr;text-align:right}
+.preq{grid-column:span 2;padding:20px;font-size:21px;line-height:1.6}
+.preq b{display:block;font-family:var(--serif);font-size:34px;color:var(--pink2)}
+.preq span{color:var(--warn);font-weight:700}
+.pn2.reveal:not(.shown),.preq.reveal:not(.shown){opacity:.14;transform:none}
+.fork{position:relative;min-height:420px;padding:10px}
+.forksvg{width:100%;height:100%;display:block}
+.fkl{position:absolute;font-size:18px;line-height:1.5}
+.fkl b{font-size:22px}
+.fkl small{display:block;font-size:15px;color:#C9D0EE}
+.fkl.you{right:4%;top:58%;color:var(--warn);font-weight:700}
+.fkl.bad{left:4%;bottom:6%;color:#FFB3BD}
+.fkl.good{left:4%;top:4%;color:#BFF5DF}
+/* diabetic foot: why */
+.dfwhy{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;margin-top:20px;align-items:start}
+.dfcauses{display:flex;flex-direction:column;gap:14px}
+.dfcause{display:flex;gap:14px;align-items:flex-start;padding:18px}
+.dfcause h3{font-family:var(--sans);font-size:22px;font-weight:700;margin-bottom:4px}
+.dfcause p{margin:0;font-size:17px;line-height:1.65;color:#C9D0EE}
+.dfcause.reveal:not(.shown){opacity:.14;transform:none}
+.dfchain{padding:22px}
+.chtitle{font-size:20px;font-weight:700;color:var(--warn);margin-bottom:12px}
+.chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chain li{display:flex;align-items:center;gap:12px;font-size:19px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);opacity:.12;transition:opacity .5s,transform .5s,background .5s}
+.chain li b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,90,110,.3);font-family:var(--serif);flex:none}
+.chain.on li{opacity:1}
+.chain.on li:nth-child(2){transition-delay:.25s}.chain.on li:nth-child(3){transition-delay:.5s}.chain.on li:nth-child(4){transition-delay:.75s}.chain.on li:nth-child(5){transition-delay:1s;background:rgba(255,90,110,.18)}
+.chain.broken li:not(:first-child){opacity:.25;text-decoration:line-through;transition-delay:0s}
+.chain.broken li:first-child{background:rgba(47,211,154,.2);box-shadow:0 0 0 2px var(--good) inset}
+.chbreak{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(47,211,154,.14);font-size:17px;line-height:1.6;opacity:0;transition:opacity .5s}
+.chbreak.on{opacity:1}
+.chbreak b{display:block;font-size:20px;color:#BFF5DF}
+.chbreak .icon{color:var(--good);flex:none}
+/* diabetic foot: touch test */
+.dftouch{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:18px;align-items:stretch}
+.feet{padding:16px;display:grid;place-items:center}
+.feet svg{width:100%;max-height:520px}
+.ftl{font-size:20px;font-weight:700;fill:#C9D0EE;text-anchor:middle}
+.tpt .tr{fill:rgba(255,213,79,0);stroke:rgba(255,213,79,0);stroke-width:4;transition:.4s}
+.tpt .td{fill:#13245A;stroke:#fff;stroke-width:3;transition:.4s}
+.tpt .tm{font-size:16px;font-weight:900;fill:#fff;text-anchor:middle}
+.tpt.cur .tr{fill:rgba(255,213,79,.25);stroke:var(--warn);animation:tpulse 1.2s ease-out infinite}
+@keyframes tpulse{from{stroke-width:14;stroke-opacity:.2}to{stroke-width:3;stroke-opacity:1}}
+.tpt.yes .td{fill:var(--good)}
+.tpt.no .td{fill:var(--bad)}
+.dfhow{display:flex;flex-direction:column;gap:14px}
+.dfsteps{padding:20px}
+.dfsteps h3{font-size:24px;margin-bottom:8px}
+.dfsteps p{display:flex;gap:12px;align-items:flex-start;margin:8px 0 0;font-size:18px;line-height:1.6}
+.dfsteps p b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--pink);flex:none}
+.dfres{border-radius:22px;padding:18px 20px;background:var(--glass);display:flex;gap:18px;align-items:center;font-size:19px;line-height:1.6;transition:.4s}
+.dfres p{margin:0}
+.dfres p b{display:block}
+.dfres.bad{background:rgba(255,90,110,.16);box-shadow:0 0 0 2px rgba(255,90,110,.6) inset}
+.dfcount{font-family:var(--serif);font-size:54px;font-weight:900;line-height:1;flex:none}
+.dfcount small{font-size:20px;color:var(--muted)}
+/* portrait */
+body.portrait .deep,body.portrait .pre,body.portrait .dfwhy,body.portrait .dftouch{grid-template-columns:1fr;gap:16px}
+body.portrait .deepimg{width:200px;height:200px;margin-inline:auto}
+body.portrait .facts{grid-template-columns:1fr}
+body.portrait .goodf{grid-column:auto}
+body.portrait .dsteps{grid-template-columns:1fr 1fr}
+body.portrait .mech{grid-template-columns:1fr}
+body.portrait .marr{transform:rotate(90deg);justify-self:center}
+body.portrait .ladder{grid-template-columns:1fr 1fr}
+body.portrait .rung{min-height:0!important}
+body.portrait .tsort{grid-template-columns:1fr 1fr;height:auto}
+body.portrait .tmid{grid-column:span 2;order:-1}
+body.portrait .fork{min-height:340px}
 </style>
 </head>
 <body>
@@ -543,6 +679,7 @@ body.portrait .roommore{grid-column:1/-1}
  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M21 7L3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
  <symbol id="i-candy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 12l-5-3v6zM16 12l5-3v6z"/></symbol>
  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18h.01"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
  <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -565,7 +702,7 @@ body.portrait .roommore{grid-column:1/-1}
 <div class="bignum" id="bignum">٠١</div>
 <header class="topbar">
   <div class="brand"><img src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"></div>
-  <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"></div>
+  <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"><span class="sep"></span><img class="st" src="assets/logos/surgery-white.png" alt="فريق الجراحة"></div>
 </header>
 
 {{SLIDES}}

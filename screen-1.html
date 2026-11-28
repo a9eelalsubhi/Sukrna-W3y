@@ -491,6 +491,142 @@ body.portrait .roomside{display:grid;grid-template-columns:auto 1fr;column-gap:1
 body.portrait .roomfound{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
 body.portrait .roommore{grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- v4: types in depth, prediabetes, diabetic foot ---------- */
+.partners img.st{height:84px}
+body.portrait .partners img.st{height:66px}
+.dfchap{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700;background:rgba(255,93,177,.16);color:#FFC2E3}
+.dfchap .icon{width:20px;height:20px}
+/* type 1 */
+.deep{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:center;margin-top:18px}
+.deepimg{width:330px;height:330px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{display:flex;gap:14px;align-items:flex-start;padding:18px}
+.fact b{font-size:21px;display:block;margin-bottom:4px}
+.fact p{margin:0;font-size:17px;line-height:1.65;color:#C9D0EE}
+.fact.reveal:not(.shown){opacity:.12;transform:none}
+.alertf{background:linear-gradient(165deg,#4A1430,#2A0C25)}
+.alertf .hot{color:#FFB3BD;font-weight:700}
+.goodf{grid-column:span 2;background:linear-gradient(165deg,#0F4A3A,#0C1145)}
+/* type 1 day */
+.dayg{position:relative;margin-top:16px;height:190px;padding:14px 60px 14px 14px}
+.dchart{width:100%;height:100%;display:block}
+#dayLine{transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+.dlab{position:absolute;right:16px;font-size:15px;font-weight:700;color:var(--good)}
+.dlab.top{top:44px}.dlab.bot{bottom:44px}
+.dsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.dstep{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;opacity:.25;transition:.4s}
+.dstep.on{opacity:1}
+.dstep.cur{box-shadow:0 0 0 3px var(--warn) inset}
+.dstep .dt{font-size:14px;font-weight:700;color:var(--warn)}
+.dstep b{font-size:19px}
+.dstep small{font-size:15px;color:#C9D0EE;line-height:1.6}
+/* type 2 */
+.mech{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:18px}
+.mk{display:flex;gap:12px;align-items:center;padding:16px}
+.mk b{display:block;font-size:19px}
+.mk small{font-size:15px;color:#C9D0EE;line-height:1.5}
+.marr{width:30px;height:30px;color:var(--muted)}
+.ladt{font-size:23px;margin-top:22px}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px;align-items:end}
+.rung{border-radius:22px;padding:18px;background:linear-gradient(165deg,#161C63,#0C1145);display:flex;flex-direction:column;gap:6px}
+.rung:nth-child(1){min-height:170px}.rung:nth-child(2){min-height:200px}.rung:nth-child(3){min-height:230px}.rung:nth-child(4){min-height:260px}
+.rung.reveal:not(.shown){opacity:.14;transform:none}
+.rung .rn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--true);font-family:var(--serif);font-size:22px;font-weight:900}
+.rung b{font-size:21px}
+.rung small{font-size:15.5px;color:#C9D0EE;line-height:1.6}
+.goodline{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:19px;color:#BFF5DF}
+.goodline .icon{color:var(--good);flex:none}
+/* sort games */
+.tsort{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;margin-top:20px;align-items:stretch;height:560px}
+.tmid{display:flex;flex-direction:column;gap:14px;min-height:0}
+.tbin{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.tmid .tbin{flex:1}
+.bh{font-family:var(--serif);font-size:26px;font-weight:900;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.b1 .bh{color:var(--sky)}.b2 .bh{color:var(--pink2)}.b3 .bh{color:var(--warn)}
+.bl{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.srt{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);animation:pop .45s both}
+.srt.old{animation:none}
+.srt b{display:block;font-size:17px}
+.srt small{font-size:14px;color:#C9D0EE}
+.curcard{border-radius:24px;padding:22px;background:linear-gradient(150deg,#2A1240,#1B1F5E);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:200px;box-shadow:0 0 0 3px rgba(255,213,79,.6) inset}
+.curcard .cq{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.4}
+.curcard .cn{font-size:15px;color:var(--muted)}
+/* prediabetes */
+.pre{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;margin-top:20px;align-items:stretch}
+.prenums{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.pn2{padding:20px;display:flex;flex-direction:column;gap:4px}
+.pn2 small{font-size:16px;color:var(--muted)}
+.pn2 b{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--warn);direction:rtl}
+.pn2 b i{font-style:normal;font-size:26px}
+.pn2 span{font-size:15px;color:var(--muted);direction:ltr;text-align:right}
+.preq{grid-column:span 2;padding:20px;font-size:21px;line-height:1.6}
+.preq b{display:block;font-family:var(--serif);font-size:34px;color:var(--pink2)}
+.preq span{color:var(--warn);font-weight:700}
+.pn2.reveal:not(.shown),.preq.reveal:not(.shown){opacity:.14;transform:none}
+.fork{position:relative;min-height:420px;padding:10px}
+.forksvg{width:100%;height:100%;display:block}
+.fkl{position:absolute;font-size:18px;line-height:1.5}
+.fkl b{font-size:22px}
+.fkl small{display:block;font-size:15px;color:#C9D0EE}
+.fkl.you{right:4%;top:58%;color:var(--warn);font-weight:700}
+.fkl.bad{left:4%;bottom:6%;color:#FFB3BD}
+.fkl.good{left:4%;top:4%;color:#BFF5DF}
+/* diabetic foot: why */
+.dfwhy{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;margin-top:20px;align-items:start}
+.dfcauses{display:flex;flex-direction:column;gap:14px}
+.dfcause{display:flex;gap:14px;align-items:flex-start;padding:18px}
+.dfcause h3{font-family:var(--sans);font-size:22px;font-weight:700;margin-bottom:4px}
+.dfcause p{margin:0;font-size:17px;line-height:1.65;color:#C9D0EE}
+.dfcause.reveal:not(.shown){opacity:.14;transform:none}
+.dfchain{padding:22px}
+.chtitle{font-size:20px;font-weight:700;color:var(--warn);margin-bottom:12px}
+.chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chain li{display:flex;align-items:center;gap:12px;font-size:19px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);opacity:.12;transition:opacity .5s,transform .5s,background .5s}
+.chain li b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,90,110,.3);font-family:var(--serif);flex:none}
+.chain.on li{opacity:1}
+.chain.on li:nth-child(2){transition-delay:.25s}.chain.on li:nth-child(3){transition-delay:.5s}.chain.on li:nth-child(4){transition-delay:.75s}.chain.on li:nth-child(5){transition-delay:1s;background:rgba(255,90,110,.18)}
+.chain.broken li:not(:first-child){opacity:.25;text-decoration:line-through;transition-delay:0s}
+.chain.broken li:first-child{background:rgba(47,211,154,.2);box-shadow:0 0 0 2px var(--good) inset}
+.chbreak{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(47,211,154,.14);font-size:17px;line-height:1.6;opacity:0;transition:opacity .5s}
+.chbreak.on{opacity:1}
+.chbreak b{display:block;font-size:20px;color:#BFF5DF}
+.chbreak .icon{color:var(--good);flex:none}
+/* diabetic foot: touch test */
+.dftouch{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:18px;align-items:stretch}
+.feet{padding:16px;display:grid;place-items:center}
+.feet svg{width:100%;max-height:520px}
+.ftl{font-size:20px;font-weight:700;fill:#C9D0EE;text-anchor:middle}
+.tpt .tr{fill:rgba(255,213,79,0);stroke:rgba(255,213,79,0);stroke-width:4;transition:.4s}
+.tpt .td{fill:#13245A;stroke:#fff;stroke-width:3;transition:.4s}
+.tpt .tm{font-size:16px;font-weight:900;fill:#fff;text-anchor:middle}
+.tpt.cur .tr{fill:rgba(255,213,79,.25);stroke:var(--warn);animation:tpulse 1.2s ease-out infinite}
+@keyframes tpulse{from{stroke-width:14;stroke-opacity:.2}to{stroke-width:3;stroke-opacity:1}}
+.tpt.yes .td{fill:var(--good)}
+.tpt.no .td{fill:var(--bad)}
+.dfhow{display:flex;flex-direction:column;gap:14px}
+.dfsteps{padding:20px}
+.dfsteps h3{font-size:24px;margin-bottom:8px}
+.dfsteps p{display:flex;gap:12px;align-items:flex-start;margin:8px 0 0;font-size:18px;line-height:1.6}
+.dfsteps p b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--pink);flex:none}
+.dfres{border-radius:22px;padding:18px 20px;background:var(--glass);display:flex;gap:18px;align-items:center;font-size:19px;line-height:1.6;transition:.4s}
+.dfres p{margin:0}
+.dfres p b{display:block}
+.dfres.bad{background:rgba(255,90,110,.16);box-shadow:0 0 0 2px rgba(255,90,110,.6) inset}
+.dfcount{font-family:var(--serif);font-size:54px;font-weight:900;line-height:1;flex:none}
+.dfcount small{font-size:20px;color:var(--muted)}
+/* portrait */
+body.portrait .deep,body.portrait .pre,body.portrait .dfwhy,body.portrait .dftouch{grid-template-columns:1fr;gap:16px}
+body.portrait .deepimg{width:200px;height:200px;margin-inline:auto}
+body.portrait .facts{grid-template-columns:1fr}
+body.portrait .goodf{grid-column:auto}
+body.portrait .dsteps{grid-template-columns:1fr 1fr}
+body.portrait .mech{grid-template-columns:1fr}
+body.portrait .marr{transform:rotate(90deg);justify-self:center}
+body.portrait .ladder{grid-template-columns:1fr 1fr}
+body.portrait .rung{min-height:0!important}
+body.portrait .tsort{grid-template-columns:1fr 1fr;height:auto}
+body.portrait .tmid{grid-column:span 2;order:-1}
+body.portrait .fork{min-height:340px}
 </style>
 </head>
 <body>
@@ -543,6 +679,7 @@ body.portrait .roommore{grid-column:1/-1}
  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M21 7L3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
  <symbol id="i-candy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 12l-5-3v6zM16 12l5-3v6z"/></symbol>
  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18h.01"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
  <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -565,11 +702,11 @@ body.portrait .roommore{grid-column:1/-1}
 <div class="bignum" id="bignum">٠١</div>
 <header class="topbar">
   <div class="brand"><img src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"></div>
-  <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"></div>
+  <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"><span class="sep"></span><img class="st" src="assets/logos/surgery-white.png" alt="فريق الجراحة"></div>
 </header>
 
 <!-- 0 COVER -->
-<section class="slide coverslide" data-title="البداية">
+<section data-orig="0" class="slide coverslide" data-title="البداية">
   <div class="hero">
     <div class="herologo"><svg id="coverLogo" viewBox="28 50 520 330" role="img" aria-label="شعار سكّرنا وعي">
 <defs><mask id="cvM" maskUnits="userSpaceOnUse" x="-100" y="-100" width="800" height="600"><rect x="-100" y="-100" width="800" height="600" fill="#fff"/>
@@ -589,7 +726,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 1 NUMBERS -->
-<section class="slide" data-title="خمّن الرقم" data-steps="3">
+<section data-orig="1" class="slide" data-title="خمّن الرقم" data-steps="3">
   <h2>كم شخص يعيش مع <em>السكري</em>؟</h2>
   <p class="lead">قبل كل كشف: كل واحد يخمّن بصوت عالي، والأقرب يكسب.</p>
   <div class="statsrow">
@@ -613,7 +750,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 2 INSULIN KEY -->
-<section class="slide" data-title="الإنسولين: المفتاح" data-steps="2">
+<section data-orig="2" class="slide" data-title="الإنسولين: المفتاح" data-steps="2">
   <div class="cols" style="grid-template-columns:.85fr 1.15fr">
     <div>
       <h2>الإنسولين هو <em>المفتاح</em></h2>
@@ -631,7 +768,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 3 WHO AM I -->
-<section class="slide" data-title="من أنا؟" data-steps="3">
+<section data-orig="3" class="slide" data-title="من أنا؟" data-steps="3">
   <h2>ثلاث شخصيات… <em>خمّنوا نوع السكري</em></h2>
   <div class="whos">
     <div class="who panel" data-reveal-step="1">
@@ -656,8 +793,82 @@ body.portrait .roommore{grid-column:1/-1}
   <template class="note">اقرأ أدلة الشخصية الأولى واطلب التخمين، ثم «التالي» يكشف. كرر مع الثانية والثالثة. أكّد أن النوع الأول ليس بسبب الأكل أو السمنة.</template>
 </section>
 
+<!-- T1 DEEP -->
+<section class="slide" id="t1Deep" data-title="النوع الأول عن قرب" data-steps="4">
+  <h2>النوع الأول <em>عن قرب</em></h2>
+  <div class="deep">
+    <img class="photo soft deepimg" src="assets/img/type1-child.webp" alt="طفل يحمل قلم إنسولين">
+    <div class="facts">
+      <div class="fact panel reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>السبب: مناعة ذاتية</b><p>الجهاز المناعي يهاجم خلايا بيتا في البنكرياس، فيتوقف إنتاج الإنسولين. ليس سببه الأكل ولا السمنة.</p></div></div>
+      <div class="fact panel reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-family"/></svg></span><div><b>من يصاب؟</b><p>يظهر في أي عمر، وأشيع عند الأطفال والمراهقين والشباب. يمثل نحو ٥–١٠٪ من حالات السكري.</p></div></div>
+      <div class="fact panel reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-hourglass"/></svg></span><div><b>أعراضه سريعة</b><p>خلال أيام أو أسابيع: عطش شديد، كثرة تبول، نزول وزن، تعب.</p></div></div>
+      <div class="fact panel alertf reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>إذا تأخر التشخيص: الحماض الكيتوني</b><p>غثيان وترجيع، ألم بطن، نفَس برائحة فواكه، تنفس سريع ونعاس. <span class="hot">هذي طوارئ</span>.</p></div></div>
+      <div class="fact panel goodf reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-syringe"/></svg></span><div><b>العلاج: الإنسولين مدى الحياة</b><p>بالقلم أو المضخة. لا توجد حاليًا طريقة مثبتة لمنعه، لكن مع العلاج يعيش حياة طبيعية.</p></div></div>
+    </div>
+  </div>
+  <template class="note">«التالي» يكشف: السبب، ثم من يصاب، ثم الأعراض وعلامات الحماض الكيتوني، ثم العلاج. أكّد: النوع الأول ليس بسبب الحلويات، والحماض الكيتوني حالة طوارئ تحتاج المستشفى فورًا. المصدر: CDC وADA.</template>
+</section>
+
+<!-- T1 DAY -->
+<section class="slide" id="t1Day" data-title="يوم مع النوع الأول" data-steps="5">
+  <h2>يوم كامل مع <em>النوع الأول</em></h2>
+  <p class="lead">الهدف: يبقى السكر أغلب اليوم بين <b style="color:#fff">٧٠ و١٨٠</b> ملجم/دسل.</p>
+  <div class="dayg panel">
+    <svg viewBox="0 0 1400 300" preserveAspectRatio="none" class="dchart">
+      <rect x="0" y="78" width="1400" height="144" fill="rgba(47,211,154,.10)"/>
+      <line x1="0" y1="78" x2="1400" y2="78" stroke="rgba(47,211,154,.6)" stroke-dasharray="6 8"/><line x1="0" y1="222" x2="1400" y2="222" stroke="rgba(47,211,154,.6)" stroke-dasharray="6 8"/>
+      <path id="dayLine" transform="translate(1400 0) scale(-1 1)" d="M0 170 C80 168 120 160 200 150 S300 90 360 110 S470 175 560 165 S640 120 700 140 S800 210 860 190 S960 120 1020 128 S1140 170 1200 160 S1340 150 1400 152" fill="none" stroke="#FF5DB1" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"/>
+    </svg>
+    <div class="dlab top">١٨٠</div><div class="dlab bot">٧٠</div>
+  </div>
+  <div class="dsteps" id="dSteps">
+    <div class="dstep panel"><span class="dt">٧ صباحًا</span><span class="ibox"><svg class="icon"><use href="#i-sensor"/></svg></span><b>يقيس السكر</b><small>بالجهاز أو بحسّاس مستمر على الذراع</small></div>
+    <div class="dstep panel"><span class="dt">الفطور</span><span class="ibox"><svg class="icon"><use href="#i-plate"/></svg></span><b>يحسب الكربوهيدرات</b><small>ويأخذ إنسولين سريع المفعول قبل الأكل</small></div>
+    <div class="dstep panel"><span class="dt">المدرسة والرياضة</span><span class="ibox"><svg class="icon"><use href="#i-walk"/></svg></span><b>يقيس قبل الرياضة وبعدها</b><small>ومعه سكر سريع في الشنطة للطوارئ</small></div>
+    <div class="dstep panel"><span class="dt">الغداء والعشاء</span><span class="ibox"><svg class="icon"><use href="#i-syringe"/></svg></span><b>إنسولين مع كل وجبة</b><small>والجرعة حسب الوجبة وقراءة السكر</small></div>
+    <div class="dstep panel"><span class="dt">قبل النوم</span><span class="ibox"><svg class="icon"><use href="#i-moon"/></svg></span><b>الإنسولين القاعدي</b><small>طويل المفعول مرة يوميًا، أو المضخة تعطيه طول اليوم</small></div>
+  </div>
+  <template class="note">كل «التالي» يتقدم بالخط البياني خلال اليوم ويكشف خطوة. الفكرة: مريض النوع الأول يعوّض الإنسولين بنفسه، بجرعة قاعدية طول اليوم وجرعة مع كل وجبة، ويقيس باستمرار. المنطقة الخضراء ٧٠–١٨٠ هي الهدف المعتمد لأجهزة القياس المستمر (ADA).</template>
+</section>
+
+<!-- T2 DEEP -->
+<section class="slide" id="t2Deep" data-title="النوع الثاني عن قرب" data-steps="4">
+  <h2>النوع الثاني <em>عن قرب</em></h2>
+  <div class="mech">
+    <div class="mk panel"><span class="ibox"><svg class="icon"><use href="#i-key"/></svg></span><div><b>١. الخلايا تقاوم الإنسولين</b><small>المفتاح موجود، لكن الباب ما ينفتح بسهولة</small></div></div>
+    <svg class="marr icon"><use href="#i-prev"/></svg>
+    <div class="mk panel"><span class="ibox"><svg class="icon"><use href="#i-pump"/></svg></span><div><b>٢. البنكرياس يعوّض</b><small>يفرز إنسولين أكثر لسنوات، والسكر يبدو طبيعي</small></div></div>
+    <svg class="marr icon"><use href="#i-prev"/></svg>
+    <div class="mk panel"><span class="ibox"><svg class="icon"><use href="#i-battery"/></svg></span><div><b>٣. مع الوقت يتعب</b><small>ما يكفي الإنسولين، فيرتفع السكر</small></div></div>
+  </div>
+  <h3 class="ladt">درجات العلاج، يحددها الطبيب لكل شخص:</h3>
+  <div class="ladder">
+    <div class="rung reveal" data-step="1"><span class="rn">١</span><b>نمط الحياة</b><small>أكل صحي، ١٥٠ دقيقة نشاط أسبوعيًا، ونزول ٥–١٠٪ من الوزن. أساس كل علاج</small></div>
+    <div class="rung reveal" data-step="2"><span class="rn">٢</span><b>الحبوب</b><small>غالبًا الميتفورمين أولًا، وأدوية أخرى حسب حالة القلب والكلى</small></div>
+    <div class="rung reveal" data-step="3"><span class="rn">٣</span><b>إبر غير الإنسولين</b><small>مثل أدوية GLP-1 الأسبوعية، تخفض السكر وتساعد في الوزن</small></div>
+    <div class="rung reveal" data-step="4"><span class="rn">٤</span><b>الإنسولين عند الحاجة</b><small>ليس فشلًا ولا يعني الخطر؛ المرض يتطور مع السنين</small></div>
+  </div>
+  <p class="goodline reveal" data-step="4"><svg class="icon"><use href="#i-check"/></svg>ومع نزول وزن كبير، يرجع سكر بعض المرضى للطبيعي بدون أدوية (هدأة)، مع استمرار المتابعة.</p>
+  <template class="note">أولًا الآلية: مقاومة الإنسولين، ثم البنكرياس يعوّض، ثم يتعب. بعدها «التالي» يكشف درجات العلاج واحدة واحدة. ركّز: الإنسولين في النوع الثاني ليس عقابًا ولا فشلًا، ونزول الوزن قد يوصل للهدأة عند بعض المرضى. المصدر: ADA Standards of Care.</template>
+</section>
+
+<!-- TYPE SORT -->
+<section class="slide" id="typeSort" data-title="لمين هذي الصفة؟" data-steps="8">
+  <h2>لمين هذي الصفة؟ <em>الأول، الثاني، أو الاثنين</em></h2>
+  <div class="tsort">
+    <div class="tbin panel b1"><div class="bh">النوع الأول</div><div class="bl" id="tsT1"></div></div>
+    <div class="tmid">
+      <div class="curcard" id="tsCur"></div>
+      <div class="tbin panel b3"><div class="bh">الاثنين</div><div class="bl" id="tsBoth"></div></div>
+    </div>
+    <div class="tbin panel b2"><div class="bh">النوع الثاني</div><div class="bl" id="tsT2"></div></div>
+  </div>
+  <template class="note">الصفة في النص هي الحالية: الحضور يأشرون يمين للأول، يسار للثاني، أو فوق للاثنين. «التالي» يرسلها لمكانها الصحيح مع السبب.</template>
+</section>
+
+
 <!-- 4 RISK -->
-<section class="slide" data-title="ارفع يدك" data-steps="5">
+<section data-orig="4" class="slide" data-title="ارفع يدك" data-steps="5">
   <h2>متى لازم <em>تفحص السكر</em>؟</h2>
   <p class="lead">من عمر ٣٥ سنة حتى بدون أعراض، وقبلها إذا عندك أحد عوامل الخطر. <b style="color:#fff">ارفع يدك إذا ينطبق عليك أي عامل:</b></p>
   <div class="risk">
@@ -680,7 +891,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 5 SIGNS: the room -->
-<section class="slide" data-title="اكتشف العلامات" data-steps="7">
+<section data-orig="5" class="slide" data-title="اكتشف العلامات" data-steps="7">
   <h2>في هذي الغرفة <em>٧ علامات</em> للسكري… من يلقاها؟</h2>
   <div class="roomwrap">
     <div class="scene3d" id="scene3d" data-holes="[255,560,125],[1250,250,190],[960,245,115],[830,722,80],[1385,700,230],[650,200,95],[690,905,170]">
@@ -705,7 +916,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 6 NUMBERS -->
-<section class="slide" data-title="اقرأ الجهاز" data-steps="8">
+<section data-orig="6" class="slide" data-title="اقرأ الجهاز" data-steps="8">
   <h2>طبيعي؟ ما قبل السكري؟ <em>أو سكري؟</em></h2>
   <div class="gm">
     <div style="padding-top:6px"><div class="device"><div class="screen"><div class="val" id="gVal">--</div><div class="u" id="gUnit">mg/dL</div><div class="tag" id="gTag">جاهز</div></div><div class="btns"><i></i><i></i></div><div class="strip"></div></div></div>
@@ -720,8 +931,33 @@ body.portrait .roommore{grid-column:1/-1}
   <template class="note">كل قراءة تظهر أولًا بدون تصنيف: اطلب من الحضور التصويت بالأيدي (طبيعي، ما قبل السكري، سكري)، ثم «التالي» يكشف. ما قبل السكري فرصة ذهبية: تعديل نمط الحياة قد يرجّع السكر للطبيعي.</template>
 </section>
 
+<!-- PREDIABETES -->
+<section class="slide" id="preDm" data-title="ما قبل السكري" data-steps="3">
+  <h2>ما قبل السكري: <em>الإنذار المبكر</em></h2>
+  <div class="pre">
+    <div class="prenums">
+      <div class="pn2 panel reveal" data-step="1"><small>السكر الصائم</small><b>١٠٠–١٢٥</b><span>ملجم/دسل</span></div>
+      <div class="pn2 panel reveal" data-step="1"><small>السكر التراكمي</small><b>٥٫٧–٦٫٤<i>٪</i></b><span>HbA1c</span></div>
+      <div class="preq panel reveal" data-step="2"><b>أكثر من ٨ من كل ١٠</b>عندهم ما قبل السكري… <span>وما يدرون</span></div>
+    </div>
+    <div class="fork panel">
+      <svg viewBox="0 0 700 380" class="forksvg">
+        <path d="M660 190 H430" stroke="rgba(255,255,255,.25)" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <path id="fkBad" d="M430 190 C330 190 300 300 60 300" stroke="#FF5A6E" stroke-width="16" stroke-linecap="round" fill="none" opacity=".25"/>
+        <path id="fkGood" d="M430 190 C330 190 300 80 60 80" stroke="#2FD39A" stroke-width="16" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="0 1" style="transition:stroke-dasharray 1.2s"/>
+        <circle cx="660" cy="190" r="22" fill="#FFD54F"/>
+      </svg>
+      <div class="fkl you">أنت هنا</div>
+      <div class="fkl bad">بدون تغيير<br><b>غالبًا يتطور للنوع الثاني</b></div>
+      <div class="fkl good reveal" data-step="3">مع تغيير نمط الحياة<br><b>الخطر يقل ٥٨٪</b><small>نزول ٧٪ من الوزن + ١٥٠ دقيقة نشاط أسبوعيًا</small></div>
+    </div>
+  </div>
+  <template class="note">ما قبل السكري: السكر أعلى من الطبيعي لكن أقل من حد السكري. «التالي» يكشف الأرقام، ثم إن أغلبهم ما يدرون (CDC)، ثم الطريقين. في دراسة برنامج الوقاية من السكري (DPP)، نزول ٧٪ من الوزن مع ١٥٠ دقيقة نشاط أسبوعيًا خفّض خطر التحول للنوع الثاني ٥٨٪.</template>
+</section>
+
+
 <!-- 7 EMERGENCY -->
-<section class="slide" data-title="أنت المسعف" data-steps="4">
+<section data-orig="7" class="slide" data-title="أنت المسعف" data-steps="4">
   <h2>هبوط السكر: <em>ماذا تفعل؟</em></h2>
   <div class="em">
     <div class="story panel">
@@ -754,7 +990,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 8 COMPLICATIONS -->
-<section class="slide" data-title="المضاعفات" data-steps="6">
+<section data-orig="8" class="slide" data-title="المضاعفات" data-steps="6">
   <h2>السكري يمسّ <em>الجسم كله</em></h2>
   <div class="body">
     <div class="bodyfig"><svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة الجسم ومضاعفات السكري">
@@ -796,15 +1032,73 @@ body.portrait .roommore{grid-column:1/-1}
   <template class="note">كل «التالي» يبرز عضوًا. السبب: ارتفاع السكر لفترات طويلة يتلف الأوعية الدموية والأعصاب. ضبط السكر والفحوصات الدورية تمنع أغلبها أو تكشفها مبكرًا.</template>
 </section>
 
+<!-- 13 DIABETIC FOOT: why -->
+<section class="slide" id="dfWhy" data-title="القدم السكري" data-steps="5">
+  <span class="dfchap"><svg class="icon"><use href="#i-foot"/></svg>ملف القدم السكري · فريق الجراحة</span>
+  <h2>ليش السكري <em>يضرب القدم</em> بالذات؟</h2>
+  <div class="dfwhy">
+    <div class="dfcauses">
+      <div class="dfcause panel reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-nerve"/></svg></span><div><h3>الأعصاب</h3><p>ارتفاع السكر يتلف الأعصاب، فتفقد القدم إحساسها ويمرّ الجرح بلا ألم</p></div></div>
+      <div class="dfcause panel reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-heart"/></svg></span><div><h3>الدورة الدموية</h3><p>تضيق الشرايين فيقلّ الدم الواصل للقدم، ويتأخر التئام الجروح</p></div></div>
+      <div class="dfcause panel reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-shield"/></svg></span><div><h3>المناعة</h3><p>السكر العالي يضعف مقاومة الجسم، فيتحول الجرح البسيط إلى التهاب</p></div></div>
+    </div>
+    <div class="dfchain panel">
+      <div class="chtitle">كيف تبدأ القصة؟</div>
+      <ol class="chain" id="dfChain">
+        <li><b>١</b>حصاة صغيرة داخل الحذاء</li>
+        <li><b>٢</b>ما يحسّ فيها بسبب ضعف الأعصاب</li>
+        <li><b>٣</b>تصير فقاعة ثم جرح</li>
+        <li><b>٤</b>الجرح ما يلتئم ويلتهب</li>
+        <li><b>٥</b>غرغرينا وقد تصل للبتر</li>
+      </ol>
+      <div class="chbreak" id="dfBreak"><svg class="icon"><use href="#i-check"/></svg><div><b>اكسر السلسلة من أول حلقة</b>افحص قدمك وحذاءك كل يوم، وأي جرح يروح للطبيب مبكرًا</div></div>
+    </div>
+  </div>
+  <template class="note">ثلاثة أسباب تجتمع: ضعف الإحساس، وضعف الدورة الدموية، وضعف المناعة. «التالي» يكشف كل سبب، ثم سلسلة الأحداث من حصاة صغيرة إلى البتر، وآخر خطوة توضّح أن كسر السلسلة يبدأ من الفحص اليومي.</template>
+</section>
+<!-- 14 DIABETIC FOOT: Ipswich touch test -->
+<section class="slide" id="dfTouch" data-title="اختبار اللمس" data-steps="7">
+  <h2>اختبار <em>اللمسة الخفيفة</em>: ٦ لمسات في ١٠ ثوانٍ</h2>
+  <div class="dftouch">
+    <div class="feet panel">
+      <svg viewBox="0 0 560 470" id="dfFeet" aria-label="رسم للقدمين مع نقاط اللمس على الإصبع الكبير والثالث والخامس">
+        <defs><linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C9A5"/><stop offset="1" stop-color="#E2AD86"/></linearGradient>
+          <g id="footShape"><path d="M44 128C34 205 42 285 62 342C77 402 112 440 152 436C197 431 214 390 209 336C204 276 228 206 234 146C238 118 214 110 192 113C152 112 112 114 82 114C62 114 48 116 44 128Z" fill="url(#skinG)"/>
+            <ellipse cx="72" cy="74" rx="31" ry="41" fill="url(#skinG)"/><ellipse cx="124" cy="56" rx="19" ry="27" fill="url(#skinG)"/><ellipse cx="162" cy="66" rx="17" ry="24" fill="url(#skinG)"/><ellipse cx="194" cy="86" rx="15" ry="21" fill="url(#skinG)"/><ellipse cx="220" cy="114" rx="13" ry="18" fill="url(#skinG)"/>
+            <path d="M58 52q14-10 28 0M110 40q12-7 26 0M150 50q11-6 24 0M182 72q10-5 22 0M209 101q9-5 20 0" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g></defs>
+        <g transform="translate(300 0)"><use href="#footShape"/></g>
+        <g transform="translate(260 0) scale(-1 1)"><use href="#footShape"/></g>
+        <text x="420" y="466" class="ftl">القدم اليمنى</text><text x="140" y="466" class="ftl">القدم اليسرى</text>
+        <g id="dfPts"></g>
+      </svg>
+    </div>
+    <div class="dfhow">
+      <div class="dfsteps panel">
+        <h3>كيف نسويه؟</h3>
+        <p><b>١</b>الشخص يتمدد ويغمض عيونه</p>
+        <p><b>٢</b>المس رأس الإصبع بطرف السبابة لمسة خفيفة ١–٢ ثانية، بلا ضغط ولا نقر</p>
+        <p><b>٣</b>يقول «نعم» كل ما حسّ باللمسة</p>
+        <p><b>٤</b>الترتيب: الإصبع الكبير ثم الثالث ثم الخامس، للقدمين</p>
+      </div>
+      <div class="dfres" id="dfRes">
+        <div class="dfcount"><span id="dfFelt">٠</span><small>/٦ لمسات</small></div>
+        <p id="dfResT">نبدأ بالإصبع الكبير في القدم اليمنى…</p>
+      </div>
+    </div>
+  </div>
+  <template class="note">اختبار إبسويتش للّمس الخفيف، يسويه أحد من الأهل في البيت. كل «التالي» يضيء نقطة: هنا نفترض أن الشخص ما حسّ بلمستين. في النهاية: إذا ما حسّ بلمستين أو أكثر من الست، فهذي علامة ضعف إحساس وتحتاج مراجعة الطبيب لفحص الأعصاب بالشعيرة. الاختبار لا يغني عن فحص الطبيب السنوي.</template>
+</section>
+
+
 <!-- 9 MYTHS -->
-<section class="slide" data-title="صح أم خطأ" data-steps="8">
+<section data-orig="9" class="slide" data-title="صح أم خطأ" data-steps="8">
   <h2>صوّتوا بأيديكم… <em>ثم نقلب البطاقة</em></h2>
   <div class="myths" id="myths"></div>
   <template class="note">البطاقة المضيئة هي الحالية: اقرأها، واطلب رفع اليد لمن يراها صحيحة ثم لمن يراها خاطئة، و«التالي» يقلبها. ركّز على: الأنسولين لا يسبب الإدمان، والأعشاب ليست علاجًا.</template>
 </section>
 
 <!-- 10 LIVING -->
-<section class="slide" data-title="رمضان والحج والسفر" data-steps="8">
+<section data-orig="10" class="slide" data-title="رمضان والحج والسفر" data-steps="8">
   <h2>مريض السكري في <em>رمضان والحج والسفر</em></h2>
   <div class="living">
     <div class="livecol">
@@ -822,7 +1116,7 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 11 PREVENTION -->
-<section class="slide" data-title="الوقاية" data-steps="5">
+<section data-orig="11" class="slide" data-title="الوقاية" data-steps="5">
   <h2>٥ خطوات <em>تحميك</em></h2>
   <div class="path">
     <svg class="road" viewBox="0 0 1470 330" preserveAspectRatio="none"><path d="M1420 250 C1250 250 1230 90 1060 90 S840 250 700 250 S480 90 330 90 S120 250 40 250" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/><path id="roadDone" d="M1420 250 C1250 250 1230 90 1060 90 S840 250 700 250 S480 90 330 90 S120 250 40 250" fill="none" stroke="#FF5DB1" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" style="transition:stroke-dasharray .9s"/></svg>
@@ -845,12 +1139,12 @@ body.portrait .roommore{grid-column:1/-1}
 </section>
 
 <!-- 12 END -->
-<section class="slide" data-title="شكرًا لكم">
+<section data-orig="12" class="slide" data-title="شكرًا لكم">
   <div class="end">
     <div>
       <h2 style="font-size:76px">صحتك تبدأ <em>بخطوة</em></h2>
       <p class="lead">افحص سكرك، تحرّك كل يوم، وشارك اللي تعلمته مع أهلك.</p>
-      <div class="sources">المصادر: وزارة الصحة السعودية (moh.gov.sa) · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الجمعية الأمريكية للسكري (ADA).</div>
+      <div class="sources">المصادر: وزارة الصحة السعودية (moh.gov.sa) · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الاتحاد الدولي للسكري (IDF) · الفريق الدولي للقدم السكري (IWGDF) · برنامج الوقاية من السكري (DPP) · الجمعية الأمريكية للسكري (ADA).</div>
       <div class="restartnote"><svg class="icon"><use href="#i-restart"/></svg>«التالي» هنا يعيد العرض من البداية</div>
     </div>
     <div class="endimg"><img class="photo soft" src="assets/img/family.webp" alt="عائلة سعودية"></div>
@@ -879,7 +1173,7 @@ body.portrait .roommore{grid-column:1/-1}
 
 <script src="assets/js/gsap.min.js"></script>
 <script>
-window.SLIDE_SEQ=[0, 1, 2, 3, 4, 5, 6];
+window.SLIDE_SEQ=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const PANC_OUT="M52 170 A18.4 18.4 0 0 1 58 140 A18.7 18.7 0 0 1 78 116 A17.2 17.2 0 0 1 104 104 A16.8 16.8 0 0 1 132 104 A16.8 16.8 0 0 1 160 104 A17.0 17.0 0 0 1 188 100 A17.2 17.2 0 0 1 216 94 A17.2 17.2 0 0 1 244 88 A17.2 17.2 0 0 1 272 82 A17.1 17.1 0 0 1 300 77 A17.1 17.1 0 0 1 328 72 A17.1 17.1 0 0 1 356 67 A15.7 15.7 0 0 1 382 64 A13.3 13.3 0 0 1 404 66 C416 68 420 80 410 88 C384 96 352 106 320 118 C280 132 250 150 232 176 C214 204 210 240 180 256 C150 272 100 262 78 240 C58 220 50 196 52 170 Z", PANC_DUO="M122 74 C60 74 20 128 22 190 C24 252 70 292 142 290 C182 289 208 276 222 258";
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
@@ -913,6 +1207,7 @@ let cur = SEQ[0], step = 0;
 const prog = $('#progress');
 SEQ.forEach(() => { prog.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>'); });
 const hooks = {};
+const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide number -> current index */
 const stepsOf = i => +(slides[i].dataset.steps || 0);
 function applySteps() {
   $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
@@ -1003,7 +1298,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
       .to(dm, { strokeWidth: 18, duration: .3, ease: 'power2.out' }, 'drop+=.5')
       .to(tag, { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, 'drop+=.9');
   }
-  hooks[0] = {
+  hooks[K(0)] = {
     enter() { build(); if (reduce) intro.progress(1); },
     leave() { intro && intro.kill(); loop && loop.kill(); gsap.set(svg, { y: 0 }); }
   };
@@ -1018,7 +1313,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
     card.classList.remove('hidden'); lbl.textContent = lbl.dataset.text; const t0 = performance.now();
     (function loop(n) { const p = clamp((n - t0) / 1400); num.innerHTML = `${(target * ease(p)).toFixed(dec)}<small>${suf}</small>`; if (p < 1) requestAnimationFrame(loop); })(t0);
   }
-  hooks[1] = { step(s) { cards.forEach(c => { const k = +c.dataset.revealStep;
+  hooks[K(1)] = { step(s) { cards.forEach(c => { const k = +c.dataset.revealStep;
     if (k <= s && c.classList.contains('hidden')) countUp(c);
     if (k > s) { c.classList.add('hidden'); $('.num', c).textContent = '؟'; $('.lbl', c).textContent = $('.lbl', c).dataset.q; } }); } };
 })();
@@ -1085,7 +1380,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
     energy.textContent = 'طاقة: ' + ar(en); cellC.setAttribute('fill', `rgba(79,179,255,${.08 + Math.min(.3, en * .01)})`);
     raf = requestAnimationFrame(tick);
   }
-  hooks[2] = {
+  hooks[K(2)] = {
     enter() { setMode('normal'); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); },
     leave() { cancelAnimationFrame(raf); },
     step(s) { const m = ['normal', 't1', 't2'][s]; if (m !== mode) setMode(m); }
@@ -1093,10 +1388,10 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
 })();
 
 /* ---------- 4 risk ---------- */
-hooks[4] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; } };
+hooks[K(4)] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; } };
 
 /* ---------- 3 who am I ---------- */
-hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dataset.revealStep <= s)); } };
+hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dataset.revealStep <= s)); } };
 
 /* ---------- 5 the room: spotlight one sign per Next ---------- */
 (function room() {
@@ -1113,7 +1408,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
       if (p < 1) raf = requestAnimationFrame(loop); })(t0);
     dim.style.transition = 'opacity .5s'; dim.setAttribute('opacity', show ? 1 : 0); ring.setAttribute('opacity', show ? 1 : 0);
   }
-  hooks[5] = {
+  hooks[K(5)] = {
     step(s) {
       $$('.pin', sc).forEach(p => { const i = +p.dataset.i; p.classList.toggle('found', i < s); p.classList.toggle('cur', i === s - 1); });
       $('#huntN').textContent = ar(s);
@@ -1154,7 +1449,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
     mk.style.display = 'block'; mk.style.left = `${(v - c.min) / (c.max - c.min) * 100}%`;
   }
   function reset() { draw('fast'); $('#gVal').textContent = '--'; $('#gTag').textContent = 'جاهز'; $('#gVerdict').innerHTML = 'نبدأ بأول قراءة…'; $('#gVerdict').style.cssText = 'background:rgba(255,255,255,.06)'; $('#gMark').style.display = 'none'; $('#gRound').innerHTML = ''; }
-  hooks[6] = { enter: reset, step(s) { if (s === 0) return reset(); setRound(Math.floor((s - 1) / 2), (s - 1) % 2 === 1); } };
+  hooks[K(6)] = { enter: reset, step(s) { if (s === 0) return reset(); setRound(Math.floor((s - 1) / 2), (s - 1) % 2 === 1); } };
 })();
 
 /* ---------- 7 hypo ---------- */
@@ -1162,7 +1457,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
   let raf, ran = 0;
   function runClock() { cancelAnimationFrame(raf); if (reduce) { $('#clockArc').setAttribute('stroke-dasharray', '1 1'); $('#clockT').textContent = '٠'; return; }
     const t0 = performance.now(); (function loop(n) { const p = clamp((n - t0) / 5000); $('#clockArc').setAttribute('stroke-dasharray', `${p} 1`); $('#clockT').textContent = ar(Math.max(0, Math.ceil(15 - 15 * p))); if (p < 1) raf = requestAnimationFrame(loop); })(t0); }
-  hooks[7] = {
+  hooks[K(7)] = {
     step(s) {
       $$('#hypoChips .chip').forEach(c => { c.classList.toggle('ok', s >= 1 && c.dataset.ok === '1'); c.classList.toggle('dim', s >= 1 && c.dataset.ok === '0'); });
       $('#hypoImg').style.opacity = s >= 1 ? 0 : 1; $('#juiceImg').style.opacity = s >= 1 ? 1 : 0;
@@ -1175,7 +1470,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
 /* ---------- 8 body ---------- */
 (function body() {
   const order = ['eye', 'tooth', 'heart', 'kidney', 'nerve', 'foot'];
-  hooks[8] = { step(s) { const o = s ? order[s - 1] : null;
+  hooks[K(8)] = { step(s) { const o = s ? order[s - 1] : null;
     $$('.ocard').forEach(c => c.classList.toggle('hl', c.dataset.o === o));
     $$('.organ').forEach(g => g.style.opacity = !o || g.dataset.o === o ? 1 : .3); } };
 })();
@@ -1193,7 +1488,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
     ['السكري مرض بسيط بلا مضاعفات', 0, 'إذا لم يُضبط قد يسبب مشاكل في القلب والكلى والعينين والأعصاب.']
   ];
   $('#myths').innerHTML = data.map((d, i) => `<div class="myth"><div class="in"><div class="face front"><span class="num">${ar(i + 1)}</span><p>«${d[0]}»</p><div class="vote"><span>✓ صح</span><span>✗ خطأ</span></div></div><div class="face back"><span class="badge" style="background:${d[1] ? 'var(--good)' : 'var(--bad)'};color:${d[1] ? '#06301F' : '#fff'}">${d[1] ? 'حقيقة ✓' : 'خرافة ✗'}</span><p>${d[2]}</p></div></div></div>`).join('');
-  hooks[9] = { step(s) { $$('.myth').forEach((m, i) => { m.classList.toggle('flip', i < s); m.classList.toggle('cur', i === s); }); } };
+  hooks[K(9)] = { step(s) { $$('.myth').forEach((m, i) => { m.classList.toggle('flip', i < s); m.classList.toggle('cur', i === s); }); } };
 })();
 
 /* ---------- 10 living: 3 seasons, then 6 bag items ---------- */
@@ -1208,7 +1503,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
   $('#items').innerHTML = items.map(it => `<div class="item"><svg class="icon"><use href="#${it[0]}"/></svg>${it[1]}</div>`).join('');
   let shownTab = '';
   function setTab(l) { if (l === shownTab) return; shownTab = l; $$('#ltabs .tab').forEach(b => b.classList.toggle('on', b.dataset.l === l)); $('#liveImg').src = imgs[l]; $('#tips').innerHTML = tips[l].map((t, i) => `<div class="tip" style="animation-delay:${i * 70}ms"><span class="ibox"><svg class="icon"><use href="#${t[0]}"/></svg></span>${t[1]}</div>`).join(''); }
-  hooks[10] = {
+  hooks[K(10)] = {
     enter() { shownTab = ''; },
     step(s) {
       setTab(['ramadan', 'hajj', 'travel'][Math.min(s, 2)]);
@@ -1225,7 +1520,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
 })();
 
 /* ---------- 11 prevention ---------- */
-hooks[11] = { step(s) { $('#roadDone').setAttribute('stroke-dasharray', `${s / 5} 1`); } };
+hooks[K(11)] = { step(s) { $('#roadDone').setAttribute('stroke-dasharray', `${s / 5} 1`); } };
 
 /* ---------- confetti (drops) ---------- */
 const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], craf;
@@ -1245,6 +1540,75 @@ function celebrate() {
     if (parts.length) craf = requestAnimationFrame(loop); else cx.clearRect(0, 0, cv.width, cv.height);
   })();
 }
+
+
+/* ---------- added slides (found by id, so their numbers can move) ---------- */
+const ix = id => slides.indexOf(document.getElementById(id));
+
+/* a sort game: one statement at a time drops into its column */
+function sorter(id, data, bins, curSel, doneHtml) {
+  
+  hooks[ix(id)] = { step(s) {
+    const card = d => `<div class="srt${data.indexOf(d) === s - 1 ? '' : ' old'}"><b>${d[0]}</b><small>${d[2]}</small></div>`;
+    Object.entries(bins).forEach(([k, sel]) => { $(sel).innerHTML = data.slice(0, s).filter(d => d[1] === k).map(card).join(''); });
+    $(curSel).innerHTML = s < data.length
+      ? `<span class="act">صوّتوا</span><div class="cq">«${data[s][0]}»</div><span class="cn">${ar(s + 1)} / ${ar(data.length)}</span>`
+      : `<div class="cq" style="color:var(--good)">${doneHtml}</div><span class="cn">رتّبتوا كل العبارات</span>`;
+    if (s === data.length) celebrate();
+  } };
+}
+
+/* type 1 day: the glucose line draws through the day, one moment per step */
+hooks[ix('t1Day')] = { step(s) {
+  $('#dayLine').setAttribute('stroke-dasharray', `${s / 5} 1`);
+  $$('#dSteps .dstep').forEach((d, i) => { d.classList.toggle('on', i < s); d.classList.toggle('cur', i === s - 1); });
+} };
+
+/* which type? */
+sorter('typeSort', [
+  ['سببه مناعة ذاتية', '1', 'المناعة تهاجم خلايا بيتا في البنكرياس'],
+  ['يرتبط بالوزن الزائد وقلة الحركة', '2', 'وهذا سبب إن أغلب عوامل خطره بأيدينا'],
+  ['يحتاج الإنسولين من أول يوم', '1', 'لأن الجسم ما عاد ينتجه'],
+  ['قد يبدأ بدون أعراض لسنوات', '2', 'ولهذا الفحص الدوري مهم'],
+  ['له علاقة بالوراثة', 'b', 'التاريخ العائلي يرفع خطر النوعين'],
+  ['أعراضه تظهر بسرعة خلال أسابيع', '1', 'وقد يبدأ بالحماض الكيتوني'],
+  ['نقدر نمنعه أو نأخّره', '2', 'بالوزن الصحي والحركة والأكل المتوازن'],
+  ['قد يسبب مضاعفات في العين والكلى والقدم', 'b', 'إذا ما انضبط السكر في أي نوع']
+], { '1': '#tsT1', '2': '#tsT2', b: '#tsBoth' }, '#tsCur', 'صرتوا خبراء 💙');
+
+/* prediabetes: the good road draws on the last step */
+hooks[ix('preDm')] = { step(s) { $('#fkGood').setAttribute('stroke-dasharray', s >= 3 ? '1 1' : '0 1'); } };
+
+/* diabetic foot, why: three causes (reveal), then the chain, then breaking it */
+hooks[ix('dfWhy')] = { step(s) {
+  $('#dfChain').classList.toggle('on', s >= 4);
+  $('#dfChain').classList.toggle('broken', s >= 5);
+  $('#dfBreak').classList.toggle('on', s >= 5);
+} };
+
+/* touch test: six toe tips, two of them not felt in this demo */
+(function touch() {
+  // [x, y, felt]: right foot first (big, 3rd, 5th), then left foot
+  const pts = [[372, 36, 1], [462, 44, 1], [520, 98, 0], [188, 36, 1], [98, 44, 1], [40, 98, 0]];
+  const NS = 'http://www.w3.org/2000/svg';
+  const g = $('#dfPts');
+  pts.forEach(p => { const c = document.createElementNS(NS, 'g'); c.setAttribute('class', 'tpt'); c.setAttribute('transform', `translate(${p[0]} ${p[1]})`);
+    c.innerHTML = '<circle class="tr" r="26"/><circle class="td" r="12"/><text class="tm" y="6"></text>'; g.appendChild(c); });
+  const names = ['الكبير في القدم اليمنى', 'الثالث في القدم اليمنى', 'الخامس في القدم اليمنى', 'الكبير في القدم اليسرى', 'الثالث في القدم اليسرى', 'الخامس في القدم اليسرى'];
+  hooks[ix('dfTouch')] = { step(s) {
+    let felt = 0;
+    $$('#dfPts .tpt').forEach((c, i) => { const done = i < s, p = pts[i];
+      c.classList.toggle('cur', i === s - 1 && s <= 6);
+      c.classList.toggle('yes', done && p[2] === 1); c.classList.toggle('no', done && p[2] === 0);
+      $('.tm', c).textContent = done ? (p[2] ? '✓' : '✗') : '';
+      if (done && p[2]) felt++; });
+    $('#dfFelt').textContent = ar(felt);
+    const r = $('#dfRes'), t = $('#dfResT'); r.classList.toggle('bad', s > 6);
+    if (s === 0) t.textContent = 'نبدأ بالإصبع الكبير في القدم اليمنى…';
+    else if (s <= 6) { const p = pts[s - 1]; t.innerHTML = `الإصبع ${names[s - 1]}: ${p[2] ? '<b style="color:var(--good)">حسّ باللمسة ✓</b>' : '<b style="color:var(--bad)">ما حسّ ✗</b>'}`; }
+    else t.innerHTML = '<b>ما حسّ بلمستين من ٦ ← علامة ضعف إحساس</b>راجع الطبيب لفحص الأعصاب، وابدأ العناية اليومية بالقدم';
+  } };
+})();
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

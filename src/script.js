@@ -30,6 +30,7 @@ let cur = SEQ[0], step = 0;
 const prog = $('#progress');
 SEQ.forEach(() => { prog.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>'); });
 const hooks = {};
+const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide number -> current index */
 const stepsOf = i => +(slides[i].dataset.steps || 0);
 function applySteps() {
   $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
@@ -120,7 +121,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
       .to(dm, { strokeWidth: 18, duration: .3, ease: 'power2.out' }, 'drop+=.5')
       .to(tag, { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, 'drop+=.9');
   }
-  hooks[0] = {
+  hooks[K(0)] = {
     enter() { build(); if (reduce) intro.progress(1); },
     leave() { intro && intro.kill(); loop && loop.kill(); gsap.set(svg, { y: 0 }); }
   };
@@ -135,7 +136,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
     card.classList.remove('hidden'); lbl.textContent = lbl.dataset.text; const t0 = performance.now();
     (function loop(n) { const p = clamp((n - t0) / 1400); num.innerHTML = `${(target * ease(p)).toFixed(dec)}<small>${suf}</small>`; if (p < 1) requestAnimationFrame(loop); })(t0);
   }
-  hooks[1] = { step(s) { cards.forEach(c => { const k = +c.dataset.revealStep;
+  hooks[K(1)] = { step(s) { cards.forEach(c => { const k = +c.dataset.revealStep;
     if (k <= s && c.classList.contains('hidden')) countUp(c);
     if (k > s) { c.classList.add('hidden'); $('.num', c).textContent = '؟'; $('.lbl', c).textContent = $('.lbl', c).dataset.q; } }); } };
 })();
@@ -202,7 +203,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
     energy.textContent = 'طاقة: ' + ar(en); cellC.setAttribute('fill', `rgba(79,179,255,${.08 + Math.min(.3, en * .01)})`);
     raf = requestAnimationFrame(tick);
   }
-  hooks[2] = {
+  hooks[K(2)] = {
     enter() { setMode('normal'); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); },
     leave() { cancelAnimationFrame(raf); },
     step(s) { const m = ['normal', 't1', 't2'][s]; if (m !== mode) setMode(m); }
@@ -210,10 +211,10 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
 })();
 
 /* ---------- 4 risk ---------- */
-hooks[4] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; } };
+hooks[K(4)] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; } };
 
 /* ---------- 3 who am I ---------- */
-hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dataset.revealStep <= s)); } };
+hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dataset.revealStep <= s)); } };
 
 /* ---------- 5 the room: spotlight one sign per Next ---------- */
 (function room() {
@@ -230,7 +231,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
       if (p < 1) raf = requestAnimationFrame(loop); })(t0);
     dim.style.transition = 'opacity .5s'; dim.setAttribute('opacity', show ? 1 : 0); ring.setAttribute('opacity', show ? 1 : 0);
   }
-  hooks[5] = {
+  hooks[K(5)] = {
     step(s) {
       $$('.pin', sc).forEach(p => { const i = +p.dataset.i; p.classList.toggle('found', i < s); p.classList.toggle('cur', i === s - 1); });
       $('#huntN').textContent = ar(s);
@@ -271,7 +272,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
     mk.style.display = 'block'; mk.style.left = `${(v - c.min) / (c.max - c.min) * 100}%`;
   }
   function reset() { draw('fast'); $('#gVal').textContent = '--'; $('#gTag').textContent = 'جاهز'; $('#gVerdict').innerHTML = 'نبدأ بأول قراءة…'; $('#gVerdict').style.cssText = 'background:rgba(255,255,255,.06)'; $('#gMark').style.display = 'none'; $('#gRound').innerHTML = ''; }
-  hooks[6] = { enter: reset, step(s) { if (s === 0) return reset(); setRound(Math.floor((s - 1) / 2), (s - 1) % 2 === 1); } };
+  hooks[K(6)] = { enter: reset, step(s) { if (s === 0) return reset(); setRound(Math.floor((s - 1) / 2), (s - 1) % 2 === 1); } };
 })();
 
 /* ---------- 7 hypo ---------- */
@@ -279,7 +280,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
   let raf, ran = 0;
   function runClock() { cancelAnimationFrame(raf); if (reduce) { $('#clockArc').setAttribute('stroke-dasharray', '1 1'); $('#clockT').textContent = '٠'; return; }
     const t0 = performance.now(); (function loop(n) { const p = clamp((n - t0) / 5000); $('#clockArc').setAttribute('stroke-dasharray', `${p} 1`); $('#clockT').textContent = ar(Math.max(0, Math.ceil(15 - 15 * p))); if (p < 1) raf = requestAnimationFrame(loop); })(t0); }
-  hooks[7] = {
+  hooks[K(7)] = {
     step(s) {
       $$('#hypoChips .chip').forEach(c => { c.classList.toggle('ok', s >= 1 && c.dataset.ok === '1'); c.classList.toggle('dim', s >= 1 && c.dataset.ok === '0'); });
       $('#hypoImg').style.opacity = s >= 1 ? 0 : 1; $('#juiceImg').style.opacity = s >= 1 ? 1 : 0;
@@ -292,7 +293,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
 /* ---------- 8 body ---------- */
 (function body() {
   const order = ['eye', 'tooth', 'heart', 'kidney', 'nerve', 'foot'];
-  hooks[8] = { step(s) { const o = s ? order[s - 1] : null;
+  hooks[K(8)] = { step(s) { const o = s ? order[s - 1] : null;
     $$('.ocard').forEach(c => c.classList.toggle('hl', c.dataset.o === o));
     $$('.organ').forEach(g => g.style.opacity = !o || g.dataset.o === o ? 1 : .3); } };
 })();
@@ -310,7 +311,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
     ['السكري مرض بسيط بلا مضاعفات', 0, 'إذا لم يُضبط قد يسبب مشاكل في القلب والكلى والعينين والأعصاب.']
   ];
   $('#myths').innerHTML = data.map((d, i) => `<div class="myth"><div class="in"><div class="face front"><span class="num">${ar(i + 1)}</span><p>«${d[0]}»</p><div class="vote"><span>✓ صح</span><span>✗ خطأ</span></div></div><div class="face back"><span class="badge" style="background:${d[1] ? 'var(--good)' : 'var(--bad)'};color:${d[1] ? '#06301F' : '#fff'}">${d[1] ? 'حقيقة ✓' : 'خرافة ✗'}</span><p>${d[2]}</p></div></div></div>`).join('');
-  hooks[9] = { step(s) { $$('.myth').forEach((m, i) => { m.classList.toggle('flip', i < s); m.classList.toggle('cur', i === s); }); } };
+  hooks[K(9)] = { step(s) { $$('.myth').forEach((m, i) => { m.classList.toggle('flip', i < s); m.classList.toggle('cur', i === s); }); } };
 })();
 
 /* ---------- 10 living: 3 seasons, then 6 bag items ---------- */
@@ -325,7 +326,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
   $('#items').innerHTML = items.map(it => `<div class="item"><svg class="icon"><use href="#${it[0]}"/></svg>${it[1]}</div>`).join('');
   let shownTab = '';
   function setTab(l) { if (l === shownTab) return; shownTab = l; $$('#ltabs .tab').forEach(b => b.classList.toggle('on', b.dataset.l === l)); $('#liveImg').src = imgs[l]; $('#tips').innerHTML = tips[l].map((t, i) => `<div class="tip" style="animation-delay:${i * 70}ms"><span class="ibox"><svg class="icon"><use href="#${t[0]}"/></svg></span>${t[1]}</div>`).join(''); }
-  hooks[10] = {
+  hooks[K(10)] = {
     enter() { shownTab = ''; },
     step(s) {
       setTab(['ramadan', 'hajj', 'travel'][Math.min(s, 2)]);
@@ -342,7 +343,7 @@ hooks[3] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dat
 })();
 
 /* ---------- 11 prevention ---------- */
-hooks[11] = { step(s) { $('#roadDone').setAttribute('stroke-dasharray', `${s / 5} 1`); } };
+hooks[K(11)] = { step(s) { $('#roadDone').setAttribute('stroke-dasharray', `${s / 5} 1`); } };
 
 /* ---------- confetti (drops) ---------- */
 const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], craf;
@@ -362,6 +363,75 @@ function celebrate() {
     if (parts.length) craf = requestAnimationFrame(loop); else cx.clearRect(0, 0, cv.width, cv.height);
   })();
 }
+
+
+/* ---------- added slides (found by id, so their numbers can move) ---------- */
+const ix = id => slides.indexOf(document.getElementById(id));
+
+/* a sort game: one statement at a time drops into its column */
+function sorter(id, data, bins, curSel, doneHtml) {
+  
+  hooks[ix(id)] = { step(s) {
+    const card = d => `<div class="srt${data.indexOf(d) === s - 1 ? '' : ' old'}"><b>${d[0]}</b><small>${d[2]}</small></div>`;
+    Object.entries(bins).forEach(([k, sel]) => { $(sel).innerHTML = data.slice(0, s).filter(d => d[1] === k).map(card).join(''); });
+    $(curSel).innerHTML = s < data.length
+      ? `<span class="act">صوّتوا</span><div class="cq">«${data[s][0]}»</div><span class="cn">${ar(s + 1)} / ${ar(data.length)}</span>`
+      : `<div class="cq" style="color:var(--good)">${doneHtml}</div><span class="cn">رتّبتوا كل العبارات</span>`;
+    if (s === data.length) celebrate();
+  } };
+}
+
+/* type 1 day: the glucose line draws through the day, one moment per step */
+hooks[ix('t1Day')] = { step(s) {
+  $('#dayLine').setAttribute('stroke-dasharray', `${s / 5} 1`);
+  $$('#dSteps .dstep').forEach((d, i) => { d.classList.toggle('on', i < s); d.classList.toggle('cur', i === s - 1); });
+} };
+
+/* which type? */
+sorter('typeSort', [
+  ['سببه مناعة ذاتية', '1', 'المناعة تهاجم خلايا بيتا في البنكرياس'],
+  ['يرتبط بالوزن الزائد وقلة الحركة', '2', 'وهذا سبب إن أغلب عوامل خطره بأيدينا'],
+  ['يحتاج الإنسولين من أول يوم', '1', 'لأن الجسم ما عاد ينتجه'],
+  ['قد يبدأ بدون أعراض لسنوات', '2', 'ولهذا الفحص الدوري مهم'],
+  ['له علاقة بالوراثة', 'b', 'التاريخ العائلي يرفع خطر النوعين'],
+  ['أعراضه تظهر بسرعة خلال أسابيع', '1', 'وقد يبدأ بالحماض الكيتوني'],
+  ['نقدر نمنعه أو نأخّره', '2', 'بالوزن الصحي والحركة والأكل المتوازن'],
+  ['قد يسبب مضاعفات في العين والكلى والقدم', 'b', 'إذا ما انضبط السكر في أي نوع']
+], { '1': '#tsT1', '2': '#tsT2', b: '#tsBoth' }, '#tsCur', 'صرتوا خبراء 💙');
+
+/* prediabetes: the good road draws on the last step */
+hooks[ix('preDm')] = { step(s) { $('#fkGood').setAttribute('stroke-dasharray', s >= 3 ? '1 1' : '0 1'); } };
+
+/* diabetic foot, why: three causes (reveal), then the chain, then breaking it */
+hooks[ix('dfWhy')] = { step(s) {
+  $('#dfChain').classList.toggle('on', s >= 4);
+  $('#dfChain').classList.toggle('broken', s >= 5);
+  $('#dfBreak').classList.toggle('on', s >= 5);
+} };
+
+/* touch test: six toe tips, two of them not felt in this demo */
+(function touch() {
+  // [x, y, felt]: right foot first (big, 3rd, 5th), then left foot
+  const pts = [[372, 36, 1], [462, 44, 1], [520, 98, 0], [188, 36, 1], [98, 44, 1], [40, 98, 0]];
+  const NS = 'http://www.w3.org/2000/svg';
+  const g = $('#dfPts');
+  pts.forEach(p => { const c = document.createElementNS(NS, 'g'); c.setAttribute('class', 'tpt'); c.setAttribute('transform', `translate(${p[0]} ${p[1]})`);
+    c.innerHTML = '<circle class="tr" r="26"/><circle class="td" r="12"/><text class="tm" y="6"></text>'; g.appendChild(c); });
+  const names = ['الكبير في القدم اليمنى', 'الثالث في القدم اليمنى', 'الخامس في القدم اليمنى', 'الكبير في القدم اليسرى', 'الثالث في القدم اليسرى', 'الخامس في القدم اليسرى'];
+  hooks[ix('dfTouch')] = { step(s) {
+    let felt = 0;
+    $$('#dfPts .tpt').forEach((c, i) => { const done = i < s, p = pts[i];
+      c.classList.toggle('cur', i === s - 1 && s <= 6);
+      c.classList.toggle('yes', done && p[2] === 1); c.classList.toggle('no', done && p[2] === 0);
+      $('.tm', c).textContent = done ? (p[2] ? '✓' : '✗') : '';
+      if (done && p[2]) felt++; });
+    $('#dfFelt').textContent = ar(felt);
+    const r = $('#dfRes'), t = $('#dfResT'); r.classList.toggle('bad', s > 6);
+    if (s === 0) t.textContent = 'نبدأ بالإصبع الكبير في القدم اليمنى…';
+    else if (s <= 6) { const p = pts[s - 1]; t.innerHTML = `الإصبع ${names[s - 1]}: ${p[2] ? '<b style="color:var(--good)">حسّ باللمسة ✓</b>' : '<b style="color:var(--bad)">ما حسّ ✗</b>'}`; }
+    else t.innerHTML = '<b>ما حسّ بلمستين من ٦ ← علامة ضعف إحساس</b>راجع الطبيب لفحص الأعصاب، وابدأ العناية اليومية بالقدم';
+  } };
+})();
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

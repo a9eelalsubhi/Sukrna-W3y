@@ -1,5 +1,5 @@
 <!-- 0 COVER -->
-<section class="slide coverslide" data-title="البداية">
+<section data-orig="0" class="slide coverslide" data-title="البداية">
   <div class="hero">
     <div class="herologo">{{COVERLOGO}}</div>
     <h1 class="sr">سكّرنا وعي: بخطوة وعي نواجه السكري</h1>
@@ -9,7 +9,7 @@
 </section>
 
 <!-- 1 NUMBERS -->
-<section class="slide" data-title="خمّن الرقم" data-steps="3">
+<section data-orig="1" class="slide" data-title="خمّن الرقم" data-steps="3">
   <h2>كم شخص يعيش مع <em>السكري</em>؟</h2>
   <p class="lead">قبل كل كشف: كل واحد يخمّن بصوت عالي، والأقرب يكسب.</p>
   <div class="statsrow">
@@ -33,7 +33,7 @@
 </section>
 
 <!-- 2 INSULIN KEY -->
-<section class="slide" data-title="الإنسولين: المفتاح" data-steps="2">
+<section data-orig="2" class="slide" data-title="الإنسولين: المفتاح" data-steps="2">
   <div class="cols" style="grid-template-columns:.85fr 1.15fr">
     <div>
       <h2>الإنسولين هو <em>المفتاح</em></h2>
@@ -51,7 +51,7 @@
 </section>
 
 <!-- 3 WHO AM I -->
-<section class="slide" data-title="من أنا؟" data-steps="3">
+<section data-orig="3" class="slide" data-title="من أنا؟" data-steps="3">
   <h2>ثلاث شخصيات… <em>خمّنوا نوع السكري</em></h2>
   <div class="whos">
     <div class="who panel" data-reveal-step="1">
@@ -76,8 +76,82 @@
   <template class="note">اقرأ أدلة الشخصية الأولى واطلب التخمين، ثم «التالي» يكشف. كرر مع الثانية والثالثة. أكّد أن النوع الأول ليس بسبب الأكل أو السمنة.</template>
 </section>
 
+<!-- T1 DEEP -->
+<section class="slide" id="t1Deep" data-title="النوع الأول عن قرب" data-steps="4">
+  <h2>النوع الأول <em>عن قرب</em></h2>
+  <div class="deep">
+    <img class="photo soft deepimg" src="assets/img/type1-child.webp" alt="طفل يحمل قلم إنسولين">
+    <div class="facts">
+      <div class="fact panel reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>السبب: مناعة ذاتية</b><p>الجهاز المناعي يهاجم خلايا بيتا في البنكرياس، فيتوقف إنتاج الإنسولين. ليس سببه الأكل ولا السمنة.</p></div></div>
+      <div class="fact panel reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-family"/></svg></span><div><b>من يصاب؟</b><p>يظهر في أي عمر، وأشيع عند الأطفال والمراهقين والشباب. يمثل نحو ٥–١٠٪ من حالات السكري.</p></div></div>
+      <div class="fact panel reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-hourglass"/></svg></span><div><b>أعراضه سريعة</b><p>خلال أيام أو أسابيع: عطش شديد، كثرة تبول، نزول وزن، تعب.</p></div></div>
+      <div class="fact panel alertf reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>إذا تأخر التشخيص: الحماض الكيتوني</b><p>غثيان وترجيع، ألم بطن، نفَس برائحة فواكه، تنفس سريع ونعاس. <span class="hot">هذي طوارئ</span>.</p></div></div>
+      <div class="fact panel goodf reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-syringe"/></svg></span><div><b>العلاج: الإنسولين مدى الحياة</b><p>بالقلم أو المضخة. لا توجد حاليًا طريقة مثبتة لمنعه، لكن مع العلاج يعيش حياة طبيعية.</p></div></div>
+    </div>
+  </div>
+  <template class="note">«التالي» يكشف: السبب، ثم من يصاب، ثم الأعراض وعلامات الحماض الكيتوني، ثم العلاج. أكّد: النوع الأول ليس بسبب الحلويات، والحماض الكيتوني حالة طوارئ تحتاج المستشفى فورًا. المصدر: CDC وADA.</template>
+</section>
+
+<!-- T1 DAY -->
+<section class="slide" id="t1Day" data-title="يوم مع النوع الأول" data-steps="5">
+  <h2>يوم كامل مع <em>النوع الأول</em></h2>
+  <p class="lead">الهدف: يبقى السكر أغلب اليوم بين <b style="color:#fff">٧٠ و١٨٠</b> ملجم/دسل.</p>
+  <div class="dayg panel">
+    <svg viewBox="0 0 1400 300" preserveAspectRatio="none" class="dchart">
+      <rect x="0" y="78" width="1400" height="144" fill="rgba(47,211,154,.10)"/>
+      <line x1="0" y1="78" x2="1400" y2="78" stroke="rgba(47,211,154,.6)" stroke-dasharray="6 8"/><line x1="0" y1="222" x2="1400" y2="222" stroke="rgba(47,211,154,.6)" stroke-dasharray="6 8"/>
+      <path id="dayLine" transform="translate(1400 0) scale(-1 1)" d="M0 170 C80 168 120 160 200 150 S300 90 360 110 S470 175 560 165 S640 120 700 140 S800 210 860 190 S960 120 1020 128 S1140 170 1200 160 S1340 150 1400 152" fill="none" stroke="#FF5DB1" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"/>
+    </svg>
+    <div class="dlab top">١٨٠</div><div class="dlab bot">٧٠</div>
+  </div>
+  <div class="dsteps" id="dSteps">
+    <div class="dstep panel"><span class="dt">٧ صباحًا</span><span class="ibox"><svg class="icon"><use href="#i-sensor"/></svg></span><b>يقيس السكر</b><small>بالجهاز أو بحسّاس مستمر على الذراع</small></div>
+    <div class="dstep panel"><span class="dt">الفطور</span><span class="ibox"><svg class="icon"><use href="#i-plate"/></svg></span><b>يحسب الكربوهيدرات</b><small>ويأخذ إنسولين سريع المفعول قبل الأكل</small></div>
+    <div class="dstep panel"><span class="dt">المدرسة والرياضة</span><span class="ibox"><svg class="icon"><use href="#i-walk"/></svg></span><b>يقيس قبل الرياضة وبعدها</b><small>ومعه سكر سريع في الشنطة للطوارئ</small></div>
+    <div class="dstep panel"><span class="dt">الغداء والعشاء</span><span class="ibox"><svg class="icon"><use href="#i-syringe"/></svg></span><b>إنسولين مع كل وجبة</b><small>والجرعة حسب الوجبة وقراءة السكر</small></div>
+    <div class="dstep panel"><span class="dt">قبل النوم</span><span class="ibox"><svg class="icon"><use href="#i-moon"/></svg></span><b>الإنسولين القاعدي</b><small>طويل المفعول مرة يوميًا، أو المضخة تعطيه طول اليوم</small></div>
+  </div>
+  <template class="note">كل «التالي» يتقدم بالخط البياني خلال اليوم ويكشف خطوة. الفكرة: مريض النوع الأول يعوّض الإنسولين بنفسه، بجرعة قاعدية طول اليوم وجرعة مع كل وجبة، ويقيس باستمرار. المنطقة الخضراء ٧٠–١٨٠ هي الهدف المعتمد لأجهزة القياس المستمر (ADA).</template>
+</section>
+
+<!-- T2 DEEP -->
+<section class="slide" id="t2Deep" data-title="النوع الثاني عن قرب" data-steps="4">
+  <h2>النوع الثاني <em>عن قرب</em></h2>
+  <div class="mech">
+    <div class="mk panel"><span class="ibox"><svg class="icon"><use href="#i-key"/></svg></span><div><b>١. الخلايا تقاوم الإنسولين</b><small>المفتاح موجود، لكن الباب ما ينفتح بسهولة</small></div></div>
+    <svg class="marr icon"><use href="#i-prev"/></svg>
+    <div class="mk panel"><span class="ibox"><svg class="icon"><use href="#i-pump"/></svg></span><div><b>٢. البنكرياس يعوّض</b><small>يفرز إنسولين أكثر لسنوات، والسكر يبدو طبيعي</small></div></div>
+    <svg class="marr icon"><use href="#i-prev"/></svg>
+    <div class="mk panel"><span class="ibox"><svg class="icon"><use href="#i-battery"/></svg></span><div><b>٣. مع الوقت يتعب</b><small>ما يكفي الإنسولين، فيرتفع السكر</small></div></div>
+  </div>
+  <h3 class="ladt">درجات العلاج، يحددها الطبيب لكل شخص:</h3>
+  <div class="ladder">
+    <div class="rung reveal" data-step="1"><span class="rn">١</span><b>نمط الحياة</b><small>أكل صحي، ١٥٠ دقيقة نشاط أسبوعيًا، ونزول ٥–١٠٪ من الوزن. أساس كل علاج</small></div>
+    <div class="rung reveal" data-step="2"><span class="rn">٢</span><b>الحبوب</b><small>غالبًا الميتفورمين أولًا، وأدوية أخرى حسب حالة القلب والكلى</small></div>
+    <div class="rung reveal" data-step="3"><span class="rn">٣</span><b>إبر غير الإنسولين</b><small>مثل أدوية GLP-1 الأسبوعية، تخفض السكر وتساعد في الوزن</small></div>
+    <div class="rung reveal" data-step="4"><span class="rn">٤</span><b>الإنسولين عند الحاجة</b><small>ليس فشلًا ولا يعني الخطر؛ المرض يتطور مع السنين</small></div>
+  </div>
+  <p class="goodline reveal" data-step="4"><svg class="icon"><use href="#i-check"/></svg>ومع نزول وزن كبير، يرجع سكر بعض المرضى للطبيعي بدون أدوية (هدأة)، مع استمرار المتابعة.</p>
+  <template class="note">أولًا الآلية: مقاومة الإنسولين، ثم البنكرياس يعوّض، ثم يتعب. بعدها «التالي» يكشف درجات العلاج واحدة واحدة. ركّز: الإنسولين في النوع الثاني ليس عقابًا ولا فشلًا، ونزول الوزن قد يوصل للهدأة عند بعض المرضى. المصدر: ADA Standards of Care.</template>
+</section>
+
+<!-- TYPE SORT -->
+<section class="slide" id="typeSort" data-title="لمين هذي الصفة؟" data-steps="8">
+  <h2>لمين هذي الصفة؟ <em>الأول، الثاني، أو الاثنين</em></h2>
+  <div class="tsort">
+    <div class="tbin panel b1"><div class="bh">النوع الأول</div><div class="bl" id="tsT1"></div></div>
+    <div class="tmid">
+      <div class="curcard" id="tsCur"></div>
+      <div class="tbin panel b3"><div class="bh">الاثنين</div><div class="bl" id="tsBoth"></div></div>
+    </div>
+    <div class="tbin panel b2"><div class="bh">النوع الثاني</div><div class="bl" id="tsT2"></div></div>
+  </div>
+  <template class="note">الصفة في النص هي الحالية: الحضور يأشرون يمين للأول، يسار للثاني، أو فوق للاثنين. «التالي» يرسلها لمكانها الصحيح مع السبب.</template>
+</section>
+
+
 <!-- 4 RISK -->
-<section class="slide" data-title="ارفع يدك" data-steps="5">
+<section data-orig="4" class="slide" data-title="ارفع يدك" data-steps="5">
   <h2>متى لازم <em>تفحص السكر</em>؟</h2>
   <p class="lead">من عمر ٣٥ سنة حتى بدون أعراض، وقبلها إذا عندك أحد عوامل الخطر. <b style="color:#fff">ارفع يدك إذا ينطبق عليك أي عامل:</b></p>
   <div class="risk">
@@ -100,7 +174,7 @@
 </section>
 
 <!-- 5 SIGNS: the room -->
-<section class="slide" data-title="اكتشف العلامات" data-steps="7">
+<section data-orig="5" class="slide" data-title="اكتشف العلامات" data-steps="7">
   <h2>في هذي الغرفة <em>٧ علامات</em> للسكري… من يلقاها؟</h2>
   <div class="roomwrap">
     <div class="scene3d" id="scene3d" data-holes="[255,560,125],[1250,250,190],[960,245,115],[830,722,80],[1385,700,230],[650,200,95],[690,905,170]">
@@ -125,7 +199,7 @@
 </section>
 
 <!-- 6 NUMBERS -->
-<section class="slide" data-title="اقرأ الجهاز" data-steps="8">
+<section data-orig="6" class="slide" data-title="اقرأ الجهاز" data-steps="8">
   <h2>طبيعي؟ ما قبل السكري؟ <em>أو سكري؟</em></h2>
   <div class="gm">
     <div style="padding-top:6px"><div class="device"><div class="screen"><div class="val" id="gVal">--</div><div class="u" id="gUnit">mg/dL</div><div class="tag" id="gTag">جاهز</div></div><div class="btns"><i></i><i></i></div><div class="strip"></div></div></div>
@@ -140,8 +214,33 @@
   <template class="note">كل قراءة تظهر أولًا بدون تصنيف: اطلب من الحضور التصويت بالأيدي (طبيعي، ما قبل السكري، سكري)، ثم «التالي» يكشف. ما قبل السكري فرصة ذهبية: تعديل نمط الحياة قد يرجّع السكر للطبيعي.</template>
 </section>
 
+<!-- PREDIABETES -->
+<section class="slide" id="preDm" data-title="ما قبل السكري" data-steps="3">
+  <h2>ما قبل السكري: <em>الإنذار المبكر</em></h2>
+  <div class="pre">
+    <div class="prenums">
+      <div class="pn2 panel reveal" data-step="1"><small>السكر الصائم</small><b>١٠٠–١٢٥</b><span>ملجم/دسل</span></div>
+      <div class="pn2 panel reveal" data-step="1"><small>السكر التراكمي</small><b>٥٫٧–٦٫٤<i>٪</i></b><span>HbA1c</span></div>
+      <div class="preq panel reveal" data-step="2"><b>أكثر من ٨ من كل ١٠</b>عندهم ما قبل السكري… <span>وما يدرون</span></div>
+    </div>
+    <div class="fork panel">
+      <svg viewBox="0 0 700 380" class="forksvg">
+        <path d="M660 190 H430" stroke="rgba(255,255,255,.25)" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <path id="fkBad" d="M430 190 C330 190 300 300 60 300" stroke="#FF5A6E" stroke-width="16" stroke-linecap="round" fill="none" opacity=".25"/>
+        <path id="fkGood" d="M430 190 C330 190 300 80 60 80" stroke="#2FD39A" stroke-width="16" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="0 1" style="transition:stroke-dasharray 1.2s"/>
+        <circle cx="660" cy="190" r="22" fill="#FFD54F"/>
+      </svg>
+      <div class="fkl you">أنت هنا</div>
+      <div class="fkl bad">بدون تغيير<br><b>غالبًا يتطور للنوع الثاني</b></div>
+      <div class="fkl good reveal" data-step="3">مع تغيير نمط الحياة<br><b>الخطر يقل ٥٨٪</b><small>نزول ٧٪ من الوزن + ١٥٠ دقيقة نشاط أسبوعيًا</small></div>
+    </div>
+  </div>
+  <template class="note">ما قبل السكري: السكر أعلى من الطبيعي لكن أقل من حد السكري. «التالي» يكشف الأرقام، ثم إن أغلبهم ما يدرون (CDC)، ثم الطريقين. في دراسة برنامج الوقاية من السكري (DPP)، نزول ٧٪ من الوزن مع ١٥٠ دقيقة نشاط أسبوعيًا خفّض خطر التحول للنوع الثاني ٥٨٪.</template>
+</section>
+
+
 <!-- 7 EMERGENCY -->
-<section class="slide" data-title="أنت المسعف" data-steps="4">
+<section data-orig="7" class="slide" data-title="أنت المسعف" data-steps="4">
   <h2>هبوط السكر: <em>ماذا تفعل؟</em></h2>
   <div class="em">
     <div class="story panel">
@@ -174,7 +273,7 @@
 </section>
 
 <!-- 8 COMPLICATIONS -->
-<section class="slide" data-title="المضاعفات" data-steps="6">
+<section data-orig="8" class="slide" data-title="المضاعفات" data-steps="6">
   <h2>السكري يمسّ <em>الجسم كله</em></h2>
   <div class="body">
     <div class="bodyfig">{{BODY}}</div>
@@ -197,15 +296,73 @@
   <template class="note">كل «التالي» يبرز عضوًا. السبب: ارتفاع السكر لفترات طويلة يتلف الأوعية الدموية والأعصاب. ضبط السكر والفحوصات الدورية تمنع أغلبها أو تكشفها مبكرًا.</template>
 </section>
 
+<!-- 13 DIABETIC FOOT: why -->
+<section class="slide" id="dfWhy" data-title="القدم السكري" data-steps="5">
+  <span class="dfchap"><svg class="icon"><use href="#i-foot"/></svg>ملف القدم السكري · فريق الجراحة</span>
+  <h2>ليش السكري <em>يضرب القدم</em> بالذات؟</h2>
+  <div class="dfwhy">
+    <div class="dfcauses">
+      <div class="dfcause panel reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-nerve"/></svg></span><div><h3>الأعصاب</h3><p>ارتفاع السكر يتلف الأعصاب، فتفقد القدم إحساسها ويمرّ الجرح بلا ألم</p></div></div>
+      <div class="dfcause panel reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-heart"/></svg></span><div><h3>الدورة الدموية</h3><p>تضيق الشرايين فيقلّ الدم الواصل للقدم، ويتأخر التئام الجروح</p></div></div>
+      <div class="dfcause panel reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-shield"/></svg></span><div><h3>المناعة</h3><p>السكر العالي يضعف مقاومة الجسم، فيتحول الجرح البسيط إلى التهاب</p></div></div>
+    </div>
+    <div class="dfchain panel">
+      <div class="chtitle">كيف تبدأ القصة؟</div>
+      <ol class="chain" id="dfChain">
+        <li><b>١</b>حصاة صغيرة داخل الحذاء</li>
+        <li><b>٢</b>ما يحسّ فيها بسبب ضعف الأعصاب</li>
+        <li><b>٣</b>تصير فقاعة ثم جرح</li>
+        <li><b>٤</b>الجرح ما يلتئم ويلتهب</li>
+        <li><b>٥</b>غرغرينا وقد تصل للبتر</li>
+      </ol>
+      <div class="chbreak" id="dfBreak"><svg class="icon"><use href="#i-check"/></svg><div><b>اكسر السلسلة من أول حلقة</b>افحص قدمك وحذاءك كل يوم، وأي جرح يروح للطبيب مبكرًا</div></div>
+    </div>
+  </div>
+  <template class="note">ثلاثة أسباب تجتمع: ضعف الإحساس، وضعف الدورة الدموية، وضعف المناعة. «التالي» يكشف كل سبب، ثم سلسلة الأحداث من حصاة صغيرة إلى البتر، وآخر خطوة توضّح أن كسر السلسلة يبدأ من الفحص اليومي.</template>
+</section>
+<!-- 14 DIABETIC FOOT: Ipswich touch test -->
+<section class="slide" id="dfTouch" data-title="اختبار اللمس" data-steps="7">
+  <h2>اختبار <em>اللمسة الخفيفة</em>: ٦ لمسات في ١٠ ثوانٍ</h2>
+  <div class="dftouch">
+    <div class="feet panel">
+      <svg viewBox="0 0 560 470" id="dfFeet" aria-label="رسم للقدمين مع نقاط اللمس على الإصبع الكبير والثالث والخامس">
+        <defs><linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C9A5"/><stop offset="1" stop-color="#E2AD86"/></linearGradient>
+          <g id="footShape"><path d="M44 128C34 205 42 285 62 342C77 402 112 440 152 436C197 431 214 390 209 336C204 276 228 206 234 146C238 118 214 110 192 113C152 112 112 114 82 114C62 114 48 116 44 128Z" fill="url(#skinG)"/>
+            <ellipse cx="72" cy="74" rx="31" ry="41" fill="url(#skinG)"/><ellipse cx="124" cy="56" rx="19" ry="27" fill="url(#skinG)"/><ellipse cx="162" cy="66" rx="17" ry="24" fill="url(#skinG)"/><ellipse cx="194" cy="86" rx="15" ry="21" fill="url(#skinG)"/><ellipse cx="220" cy="114" rx="13" ry="18" fill="url(#skinG)"/>
+            <path d="M58 52q14-10 28 0M110 40q12-7 26 0M150 50q11-6 24 0M182 72q10-5 22 0M209 101q9-5 20 0" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g></defs>
+        <g transform="translate(300 0)"><use href="#footShape"/></g>
+        <g transform="translate(260 0) scale(-1 1)"><use href="#footShape"/></g>
+        <text x="420" y="466" class="ftl">القدم اليمنى</text><text x="140" y="466" class="ftl">القدم اليسرى</text>
+        <g id="dfPts"></g>
+      </svg>
+    </div>
+    <div class="dfhow">
+      <div class="dfsteps panel">
+        <h3>كيف نسويه؟</h3>
+        <p><b>١</b>الشخص يتمدد ويغمض عيونه</p>
+        <p><b>٢</b>المس رأس الإصبع بطرف السبابة لمسة خفيفة ١–٢ ثانية، بلا ضغط ولا نقر</p>
+        <p><b>٣</b>يقول «نعم» كل ما حسّ باللمسة</p>
+        <p><b>٤</b>الترتيب: الإصبع الكبير ثم الثالث ثم الخامس، للقدمين</p>
+      </div>
+      <div class="dfres" id="dfRes">
+        <div class="dfcount"><span id="dfFelt">٠</span><small>/٦ لمسات</small></div>
+        <p id="dfResT">نبدأ بالإصبع الكبير في القدم اليمنى…</p>
+      </div>
+    </div>
+  </div>
+  <template class="note">اختبار إبسويتش للّمس الخفيف، يسويه أحد من الأهل في البيت. كل «التالي» يضيء نقطة: هنا نفترض أن الشخص ما حسّ بلمستين. في النهاية: إذا ما حسّ بلمستين أو أكثر من الست، فهذي علامة ضعف إحساس وتحتاج مراجعة الطبيب لفحص الأعصاب بالشعيرة. الاختبار لا يغني عن فحص الطبيب السنوي.</template>
+</section>
+
+
 <!-- 9 MYTHS -->
-<section class="slide" data-title="صح أم خطأ" data-steps="8">
+<section data-orig="9" class="slide" data-title="صح أم خطأ" data-steps="8">
   <h2>صوّتوا بأيديكم… <em>ثم نقلب البطاقة</em></h2>
   <div class="myths" id="myths"></div>
   <template class="note">البطاقة المضيئة هي الحالية: اقرأها، واطلب رفع اليد لمن يراها صحيحة ثم لمن يراها خاطئة، و«التالي» يقلبها. ركّز على: الأنسولين لا يسبب الإدمان، والأعشاب ليست علاجًا.</template>
 </section>
 
 <!-- 10 LIVING -->
-<section class="slide" data-title="رمضان والحج والسفر" data-steps="8">
+<section data-orig="10" class="slide" data-title="رمضان والحج والسفر" data-steps="8">
   <h2>مريض السكري في <em>رمضان والحج والسفر</em></h2>
   <div class="living">
     <div class="livecol">
@@ -223,7 +380,7 @@
 </section>
 
 <!-- 11 PREVENTION -->
-<section class="slide" data-title="الوقاية" data-steps="5">
+<section data-orig="11" class="slide" data-title="الوقاية" data-steps="5">
   <h2>٥ خطوات <em>تحميك</em></h2>
   <div class="path">
     <svg class="road" viewBox="0 0 1470 330" preserveAspectRatio="none"><path d="M1420 250 C1250 250 1230 90 1060 90 S840 250 700 250 S480 90 330 90 S120 250 40 250" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/><path id="roadDone" d="M1420 250 C1250 250 1230 90 1060 90 S840 250 700 250 S480 90 330 90 S120 250 40 250" fill="none" stroke="#FF5DB1" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" style="transition:stroke-dasharray .9s"/></svg>
@@ -246,12 +403,12 @@
 </section>
 
 <!-- 12 END -->
-<section class="slide" data-title="شكرًا لكم">
+<section data-orig="12" class="slide" data-title="شكرًا لكم">
   <div class="end">
     <div>
       <h2 style="font-size:76px">صحتك تبدأ <em>بخطوة</em></h2>
       <p class="lead">افحص سكرك، تحرّك كل يوم، وشارك اللي تعلمته مع أهلك.</p>
-      <div class="sources">المصادر: وزارة الصحة السعودية (moh.gov.sa) · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الجمعية الأمريكية للسكري (ADA).</div>
+      <div class="sources">المصادر: وزارة الصحة السعودية (moh.gov.sa) · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الاتحاد الدولي للسكري (IDF) · الفريق الدولي للقدم السكري (IWGDF) · برنامج الوقاية من السكري (DPP) · الجمعية الأمريكية للسكري (ADA).</div>
       <div class="restartnote"><svg class="icon"><use href="#i-restart"/></svg>«التالي» هنا يعيد العرض من البداية</div>
     </div>
     <div class="endimg"><img class="photo soft" src="assets/img/family.webp" alt="عائلة سعودية"></div>

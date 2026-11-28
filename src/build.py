@@ -17,7 +17,7 @@ slides = r("slides.html").replace("{{COVERLOGO}}", cover).replace("{{BODY}}", r(
 out = r("template.html").replace("{{SLIDES}}", slides).replace("{{SCRIPT}}", "const PANC_OUT=" + json.dumps(P["OUT"]) + ", PANC_DUO=" + json.dumps(P["DUO"]) + ";" + chr(10) + r("script.js"))
 open(os.path.join(root, "index.html"), "w", encoding="utf8").write(out)
 # two screens, each playing half the deck (both open on the cover)
-for n, seq in ((1, [0, 1, 2, 3, 4, 5, 6]), (2, [0, 7, 8, 9, 10, 11, 12])):
+for n, seq in ((1, list(range(0, 10))), (2, [0] + list(range(10, 20)))):
     page = out.replace("const PANC_OUT=", f"window.SLIDE_SEQ={seq};" + chr(10) + "const PANC_OUT=", 1)
     open(os.path.join(root, f"screen-{n}.html"), "w", encoding="utf8").write(page)
     print(f"screen-{n}.html", seq)

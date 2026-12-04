@@ -48,7 +48,7 @@ const atLast = () => pos() === SEQ.length - 1 && step >= stepsOf(cur);
 function next() {
   if (step < stepsOf(cur)) { step++; applySteps(); ui(); }
   else if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]);
-  else { show(SEQ[0]); toast('بدأنا من جديد'); }
+  else { show(SEQ[0]); toast('عاد العرض إلى البداية'); }
 }
 function prev() { if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
 function ui() {
@@ -61,7 +61,7 @@ function ui() {
   $('#nextIco').innerHTML = `<use href="#${last ? 'i-restart' : 'i-next'}"/>`;
   $('#bNext').title = last ? 'إعادة العرض' : 'التالي';
   const left = n - step;
-  $('#hint').textContent = last ? 'إعادة العرض من البداية' : left > 0 ? `باقي ${left === 1 ? 'خطوة' : left === 2 ? 'خطوتين' : ar(left) + ' خطوات'} في هذي الشريحة` : '';
+  $('#hint').textContent = last ? 'إعادة العرض من البداية' : left > 0 ? `${left === 1 ? 'بقيت خطوة' : left === 2 ? 'بقيت خطوتان' : 'بقيت ' + ar(left) + ' خطوات'} في هذه الشريحة` : '';
   $('#ttl').innerHTML = `<svg class="icon"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${!slides[cur].dataset.chap && cur < slides.length - 1 && chapOf(cur) ? chapOf(cur).dataset.title + ' · ' : ''}${slides[cur].dataset.title}`;
   $('#bignum').textContent = ar(String(pos() + 1).padStart(2, '0'));
   updateNotes();
@@ -158,7 +158,7 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
   const pin = el('g', { transform: 'translate(-6 -40) scale(.5)' }, pg);
   el('path', { d: PANC_OUT, fill: 'none', stroke: '#4FB3FF', 'stroke-width': 11, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, pin);
   el('path', { d: PANC_DUO, fill: 'none', stroke: '#4FB3FF', 'stroke-width': 11, 'stroke-linecap': 'round' }, pin);
-  lab(110, 150, 'البنكرياس', 18, '#AEB7DA', pg);
+  lab(110, 176, 'البنكرياس', 18, '#AEB7DA', pg);
   const cross = el('g', { opacity: 0 }, pg); el('path', { d: 'M40 20l120 100M160 20L40 120', stroke: '#FF5A6E', 'stroke-width': 8, 'stroke-linecap': 'round' }, cross);
   const immune = el('g', { opacity: 0 }, pg);
   [[30, 10], [170, 30], [100, 120]].forEach(([x, y]) => { const c = el('g', { transform: `translate(${x} ${y})` }, immune); el('circle', { r: 14, fill: '#FFD54F' }, c); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el('line', { x1: 14 * Math.cos(a), y1: 14 * Math.sin(a), x2: 22 * Math.cos(a), y2: 22 * Math.sin(a), stroke: '#FFD54F', 'stroke-width': 4, 'stroke-linecap': 'round' }, c); } });
@@ -176,9 +176,9 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
   function sugar() { const g = el('g', {}, gLayer); el('rect', { x: -9, y: -9, width: 18, height: 18, rx: 4, fill: '#fff' }, g); el('rect', { x: -9, y: -9, width: 18, height: 6, rx: 3, fill: '#FFC2E3' }, g); return { g, x: -20 - Math.random() * 200, y: 70 + Math.random() * 90, vx: 3 + Math.random() * 2, state: 'flow' }; }
   function key() { const g = el('g', {}, kLayer); el('circle', { r: 9, fill: 'none', stroke: '#4FB3FF', 'stroke-width': 5 }, g); el('path', { d: 'M9 0h22M24 0v7M31 0v6', stroke: '#4FB3FF', 'stroke-width': 5, 'stroke-linecap': 'round' }, g); return { g, x: 230, y: 300, t: 0 }; }
   const texts = {
-    normal: '<b>الجسم السليم:</b> يرتفع السكر بعد الأكل، فيفرز البنكرياس الإنسولين (المفتاح)، فيفتح باب الخلية ويدخل الجلوكوز ويصير طاقة. والزائد يخزّنه الكبد.',
-    t1: '<b>النوع الأول:</b> الجهاز المناعي يهاجم خلايا بيتا، فلا يوجد إنسولين. الأبواب مقفلة، والسكر يتكدّس في الدم، والخلية جائعة.',
-    t2: '<b>النوع الثاني:</b> الإنسولين موجود لكن «القفل» لا يستجيب جيدًا (مقاومة الإنسولين)، فيدخل جزء بسيط ويبقى أغلب السكر في الدم.'
+    normal: '<b>الجسم السليم:</b> يرتفع السكر بعد الأكل، فيفرز البنكرياس الإنسولين (المفتاح)، فيفتح باب الخلية ويتحول الجلوكوز إلى طاقة. والزائد يخزّنه الكبد.',
+    t1: '<b>النوع الأول:</b> يهاجم جهاز المناعة خلايا البنكرياس، فلا يوجد إنسولين. تبقى الأبواب مغلقة، ويتراكم السكر في الدم، ولا تجد الخلية طاقتها.',
+    t2: '<b>النوع الثاني:</b> الإنسولين موجود، لكن القفل لا يستجيب له جيدًا، وهذا ما يسمى مقاومة الإنسولين. فيدخل جزء قليل ويبقى أغلب السكر في الدم.'
   };
   let mode = 'normal', raf, last = 0, spawn = 0, kspawn = 0, en = 0, open = 0;
   function setMode(m) {
@@ -216,9 +216,6 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
 /* ---------- 4 risk ---------- */
 hooks[K(4)] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; } };
 
-/* ---------- 3 who am I ---------- */
-hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.dataset.revealStep <= s)); } };
-
 /* ---------- 5 the room: spotlight one sign per Next ---------- */
 (function room() {
   const sc = $('#scene3d'); if (!sc) return;
@@ -239,7 +236,7 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
       $$('.pin', sc).forEach(p => { const i = +p.dataset.i; p.classList.toggle('found', i < s); p.classList.toggle('cur', i === s - 1); });
       $('#huntN').textContent = ar(s);
       $('#roomFound').innerHTML = names.slice(0, s).map((n, i) => `<li class="${i === s - 1 ? 'now' : ''}"><b>${ar(i + 1)}</b>${n}</li>`).join('');
-      $('#roomAsk').textContent = s === 0 ? 'كم علامة تشوفون؟ قولوها بصوت عالي' : s < 7 ? 'وش العلامة اللي بعدها؟' : 'لقيتوها كلها!';
+      $('#roomAsk').textContent = s === 0 ? 'كم علامة ترى في الصورة؟' : s < 7 ? 'ما العلامة التالية؟' : 'اكتملت العلامات السبع!';
       if (s === 0) moveTo({ x: 768, y: 512, r: 0 }, false);
       else { const [x, y, r] = holes[s - 1]; moveTo({ x, y, r: r * 1.15 }, s < 7 || true); }
       if (s === 7) { celebrate(); setTimeout(() => moveTo({ x: 768, y: 512, r: 1100 }, false), 900); }
@@ -251,7 +248,7 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
 /* ---------- 6 glucose meter: show reading, then reveal ---------- */
 (function meter() {
   const cfg = {
-    fast: { min: 40, max: 250, unit: 'mg/dL', tag: 'صائم ٨ ساعات', bands: [[40, 70, 'هبوط', 'var(--sky)', 'هبوط سكر! أقل من ٧٠: طبّق قاعدة ١٥×١٥'], [70, 100, 'طبيعي', 'var(--good)', 'طبيعي: من ٧٠ إلى ٩٩'], [100, 126, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٠٠–١٢٥'], [126, 251, 'سكري', 'var(--bad)', 'سكري: ١٢٦ فأكثر']] },
+    fast: { min: 40, max: 250, unit: 'mg/dL', tag: 'صائم ٨ ساعات', bands: [[40, 70, 'هبوط', 'var(--sky)', 'هبوط، أقل من ٧٠: طبّق قاعدة ١٥ في ١٥'], [70, 100, 'طبيعي', 'var(--good)', 'طبيعي: من ٧٠ إلى ٩٩'], [100, 126, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٠٠–١٢٥'], [126, 251, 'سكري', 'var(--bad)', 'سكري: ١٢٦ فأكثر']] },
     post: { min: 60, max: 320, unit: 'mg/dL', tag: 'بعد ساعتين من المحلول', bands: [[60, 140, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ١٤٠'], [140, 200, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٤٠–١٩٩'], [200, 321, 'سكري', 'var(--bad)', 'سكري: ٢٠٠ فأكثر']] },
     a1c: { min: 4, max: 10, unit: '% HbA1c', tag: 'متوسط ٢–٣ أشهر', bands: [[4, 5.7, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ٥٫٧٪'], [5.7, 6.5, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ٥٫٧–٦٫٤٪'], [6.5, 10.01, 'سكري', 'var(--bad)', 'سكري: ٦٫٥٪ فأكثر']] }
   };
@@ -269,13 +266,13 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
     const [t, v] = rounds[i], c = cfg[t]; draw(t);
     $('#gVal').textContent = t === 'a1c' ? v.toFixed(1) : v;
     const vd = $('#gVerdict'), mk = $('#gMark');
-    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'هل كان تصويتكم صحيح؟' : 'صوّتوا: هبوط؟ طبيعي؟ ما قبل السكري؟ سكري؟'}</span></div>`;
-    if (!reveal) { vd.innerHTML = '؟ ارفعوا أيديكم وصوّتوا'; vd.style.background = 'rgba(255,255,255,.08)'; vd.style.border = '1px dashed rgba(255,255,255,.3)'; mk.style.display = 'none'; return; }
+    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'الجواب الصحيح' : 'ما تصنيف هذه القراءة؟'}</span></div>`;
+    if (!reveal) { vd.innerHTML = 'صوّت قبل أن يظهر الجواب'; vd.style.background = 'rgba(255,255,255,.08)'; vd.style.border = '1px dashed rgba(255,255,255,.3)'; mk.style.display = 'none'; return; }
     const b = c.bands.find(b => v >= b[0] && v < b[1]);
     vd.innerHTML = `<svg class="icon"><use href="#i-drop"/></svg>${b[4]}`; vd.style.background = `color-mix(in srgb, ${b[3]} 22%, transparent)`; vd.style.border = `1px solid ${b[3]}`;
     mk.style.display = 'block'; mk.style.left = `${(v - c.min) / (c.max - c.min) * 100}%`;
   }
-  function reset() { draw('fast'); $('#gVal').textContent = '--'; $('#gTag').textContent = 'جاهز'; $('#gVerdict').innerHTML = 'نبدأ بأول قراءة…'; $('#gVerdict').style.cssText = 'background:rgba(255,255,255,.06)'; $('#gMark').style.display = 'none'; $('#gRound').innerHTML = ''; }
+  function reset() { draw('fast'); $('#gVal').textContent = '--'; $('#gTag').textContent = 'جاهز'; $('#gVerdict').innerHTML = 'القراءة الأولى بعد قليل'; $('#gVerdict').style.cssText = 'background:rgba(255,255,255,.06)'; $('#gMark').style.display = 'none'; $('#gRound').innerHTML = ''; }
   hooks[K(6)] = { enter: reset, step(s) { if (s === 0) return reset(); setRound(Math.floor((s - 1) / 2), (s - 1) % 2 === 1); } };
 })();
 
@@ -312,24 +309,24 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
 (function myths() {
   const data = [
     ['السكري سببه أكل السكر فقط', 0, 'السكر وحده لا يسبب المرض مباشرة. الإفراط في السعرات وزيادة الوزن يرفعان خطر النوع الثاني.'],
-    ['مريض السكري ممنوع من أي حلويات', 0, 'يقدر يتناول كميات محدودة ضمن نظام متوازن وبإشراف الطبيب أو أخصائي التغذية.'],
-    ['النوع الثاني قد يبدأ بدون أي أعراض', 1, 'قد يتطور ببطء لسنوات بلا أعراض واضحة، ولهذا الفحص الدوري مهم.'],
-    ['الأنسولين يسبب الإدمان', 0, 'الأنسولين هرمون طبيعي يحتاجه الجسم ليعيش، ولا يسبب أي إدمان.'],
-    ['استخدام الأنسولين يعني أن الحالة خطيرة', 0, 'الأنسولين علاج أساسي في بعض الحالات، وليس دليلًا على تدهور المرض.'],
+    ['مريض السكري ممنوع من أي حلويات', 0, 'يمكنه تناول كميات محدودة ضمن نظام متوازن، بإشراف الطبيب أو أخصائي التغذية.'],
+    ['النوع الثاني قد يبدأ دون أي أعراض', 1, 'قد يتطور ببطء لسنوات دون أعراض واضحة، ولهذا يُعد الفحص الدوري مهمًا.'],
+    ['الإنسولين يسبب الإدمان', 0, 'الإنسولين هرمون طبيعي يحتاجه الجسم ليعيش، ولا يسبب أي إدمان.'],
+    ['استخدام الإنسولين يعني أن الحالة خطيرة', 0, 'الإنسولين علاج أساسي في بعض الحالات، وليس دليلًا على تدهور المرض.'],
     ['الأعشاب والخلطات علاج للسكري', 0, 'لا يوجد دليل على ذلك، وقد تضر. لا تترك دواءك واستشر طبيبك.'],
     ['الرياضة تساعد في ضبط السكر', 1, 'الرياضة المنتظمة تحسّن ضبط السكر وصحة القلب، مع قياس السكر قبل النشاط وبعده.'],
     ['السكري مرض بسيط بلا مضاعفات', 0, 'إذا لم يُضبط قد يسبب مشاكل في القلب والكلى والعينين والأعصاب.']
   ];
-  $('#myths').innerHTML = data.map((d, i) => `<div class="myth"><div class="in"><div class="face front"><span class="num">${ar(i + 1)}</span><p>«${d[0]}»</p><div class="vote"><span>✓ صح</span><span>✗ خطأ</span></div></div><div class="face back"><span class="badge" style="background:${d[1] ? 'var(--good)' : 'var(--bad)'};color:${d[1] ? '#06301F' : '#fff'}">${d[1] ? 'حقيقة ✓' : 'خرافة ✗'}</span><p>${d[2]}</p></div></div></div>`).join('');
+  $('#myths').innerHTML = data.map((d, i) => `<div class="myth"><div class="in"><div class="face front"><span class="num">${ar(i + 1)}</span><p>«${d[0]}»</p><div class="vote"><span>✓ صواب</span><span>✗ خطأ</span></div></div><div class="face back${d[1] ? ' yes' : ''}"><span class="badge" style="background:${d[1] ? 'var(--good)' : 'var(--bad)'};color:${d[1] ? '#06301F' : '#fff'}">${d[1] ? 'حقيقة ✓' : 'خرافة ✗'}</span><p>${d[2]}</p></div></div></div>`).join('');
   hooks[K(9)] = { step(s) { $$('.myth').forEach((m, i) => { m.classList.toggle('flip', i < s); m.classList.toggle('cur', i === s); }); } };
 })();
 
 /* ---------- 10 living: 3 seasons, then 6 bag items ---------- */
 (function living() {
   const tips = {
-    ramadan: [['i-hand', 'راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات'], ['i-alert', 'أفطر فورًا إذا نزل السكر تحت ٧٠، أو حسّيت بأعراض هبوط أو ارتفاع'], ['i-meter', 'افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور'], ['i-syringe', 'تناول الدواء بانتظام وحسب تعليمات الطبيب'], ['i-burger', 'قلّل السكريات والدهون، وقسّم الإفطار لعدة وجبات']],
-    hajj: [['i-foot', 'البس حذاء مريح، ولا تمشِ حافيًا، وافحص قدمك كل يوم'], ['i-glass', 'اشرب الماء باستمرار'], ['i-syringe', 'خذ الدواء بانتظام في وقته'], ['i-juice', 'احمل وجبة خفيفة وسكرًا للطوارئ']],
-    travel: [['i-id', 'احمل بطاقة تعريف بالمرض'], ['i-snow', 'الإنسولين في شنطة اليد، مبرّد بدون تجميد، وليس مع العفش'], ['i-meter', 'افحص السكر بانتظام أثناء السفر'], ['i-juice', 'احمل وجبات خفيفة وسكرًا للطوارئ']]
+    ramadan: [['i-hand', 'راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات'], ['i-alert', 'أفطر فورًا إذا قلّ السكر عن ٧٠ أو زاد على ٣٠٠، أو شعرت بأعراض الهبوط'], ['i-meter', 'افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور'], ['i-syringe', 'تناول الدواء بانتظام وحسب تعليمات الطبيب'], ['i-burger', 'قلّل السكريات والدهون، وقسّم الإفطار إلى عدة وجبات']],
+    hajj: [['i-foot', 'البس حذاءً مريحًا، ولا تمشِ حافيًا، وافحص قدميك كل يوم'], ['i-glass', 'اشرب الماء باستمرار'], ['i-syringe', 'خذ الدواء بانتظام في وقته'], ['i-juice', 'احمل وجبة خفيفة وسكرًا للطوارئ']],
+    travel: [['i-id', 'احمل بطاقة تعريف بالمرض'], ['i-snow', 'ضع الإنسولين في حقيبة اليد مبرّدًا دون تجميد، لا مع الأمتعة'], ['i-meter', 'افحص السكر بانتظام أثناء السفر'], ['i-juice', 'احمل وجبات خفيفة وسكرًا للطوارئ']]
   };
   const imgs = { ramadan: 'assets/img/ramadan.webp', hajj: 'assets/img/hajj.webp', travel: 'assets/img/travel.webp' };
   const items = [['i-snow', 'إنسولين في حافظة باردة', 1, 'يُحفظ باردًا بعيدًا عن الشمس، ولا يُجمّد أبدًا.'], ['i-candy', 'علبة حلويات كبيرة', 0, 'الحلويات بكميات كبيرة ترفع السكر. يكفي سكر بسيط للطوارئ.'], ['i-meter', 'جهاز القياس والشرائح', 1, 'لقياس السكر بانتظام.'], ['i-foot', 'حذاء جديد ضيّق', 0, 'الحذاء الضيق يجرح القدم. اختر حذاءً مريحًا ومجرّبًا.'], ['i-id', 'بطاقة تعريف بالمرض', 1, 'تساعد المسعفين وقت الطوارئ.'], ['i-juice', 'عصير أو تمر للطوارئ', 1, 'لعلاج هبوط السكر بسرعة.']];
@@ -346,8 +343,8 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
       $('#packed').innerHTML = packed; $('#bagN').textContent = ar(items.slice(0, done).filter(i => i[2]).length);
       const fb = $('#bagFb'); $('#bagVote').classList.toggle('off', s < 2 || s >= 8);
       if (s < 2) fb.textContent = '';
-      else if (done === 0) fb.innerHTML = '<b style="color:var(--warn)">الأداة المضيئة:</b> تدخل الشنطة أو لا؟';
-      else { const it = items[done - 1]; fb.innerHTML = it[2] ? `<b style="color:var(--good)">تدخل ✓</b> ${it[3]}` : `<b style="color:var(--bad)">لا تدخل ✗</b> ${it[3]}`; if (done === items.length) celebrate(); }
+      else if (done === 0) fb.innerHTML = '<b style="color:var(--warn)">الغرض المضيء:</b> هل تضعه في حقيبتك؟';
+      else { const it = items[done - 1]; fb.innerHTML = it[2] ? `<b style="color:var(--good)">ضعه ✓</b> ${it[3]}` : `<b style="color:var(--bad)">لا تضعه ✗</b> ${it[3]}`; if (done === items.length) celebrate(); }
     }
   };
 })();
@@ -381,17 +378,40 @@ const ix = id => slides.indexOf(document.getElementById(id));
 /* prediabetes: the good road draws on the last step */
 hooks[ix('preDm')] = { step(s) { $('#fkGood').setAttribute('stroke-dasharray', s >= 3 ? '1 1' : '0 1'); } };
 
-/* diabetic foot: the story grows one line per step, then the way to stop it */
-hooks[ix('dfWhy')] = { step(s) {
-  $$('#dfChain li').forEach((l, i) => { l.classList.toggle('on', i < s); l.classList.toggle('cur', i === s - 1); });
-  $('#dfChain').classList.toggle('broken', s >= 5); $('#dfBreak').classList.toggle('on', s >= 5);
-  $('#dfImg1').style.opacity = s >= 5 ? 0 : 1; $('#dfImg2').style.opacity = s >= 5 ? 1 : 0;
+/* diabetic foot: nerves, vessels, the wound, then the protection */
+const listStep = (sel, s) => $$(sel).forEach((l, i) => { l.classList.toggle('on', i < s); l.classList.toggle('cur', i === s - 1); });
+hooks[ix('dfWhy')] = { step(s) { listStep('#dfChain li', s); $('#dfV').classList.toggle('hurt', s >= 3); } };
+
+/* after a meal: the picture follows the four steps */
+hooks[ix('eat')] = { step(s) { listStep('#eatL li', s); $('#eatFig').className = 'eatfig s' + s; if (reduce) $('#eatFig svg').pauseAnimations(); } };
+
+/* A1c: the same red cell with more and more sugar stuck to it (count is illustrative) */
+$$('#a1c .cell').forEach(c => { const n = +c.dataset.n; for (let i = 0; i < n; i++) {
+  const a = i * 2.39996 + .6, q = Math.sqrt((i + .5) / n) * (n < 5 ? .62 : .9), u = q * Math.cos(a) * 41, v = q * Math.sin(a) * 27, w = -.5;
+  c.insertAdjacentHTML('beforeend', `<i style="left:${50 + u * Math.cos(w) - v * Math.sin(w)}%;top:${50 + u * Math.sin(w) + v * Math.cos(w)}%;--r:${(i * 47) % 60 - 30}deg;--d:${i * 45}ms"></i>`); } });
+
+/* case quiz: each case has a misleading clue; k = the clues that decide it */
+const CASES = [
+  { img: 'reem', n: 'ريم، ١٦ سنة', c: ['وزنها زائد، ووالدتها مصابة بالسكري', 'أصبح جلد رقبتها داكنًا وسميكًا', 'لا تشعر بشيء، واكتُشف سكرها في فحص روتيني', 'لا توجد أجسام مضادة في تحليلها'], k: [1, 3], a: 't2', h: 'النوع الثاني', w: 'صغر العمر لا يعني النوع الأول دائمًا. الجلد الداكن في الرقبة علامة على مقاومة الإنسولين.' },
+  { img: 'majed', n: 'ماجد، ٣٨ سنة', c: ['نحيف ويمارس الرياضة بانتظام', 'فقد ٨ كجم خلال شهر، مع عطش شديد', 'لم تنفعه حبوب السكري', 'ظهرت أجسام مضادة في تحليله'], k: [1, 3], a: 't1', h: 'النوع الأول', w: 'قد يبدأ النوع الأول بعد الثلاثين. الأجسام المضادة تعني أن جهاز المناعة يهاجم البنكرياس.' },
+  { img: 'hind', n: 'هند، ٣١ سنة', c: ['حامل في الأسبوع الثامن', 'سكر الصائم ١٣٢، والتراكمي ٦٫٩٪', 'والداها مصابان بالنوع الثاني', 'لم تفحص سكرها قبل الحمل'], k: [0, 1], a: 't2', h: 'النوع الثاني', w: 'سكري الحمل يظهر غالبًا في منتصف الحمل. هذه الأرقام في بدايته تدل على سكري سبق الحمل.' },
+  { img: 'nasser', n: 'أبو ناصر، ٥٠ سنة', c: ['لا يشعر بأي أعراض', 'والده مصاب بالنوع الثاني', 'سكر الصائم ١١٨', 'السكر التراكمي ٦٫١٪'], k: [2, 3], a: 'pr', h: 'ما قبل السكري', w: 'أعلى من الطبيعي، وأقل من حد السكري. هذه أفضل فرصة للوقاية.' }
+];
+hooks[ix('cases')] = { enter() { $('#csImg').dataset.k = ''; }, step(s) {
+  const i = Math.floor(s / 2), open = s % 2 === 1, d = CASES[i], im = $('#csImg');
+  if (im.dataset.k !== d.img) { im.dataset.k = d.img; im.innerHTML = `<img src="assets/img/case-${d.img}.webp" alt="">`; }
+  $('#csDots').innerHTML = CASES.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
+  $('#csName').textContent = d.n;
+  $('#csClues').innerHTML = d.c.map((c, k) => `<li class="${open ? (d.k.includes(k) ? 'key' : 'dim') : ''}">${c}</li>`).join('');
+  $$('#csOpts div').forEach(o => { const ok = o.classList[0] === d.a; o.className = o.classList[0] + (open ? ok ? ' ok' : ' dim' : ''); });
+  const an = $('#csAns'); an.className = 'csans ' + d.a + (open ? ' on' : ''); an.innerHTML = `<b>${d.h}</b>${d.w}`;
+  if (s === 7) celebrate();
 } };
 
 /* injection sites: one card and one place on the body per step, then where not to, then how to rotate */
 (function sites() {
   const C = [260, 165], pts = [...Array(8)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 4; return [C[0] + 178 * Math.cos(a), C[1] + 112 * Math.sin(a)]; });
-  $('#rClock').innerHTML = `<ellipse class="rcb" cx="${C[0]}" cy="${C[1]}" rx="178" ry="112"/><circle class="rcn" cx="${C[0]}" cy="${C[1]}" r="50"/><text x="${C[0]}" y="${C[1] - 2}">السرة</text><text class="s" x="${C[0]}" y="${C[1] + 22}">ابعد ٥ سم</text>` +
+  $('#rClock').innerHTML = `<ellipse class="rcb" cx="${C[0]}" cy="${C[1]}" rx="178" ry="112"/><circle class="rcn" cx="${C[0]}" cy="${C[1]}" r="50"/><text x="${C[0]}" y="${C[1] - 2}">السرة</text><text class="s" x="${C[0]}" y="${C[1] + 22}">مسافة ٥ سم</text>` +
     pts.map(([x, y], i) => `<g class="rcp" transform="translate(${x} ${y})"><circle r="25"/><text y="9">${ar(i + 1)}</text></g>`).join('');
   let t; const dots = $$('#rClock .rcp');
   const light = n => dots.forEach((d, i) => { d.classList.toggle('on', i <= n); d.classList.toggle('cur', i === n); });
@@ -406,10 +426,10 @@ hooks[ix('dfWhy')] = { step(s) {
 
 /* real photos: question, then answer */
 const REAL = [
-  ['cgm', 'قرص أبيض على الذراع. وش هو؟', ['لصقة جرح', 'حسّاس يقيس السكر', 'ساعة ذكية'], 1, 'يقيس السكر طول اليوم ويرسله للجوال، ويقلل وخز الإصبع كثير.', 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
-  ['pens', 'أقلام… لكن ما تكتب. وش هي؟', ['أقلام تلوين', 'أقلام إنسولين', 'مقياس حرارة'], 1, 'فيها الإنسولين جاهز: يحدد الجرعة ويحقنها بإبرة صغيرة ورفيعة.', 'Marius Vassnes · CC BY-SA 4.0', '50% 50%'],
-  ['pump', 'جهاز صغير يمشي مع صاحبه. وش هو؟', ['مضخة إنسولين', 'جوال قديم', 'جهاز ضغط'], 0, 'تعطي الإنسولين شوي شوي طول اليوم، بدل ما يحقن نفسه كل مرة.', 'MallardTV · CC0', '50% 50%'],
-  ['dates', 'سكره هبط، ومعه ٣ تمرات صغيرة. تكفي كبداية؟', ['تكفي', 'لا، لازم ١٠'], 0, 'فيها ١٥ غرام سكر تقريبًا. ياكلها، وينتظر ١٥ دقيقة، ويقيس.', 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
+  ['cgm', 'ما هذا القرص الأبيض على الذراع؟', ['لصقة للجروح', 'حسّاس لقياس السكر', 'ساعة ذكية'], 1, 'يقيس السكر على مدار اليوم ويرسل القراءة إلى الجوال، ويقلل الحاجة إلى وخز الإصبع.', 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
+  ['pens', 'تشبه الأقلام، لكنها لا تكتب. ما هي؟', ['أقلام تلوين', 'أقلام إنسولين', 'مقاييس حرارة'], 1, 'يحدد المصاب جرعته بتدوير القلم، ثم يحقنها بإبرة قصيرة ورفيعة.', 'Marius Vassnes · CC BY-SA 4.0', '50% 50%'],
+  ['pump', 'جهاز صغير يلازم صاحبه. ما وظيفته؟', ['يضخ الإنسولين', 'يقيس ضغط الدم', 'يعدّ الخطوات'], 0, 'مضخة تعطي الإنسولين باستمرار عبر أنبوب رفيع تحت الجلد، وتغني عن الحقن المتكرر.', 'MallardTV · CC0', '50% 50%'],
+  ['dates', 'هبط سكره، ومعه ٣ تمرات صغيرة. هل تكفي للبداية؟', ['نعم، تكفي', 'لا، يحتاج إلى ١٠'], 0, 'فيها نحو ١٥ غرامًا من السكر. يأكلها، وينتظر ١٥ دقيقة، ثم يقيس سكره.', 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
 ];
 hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
   const i = Math.floor(s / 2), open = s % 2 === 1, d = REAL[i], im = $('#rsImg');
@@ -430,7 +450,8 @@ const meterBand = s => { const v = [92, 168, 6.9, 62][(s - 1) / 2], t = ['fast',
 const TAPS = {
   [K(1)]: s => [['.stat', nextOnly(s)]],
   [K(2)]: s => [['.mode', (el, i) => on(i !== s, i)]],
-  [K(3)]: s => [['.who', nextOnly(s)]],
+  [ix('eat')]: s => [['#eatL li', (el, i) => on(i + 1 > s, i + 1)]],
+  [ix('cases')]: s => s % 2 ? [] : [['#csOpts div', el => answer(el.classList[0] === CASES[s / 2].a, s)]],
   [ix('injSites')]: s => [['#siteMap .zone', el => +el.dataset.z], ['#siteMap .nozone', () => on(s !== 5, 5)]],
   [K(5)]: s => [['.pin', (el, i) => on(i + 1 !== s, i + 1)]],
   [K(6)]: s => [['#gTabs .tab', (el, i) => [1, 3, 5][i]], ...(s % 2 ? [['#gLegend div', (el, i) => answer(i === meterBand(s), s)]] : [])],
@@ -445,7 +466,7 @@ const TAPS = {
 function markTaps() {
   $$('[data-go],[data-wrong]').forEach(e => { delete e.dataset.go; delete e.dataset.wrong; });
   const sl = slides[cur], set = (el, v) => { if (v === 'x') el.dataset.wrong = ''; else if (v != null) el.dataset.go = v; };
-  $$('.trow,.hi,.fc,.factor,.stepn', sl).forEach(el => set(el, on(+el.dataset.step > step, +el.dataset.step)));
+  $$('.tc,.cmpq,.cmpc,.a1,.hi,.fc,.factor,.stepn', sl).forEach(el => set(el, on(+el.dataset.step > step, +el.dataset.step)));
   (TAPS[cur]?.(step) || []).forEach(([sel, f]) => $$(sel, sl).forEach((el, i) => set(el, f(el, i))));
 }
 function goStep(n) { step = clamp(n, 0, stepsOf(cur)); applySteps(); ui(); }
@@ -453,7 +474,7 @@ stage.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-wrong],[data-skip]'); if (!t || !slides[cur].contains(t)) return;
   if ('skip' in t.dataset) { if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]); }
   else if ('go' in t.dataset) goStep(+t.dataset.go);
-  else { t.classList.remove('nope'); void t.getBoundingClientRect(); t.classList.add('nope'); setTimeout(() => t.classList.remove('nope'), 900); toast('جرّبوا مرة ثانية'); }
+  else { t.classList.remove('nope'); void t.getBoundingClientRect(); t.classList.add('nope'); setTimeout(() => t.classList.remove('nope'), 900); toast('حاول مرة أخرى'); }
 });
 
 /* ---------- slide index: tap the title in the footer, or press M ---------- */

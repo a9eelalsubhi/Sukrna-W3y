@@ -1,0 +1,8 @@
+<svg class="orgsvg" viewBox="0 0 498 941" role="img" aria-label="جسم شفاف يبيّن الأعضاء">
+<g id="orgCam"><image href="assets/img/body-organs.webp" width="498" height="941"/>
+<g class="organ" data-o="eye"><circle cx="221" cy="126" r="34"/><circle cx="287" cy="126" r="34"/></g>
+<g class="organ" data-o="tooth"><circle cx="255" cy="160" r="32"/></g>
+<g class="organ" data-o="heart"><circle cx="287" cy="308" r="58"/></g>
+<g class="organ" data-o="kidney"><circle cx="217" cy="428" r="44"/><circle cx="290" cy="428" r="44"/></g>
+<g class="organ" data-o="nerve"><circle cx="205" cy="650" r="62"/><circle cx="305" cy="650" r="62"/></g>
+<g class="organ" data-o="foot"><circle cx="190" cy="892" r="50"/><circle cx="320" cy="892" r="50"/></g></g></svg>

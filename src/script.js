@@ -24,7 +24,7 @@ let tt; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.clas
 /* ---------- slides & steps ---------- */
 const slides = $$('.slide');
 /* a screen can show only part of the deck: SEQ lists the slide indexes it plays, in order */
-const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides.length);
+const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides.length && !(i === slides.indexOf($('#dfReal')) && /[?&]kids/.test(location.search))); /* ?kids leaves out the wound photos */
 const pos = () => SEQ.indexOf(cur);
 let cur = SEQ[0], step = 0;
 const prog = $('#progress');
@@ -34,7 +34,7 @@ const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide num
 const stepsOf = i => +(slides[i].dataset.steps || 0);
 function applySteps() {
   $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
-  hooks[cur]?.step?.(step);
+  hooks[cur]?.step?.(step); markTaps();
 }
 function show(i, atEnd = false) {
   slides[cur].classList.remove('active'); hooks[cur]?.leave?.();
@@ -61,7 +61,7 @@ function ui() {
   $('#bNext').title = last ? 'إعادة العرض' : 'التالي';
   const left = n - step;
   $('#hint').textContent = last ? 'إعادة العرض من البداية' : left > 0 ? `باقي ${ar(left)} ${left > 2 && left < 11 ? 'خطوات' : left === 2 ? 'خطوتين' : 'خطوة'} في هذي الشريحة` : '';
-  $('#ttl').innerHTML = `<b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${slides[cur].dataset.title}`;
+  $('#ttl').innerHTML = `<svg class="icon"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${slides[cur].dataset.title}`;
   $('#bignum').textContent = ar(String(pos() + 1).padStart(2, '0'));
   updateNotes();
 }
@@ -75,6 +75,8 @@ addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx,
 /* ---------- keyboard: presentation clickers send PageDown/PageUp or arrows ---------- */
 addEventListener('keydown', e => {
   const k = e.key;
+  if (k === 'm' || k === 'M' || k === 'ة') return toggleIndex();
+  if ($('#index').classList.contains('on')) { if (k === 'Escape') toggleIndex(false); return; }
   if (['PageDown', 'ArrowLeft', 'ArrowDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
   else if (['PageUp', 'ArrowRight', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
   else if (k === 'f' || k === 'F' || k === 'F5') { e.preventDefault(); toggleFull(); }
@@ -249,7 +251,7 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
 (function meter() {
   const cfg = {
     fast: { min: 40, max: 250, unit: 'mg/dL', tag: 'صائم ٨ ساعات', bands: [[40, 70, 'هبوط', 'var(--sky)', 'هبوط سكر! أقل من ٧٠: طبّق قاعدة ١٥×١٥'], [70, 100, 'طبيعي', 'var(--good)', 'طبيعي: من ٧٠ إلى ٩٩'], [100, 126, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٠٠–١٢٥'], [126, 251, 'سكري', 'var(--bad)', 'سكري: ١٢٦ فأكثر']] },
-    post: { min: 60, max: 320, unit: 'mg/dL', tag: 'بعد الأكل بساعتين', bands: [[60, 140, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ١٤٠'], [140, 200, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٤٠–١٩٩'], [200, 321, 'سكري', 'var(--bad)', 'سكري: ٢٠٠ فأكثر']] },
+    post: { min: 60, max: 320, unit: 'mg/dL', tag: 'بعد ساعتين من المحلول', bands: [[60, 140, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ١٤٠'], [140, 200, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٤٠–١٩٩'], [200, 321, 'سكري', 'var(--bad)', 'سكري: ٢٠٠ فأكثر']] },
     a1c: { min: 4, max: 10, unit: '% HbA1c', tag: 'متوسط ٢–٣ أشهر', bands: [[4, 5.7, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ٥٫٧٪'], [5.7, 6.5, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ٥٫٧–٦٫٤٪'], [6.5, 10.01, 'سكري', 'var(--bad)', 'سكري: ٦٫٥٪ فأكثر']] }
   };
   const rounds = [['fast', 92], ['post', 168], ['a1c', 6.9], ['fast', 62]];
@@ -258,14 +260,15 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
     $$('#gTabs .tab').forEach(x => x.classList.toggle('on', x.dataset.t === t));
     $('#gBar').innerHTML = c.bands.map(b => `<span style="flex:${Math.min(b[1], c.max) - b[0]};background:${b[3]}"></span>`).join('');
     $('#gTicks').innerHTML = [c.min, ...c.bands.slice(0, -1).map(b => b[1]), c.max].map(x => `<span>${x}</span>`).join('');
-    $('#gLegend').innerHTML = c.bands.filter(b => b[2] !== 'هبوط').map(b => `<div style="border-color:${b[3]}"><b style="color:${b[3]}">${b[2]}</b>${b[4].split(': ')[1]}</div>`).join('');
+    $('#gLegend').classList.toggle('four', c.bands.length === 4);
+    $('#gLegend').innerHTML = c.bands.map(b => `<div style="border-color:${b[3]}"><b style="color:${b[3]}">${b[2]}</b>${b[2] === 'هبوط' ? 'أقل من ٧٠' : b[4].split(': ')[1]}</div>`).join('');
     $('#gUnit').textContent = c.unit; $('#gTag').textContent = c.tag;
   }
   function setRound(i, reveal) {
     const [t, v] = rounds[i], c = cfg[t]; draw(t);
     $('#gVal').textContent = t === 'a1c' ? v.toFixed(1) : v;
     const vd = $('#gVerdict'), mk = $('#gMark');
-    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'هل كان تصويتكم صحيح؟' : 'صوّتوا: طبيعي؟ ما قبل السكري؟ سكري؟'}</span></div>`;
+    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'هل كان تصويتكم صحيح؟' : 'صوّتوا: هبوط؟ طبيعي؟ ما قبل السكري؟ سكري؟'}</span></div>`;
     if (!reveal) { vd.innerHTML = '؟ ارفعوا أيديكم وصوّتوا'; vd.style.background = 'rgba(255,255,255,.08)'; vd.style.border = '1px dashed rgba(255,255,255,.3)'; mk.style.display = 'none'; return; }
     const b = c.bands.find(b => v >= b[0] && v < b[1]);
     vd.innerHTML = `<svg class="icon"><use href="#i-drop"/></svg>${b[4]}`; vd.style.background = `color-mix(in srgb, ${b[3]} 22%, transparent)`; vd.style.border = `1px solid ${b[3]}`;
@@ -317,12 +320,12 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
 /* ---------- 10 living: 3 seasons, then 6 bag items ---------- */
 (function living() {
   const tips = {
-    ramadan: [['i-hand', 'راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات'], ['i-meter', 'افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور'], ['i-syringe', 'تناول الدواء بانتظام وحسب تعليمات الطبيب'], ['i-burger', 'قلّل السكريات والدهون، وقسّم الإفطار لعدة وجبات']],
-    hajj: [['i-walk', 'تجنب المشي الطويل والازدحام قدر الإمكان'], ['i-glass', 'اشرب الماء باستمرار'], ['i-syringe', 'خذ الدواء بانتظام في وقته'], ['i-juice', 'احمل وجبة خفيفة وسكرًا للطوارئ']],
-    travel: [['i-id', 'احمل بطاقة تعريف بالمرض'], ['i-snow', 'احفظ الإنسولين في مكان بارد'], ['i-meter', 'افحص السكر بانتظام أثناء السفر'], ['i-juice', 'احمل وجبات خفيفة وسكرًا للطوارئ']]
+    ramadan: [['i-hand', 'راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات'], ['i-alert', 'أفطر فورًا إذا نزل السكر تحت ٧٠، أو حسّيت بأعراض هبوط أو ارتفاع'], ['i-meter', 'افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور'], ['i-syringe', 'تناول الدواء بانتظام وحسب تعليمات الطبيب'], ['i-burger', 'قلّل السكريات والدهون، وقسّم الإفطار لعدة وجبات']],
+    hajj: [['i-foot', 'البس حذاء مريح، ولا تمشِ حافيًا، وافحص قدمك كل يوم'], ['i-glass', 'اشرب الماء باستمرار'], ['i-syringe', 'خذ الدواء بانتظام في وقته'], ['i-juice', 'احمل وجبة خفيفة وسكرًا للطوارئ']],
+    travel: [['i-id', 'احمل بطاقة تعريف بالمرض'], ['i-snow', 'الإنسولين في شنطة اليد، مبرّد بدون تجميد، وليس مع العفش'], ['i-meter', 'افحص السكر بانتظام أثناء السفر'], ['i-juice', 'احمل وجبات خفيفة وسكرًا للطوارئ']]
   };
   const imgs = { ramadan: 'assets/img/ramadan.webp', hajj: 'assets/img/hajj.webp', travel: 'assets/img/travel.webp' };
-  const items = [['i-snow', 'إنسولين في حافظة باردة', 1, 'يُحفظ باردًا بعيدًا عن الشمس.'], ['i-candy', 'علبة حلويات كبيرة', 0, 'الحلويات بكميات كبيرة ترفع السكر. يكفي سكر بسيط للطوارئ.'], ['i-meter', 'جهاز القياس والشرائح', 1, 'لقياس السكر بانتظام.'], ['i-foot', 'حذاء جديد ضيّق', 0, 'الحذاء الضيق يجرح القدم. اختر حذاءً مريحًا ومجرّبًا.'], ['i-id', 'بطاقة تعريف بالمرض', 1, 'تساعد المسعفين وقت الطوارئ.'], ['i-juice', 'عصير أو تمر للطوارئ', 1, 'لعلاج هبوط السكر بسرعة.']];
+  const items = [['i-snow', 'إنسولين في حافظة باردة', 1, 'يُحفظ باردًا بعيدًا عن الشمس، ولا يُجمّد أبدًا.'], ['i-candy', 'علبة حلويات كبيرة', 0, 'الحلويات بكميات كبيرة ترفع السكر. يكفي سكر بسيط للطوارئ.'], ['i-meter', 'جهاز القياس والشرائح', 1, 'لقياس السكر بانتظام.'], ['i-foot', 'حذاء جديد ضيّق', 0, 'الحذاء الضيق يجرح القدم. اختر حذاءً مريحًا ومجرّبًا.'], ['i-id', 'بطاقة تعريف بالمرض', 1, 'تساعد المسعفين وقت الطوارئ.'], ['i-juice', 'عصير أو تمر للطوارئ', 1, 'لعلاج هبوط السكر بسرعة.']];
   $('#items').innerHTML = items.map(it => `<div class="item"><svg class="icon"><use href="#${it[0]}"/></svg>${it[1]}</div>`).join('');
   let shownTab = '';
   function setTab(l) { if (l === shownTab) return; shownTab = l; $$('#ltabs .tab').forEach(b => b.classList.toggle('on', b.dataset.l === l)); $('#liveImg').src = imgs[l]; $('#tips').innerHTML = tips[l].map((t, i) => `<div class="tip" style="animation-delay:${i * 70}ms"><span class="ibox"><svg class="icon"><use href="#${t[0]}"/></svg></span>${t[1]}</div>`).join(''); }
@@ -334,7 +337,7 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
       let packed = '';
       $$('#items .item').forEach((e, i) => { const it = items[i]; e.classList.toggle('cur', i === done && s >= 2); e.classList.toggle('ok', i < done && it[2] === 1); e.classList.toggle('no', i < done && it[2] === 0); if (i < done && it[2]) packed += `<span><svg class="icon"><use href="#${it[0]}"/></svg></span>`; });
       $('#packed').innerHTML = packed; $('#bagN').textContent = ar(items.slice(0, done).filter(i => i[2]).length);
-      const fb = $('#bagFb');
+      const fb = $('#bagFb'); $('#bagVote').classList.toggle('off', s < 2 || s >= 8);
       if (s < 2) fb.textContent = '';
       else if (done === 0) fb.innerHTML = '<b style="color:var(--warn)">الأداة المضيئة:</b> تدخل الشنطة أو لا؟';
       else { const it = items[done - 1]; fb.innerHTML = it[2] ? `<b style="color:var(--good)">تدخل ✓</b> ${it[3]}` : `<b style="color:var(--bad)">لا تدخل ✗</b> ${it[3]}`; if (done === items.length) celebrate(); }
@@ -432,6 +435,100 @@ hooks[ix('dfWhy')] = { step(s) {
     else t.innerHTML = '<b>ما حسّ بلمستين من ٦ ← علامة ضعف إحساس</b>راجع الطبيب لفحص الأعصاب، وابدأ العناية اليومية بالقدم';
   } };
 })();
+
+/* injection sites: each step lights a zone on the body and its card */
+hooks[ix('injSites')] = { step(s) {
+  $$('#siteMap .zone').forEach(z => { const k = +z.dataset.z; z.classList.toggle('on', k <= s); z.classList.toggle('cur', k === s); });
+  $$('#siteCards .scard').forEach((c, i) => { c.classList.toggle('on', i < s); c.classList.toggle('cur', i === s - 1); });
+  $('#siteMap .nozone').classList.toggle('on', s >= 5); $('#siteWarn').classList.toggle('on', s >= 5);
+} };
+
+/* pen injection: one picture per step, step 5 counts ten seconds */
+(function how() {
+  let raf;
+  const stop = () => { cancelAnimationFrame(raf); $('#skArc').setAttribute('stroke-dasharray', '0 1'); $('#skN').textContent = '٠'; };
+  function count() { const t0 = performance.now() + 1100, D = reduce ? 1 : 10000;
+    (function loop(n) { const p = clamp((n - t0) / D); $('#skArc').setAttribute('stroke-dasharray', `${p} 1`); $('#skN').textContent = ar(Math.floor(p * 10)); if (p < 1) raf = requestAnimationFrame(loop); })(performance.now()); }
+  hooks[ix('injHow')] = { step(s) {
+    $$('#howL li').forEach((l, i) => { l.classList.toggle('on', i < s); l.classList.toggle('cur', i === s - 1); });
+    $$('#howV .hv').forEach((v, i) => v.classList.toggle('on', i === s - 1)); $('#howQ').classList.toggle('on', s === 0);
+    stop(); $('#skinCut').classList.toggle('in', s === 5); if (s === 5) count();
+  }, leave: stop };
+})();
+
+hooks[ix('injRotate')] = { step(s) { $('#lipoRing').classList.toggle('on', s >= 1); $('#lipoQ').classList.toggle('off', s >= 1); } };
+
+/* real photos: question, then answer */
+const REAL = [
+  ['cgm', 'قرص أبيض على الذراع، وش هو؟', ['حسّاس سكر مستمر', 'لصقة جرح', 'مضخة إنسولين'], 0, 'يقيس السكر من تحت الجلد كل كم دقيقة، ويقلل وخز الإصبع كثير.', 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
+  ['pump', 'شاشة مضخة إنسولين تعرض ٢٨٧. كيف السكر؟', ['منخفض', 'ضمن الهدف', 'مرتفع'], 2, 'الهدف أغلب اليوم بين ٧٠ و١٨٠. المضخة تعطي الإنسولين طول اليوم، وصاحبها يراقب ويتصرف.', 'MallardTV · CC0', '50% 50%'],
+  ['edema', 'هذي صورة من داخل الجسم. من وين؟', ['القلب', 'شبكية العين', 'المعدة'], 1, 'البقع الصفراء ترسبات تسربت من أوعية تضررت بسبب السكري. فحص قاع العين كل سنة يكشفها بدري.', 'National Eye Institute · Public domain', '50% 50%'],
+  ['acan', 'اسمرار مخملي في ثنية الجسم، وش ممكن يعني؟', ['قلة نظافة', 'حرق شمس', 'مقاومة إنسولين'], 2, 'اسمه الشواك الأسود، وما يروح بالفرك. يظهر غالبًا في الرقبة والإبط، ويستاهل سؤال الطبيب عن فحص السكر.', 'Brady & Rawla · CC BY-SA 4.0', '50% 60%'],
+  ['dates', 'سكرك هبط، ومعك ٣ تمرات صغيرة. تكفي كبداية؟', ['تكفي، فيها ١٥ غرام تقريبًا', 'لا، لازم ١٠ تمرات'], 0, 'تناولها، انتظر ١٥ دقيقة، ثم قس. إذا بقي أقل من ٧٠ كرّرها.', 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
+];
+hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
+  const i = Math.floor(s / 2), open = s % 2 === 1, d = REAL[i], im = $('#rsImg');
+  if (im.dataset.k !== d[0]) { im.dataset.k = d[0]; im.innerHTML = `<img src="assets/img/real/${d[0]}.webp" alt="" style="object-position:${d[6]}"><span class="cr">${d[5]}</span>`; }
+  $('#rsDots').innerHTML = REAL.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
+  $('#rsQ').textContent = d[1];
+  $('#rsOpts').innerHTML = d[2].map((o, k) => `<div class="${open ? (k === d[3] ? 'ok' : 'dim') : ''}">${o}${open && k === d[3] ? '<svg class="icon"><use href="#i-check"/></svg>' : ''}</div>`).join('');
+  $('#rsAns').textContent = d[4]; $('#rsAns').classList.toggle('on', open);
+  if (s === 9) celebrate();
+} };
+
+/* real foot photos stay blurred until Next */
+hooks[ix('dfReal')] = { step(s) { $$('#dfReal .dfrc').forEach((c, i) => c.classList.toggle('on', i < s)); $('#dfrW').classList.toggle('on', s >= 3); } };
+
+/* ---------- optional clicks: Next always works alone; a tap on an item jumps to its step or answers the question ---------- */
+const on = (cond, v) => cond ? v : null;
+const answer = (right, s) => right ? s + 1 : 'x';
+const after = s => (el, i) => on(i + 1 > s, i + 1); /* card i opens at step i+1 */
+const nextOnly = s => (el, i) => on(i === s, s + 1);
+const meterBand = s => { const v = [92, 168, 6.9, 62][(s - 1) / 2], t = ['fast', 'post', 'a1c', 'fast'][(s - 1) / 2]; return ({ fast: ['هبوط', 'طبيعي', 'ما قبل السكري', 'سكري'], post: ['طبيعي', 'ما قبل السكري', 'سكري'], a1c: ['طبيعي', 'ما قبل السكري', 'سكري'] })[t].indexOf({ 92: 'طبيعي', 168: 'ما قبل السكري', 6.9: 'سكري', 62: 'هبوط' }[v]); };
+const TAPS = {
+  [K(1)]: s => [['.stat', nextOnly(s)]],
+  [K(2)]: s => [['.mode', (el, i) => on(i !== s, i)]],
+  [K(3)]: s => [['.who', nextOnly(s)]],
+  [ix('t1Day')]: s => [['.dstep', (el, i) => i + 1]],
+  [ix('injSites')]: s => [['.scard', (el, i) => i + 1], ['.sitewarn', () => 5]],
+  [ix('injHow')]: s => [['.howl li', (el, i) => i + 1]],
+  [ix('injRotate')]: s => [['.lipo', () => on(s === 0, 1)]],
+  [ix('typeSort')]: s => s < 8 ? [['.tbin', el => { const k = ['1', '2', '1', '2', 'b', '1', '2', 'b'][s]; return answer(el.classList.contains({ 1: 'b1', 2: 'b2', b: 'b3' }[k]), s); }]] : [],
+  [K(5)]: s => [['.pin', (el, i) => on(i + 1 !== s, i + 1)]],
+  [K(6)]: s => [['#gTabs .tab', (el, i) => [1, 3, 5][i]], ...(s % 2 ? [['#gLegend div', (el, i) => answer(i === meterBand(s), s)]] : [])],
+  [ix('preDm')]: s => [['.pn2', () => 1], ['.preq', () => 2], ['.fork', () => on(s < 3, 3)]],
+  [K(7)]: s => [...(s === 0 ? [['#hypoChips .chip', el => answer(el.dataset.ok === '1', 0)]] : []), ['.rule', () => on(s !== 2, 2)]],
+  [K(8)]: s => [['.ocard', (el, i) => on(i + 1 !== s, i + 1)]],
+  [ix('realSee')]: s => s % 2 ? [] : [['#rsOpts div', (el, i) => answer(i === REAL[s / 2][3], s)]],
+  [ix('dfReal')]: s => [['.dfrc', after(s)]],
+  [ix('dfWhy')]: s => [['.dfchain', () => on(s !== 5, s < 4 ? 4 : 5)]],
+  [ix('dfTouch')]: s => [['.tpt', (el, i) => on(i + 1 > s, i + 1)]],
+  [K(9)]: s => [['.myth.cur .vote span', (el, i) => answer(i === (s === 2 || s === 6 ? 0 : 1), s)]],
+  [K(10)]: s => [['#ltabs .tab', (el, i) => on(i !== s, i)], ...(s >= 2 && s < 8 ? [['#bagVote span', el => answer((el.dataset.v === '1') === [1, 0, 1, 0, 1, 1][s - 2] > 0, s)]] : [])]
+};
+function markTaps() {
+  $$('[data-go],[data-wrong]').forEach(e => { delete e.dataset.go; delete e.dataset.wrong; });
+  const sl = slides[cur], set = (el, v) => { if (v === 'x') el.dataset.wrong = ''; else if (v != null) el.dataset.go = v; };
+  $$('.fact,.rung,.factor,.dfcause,.stepn,.rfact,.rplan', sl).forEach(el => set(el, on(+el.dataset.step > step, +el.dataset.step)));
+  (TAPS[cur]?.(step) || []).forEach(([sel, f]) => $$(sel, sl).forEach((el, i) => set(el, f(el, i))));
+}
+function goStep(n) { step = clamp(n, 0, stepsOf(cur)); applySteps(); ui(); }
+stage.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-wrong],[data-skip]'); if (!t || !slides[cur].contains(t)) return;
+  if ('skip' in t.dataset) { if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]); }
+  else if ('go' in t.dataset) goStep(+t.dataset.go);
+  else { t.classList.remove('nope'); void t.getBoundingClientRect(); t.classList.add('nope'); setTimeout(() => t.classList.remove('nope'), 900); toast('جرّبوا مرة ثانية'); }
+});
+
+/* ---------- slide index: tap the title in the footer, or press M ---------- */
+const ixEl = $('#index');
+function toggleIndex(v = !ixEl.classList.contains('on')) {
+  ixEl.classList.toggle('on', v); if (!v) return;
+  $('#ixg').innerHTML = SEQ.map((i, k) => `<button data-p="${k}" class="${i === cur ? 'cur' : ''}"><b>${ar(k + 1)}</b>${slides[i].dataset.title}</button>`).join('');
+}
+$('#ttl').onclick = () => toggleIndex(true); $('#ixClose').onclick = () => toggleIndex(false);
+$('#ixg').onclick = e => { const b = e.target.closest('button'); if (b) { toggleIndex(false); show(SEQ[+b.dataset.p]); } };
+window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

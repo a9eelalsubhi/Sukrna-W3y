@@ -184,6 +184,7 @@ input[type=range]{width:100%;margin-top:18px;accent-color:var(--pink2);height:30
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
 .legend div{border-radius:16px;padding:14px;background:var(--glass);border:1px solid var(--line);font-size:16px;line-height:1.6}
 .legend b{display:block;font-size:18px}
+.legend.four{grid-template-columns:repeat(4,1fr)}
 .challenge{margin-top:18px;display:flex;gap:10px;align-items:center;font-size:18px;color:var(--muted)}
 
 /* emergency */
@@ -438,7 +439,7 @@ body.portrait .sign{height:248px}
 body.portrait .cols{grid-template-columns:1fr!important}
 body.portrait .sign.more{height:auto}
 /* meter */
-body.portrait .gm .device{transform:scale(.72);margin-bottom:-120px}
+body.portrait .gm .device{transform:scale(.72);margin-bottom:-72px}
 /* emergency */
 body.portrait .story{padding:20px}
 /* body */
@@ -627,6 +628,111 @@ body.portrait .rung{min-height:0!important}
 body.portrait .tsort{grid-template-columns:1fr 1fr;height:auto}
 body.portrait .tmid{grid-column:span 2;order:-1}
 body.portrait .fork{min-height:340px}
+/* ---------- real photos ---------- */
+.rp{position:relative;overflow:hidden;border-radius:22px;background:#0C1145}
+.rp img,.rp>svg{display:block;width:100%;height:100%;object-fit:cover}
+.cr{position:absolute;left:8px;bottom:8px;z-index:2;direction:ltr;font-size:12px;line-height:1;padding:6px 8px;border-radius:8px;background:rgba(7,10,38,.78);color:#E6EBFF}
+.sources a{color:#8FCBFF}
+/* injection sites */
+.sites{display:grid;grid-template-columns:560px 1fr;gap:24px;margin-top:18px}
+.sitemap{display:grid;grid-template-columns:1fr 1fr;padding:18px 14px 12px;height:566px}
+.sitemap figure{margin:0;display:flex;flex-direction:column;align-items:center;min-height:0}
+.sitemap svg{flex:1;min-height:0;width:100%}
+.sitemap figcaption{font-size:17px;font-weight:700;color:#C9D0EE}
+.zone path{fill:rgba(255,255,255,.10);stroke:rgba(255,255,255,.55);stroke-width:4;stroke-dasharray:10 12;transition:.5s;opacity:0}
+.zone.on path{opacity:1;fill:rgba(255,93,177,.55);stroke:#FF5DB1;stroke-dasharray:none}
+.zone.cur path{fill:#FF5DB1;stroke:#fff;animation:zonep 1.3s ease-in-out infinite}
+@keyframes zonep{50%{fill:#FF9ACD}}
+.navel{fill:#fff;opacity:.55}
+.nozone{opacity:0;transition:.5s}.nozone.on{opacity:1}
+.nozone circle{fill:#3A0B26;stroke:#FF5A6E;stroke-width:7}.nozone path{stroke:#FF5A6E;stroke-width:9;stroke-linecap:round}
+.sitecards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr auto;gap:14px;height:566px}
+.scard{display:grid;grid-template-columns:46% 1fr;overflow:hidden;border-radius:22px;min-height:0;opacity:.16;transition:opacity .5s,box-shadow .4s}
+.scard.on{opacity:1}.scard.cur{box-shadow:0 0 0 3px var(--pink2) inset,0 20px 50px rgba(0,0,0,.25)}
+.scard .rp{border-radius:0;height:100%;min-height:0;margin:3px;border-radius:19px}
+.scard .cr{font-size:10.5px;left:5px;bottom:5px;padding:5px 6px;max-width:calc(100% - 10px);white-space:normal;line-height:1.25}
+.figcrop{background:linear-gradient(165deg,#1B2470,#0C1145)}
+.zfill{fill:#FF5DB1}
+.sct{padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.sct b{font-family:var(--serif);font-size:30px;line-height:1.2}
+.sct i{font-style:normal;font-size:16px;font-weight:700;color:#FFD54F}
+.sct small{font-size:16.5px;line-height:1.55;color:#D3D9F2}
+.sitewarn{grid-column:span 2;display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:20px;background:linear-gradient(165deg,#5A1533,#2A0C25);font-size:18px;line-height:1.55;opacity:.12;transition:.5s}
+.sitewarn.on{opacity:1}.sitewarn b{display:block;font-size:20px}.sitewarn .icon{width:38px;height:38px;color:#FF8A99;flex:none}
+/* injection steps */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px;align-items:stretch}
+.howl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.howl li{display:flex;gap:16px;align-items:center;padding:12px 18px;border-radius:20px;font-size:23px;font-weight:700;line-height:1.4;opacity:.25;transition:.4s}
+.howl li small{display:block;font-size:17px;font-weight:400;color:#C9D0EE;line-height:1.5}
+.howl li>b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1);font-size:22px}
+.howl li.on{opacity:.75}.howl li.cur{opacity:1;background:linear-gradient(165deg,#1B2470,#10164F);box-shadow:0 0 0 2px var(--pink2) inset}
+.howl li.cur>b{background:var(--pink)}
+.howv{min-height:560px}
+.hv img,.hv svg{display:block;width:100%;height:100%;object-fit:cover}
+.hv,.hv0{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.hv.on,.hv0.on{opacity:1}
+.hv0{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(165deg,#161C63,#0C1145);font-size:22px;color:#C9D0EE}
+.hv0 b{font-family:var(--serif);font-size:48px;color:#fff}
+.skl .w{fill:#fff!important}
+.skl text{font-size:25px;font-weight:700;fill:#4A2A12;text-anchor:start;font-family:var(--sans)}
+#skN{font-size:76px;font-weight:900;fill:#fff;font-family:var(--serif)}.sku{font-size:20px;fill:#C9D0EE;font-family:var(--sans)}
+#skPen{transform:translateY(-110px);transition:transform .9s cubic-bezier(.3,.9,.4,1)}.in #skPen{transform:none}
+#skDrop{fill:#4FB3FF;opacity:0;transition:opacity 1.2s .9s}.in #skDrop{opacity:.95}
+/* rotation */
+.rot{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;margin-top:20px}
+.lipo{height:572px}
+#lipoRing{fill:none;stroke:#FFD54F;stroke-width:12;stroke-linecap:round;stroke-dasharray:0 1;transition:stroke-dasharray 1.1s}
+#lipoRing.on{stroke-dasharray:1 1}
+.lipoq{position:absolute;inset-inline-start:16px;top:16px;padding:12px 18px;border-radius:16px;background:rgba(7,10,38,.82);font-size:20px;transition:.4s}
+.lipoq b{display:block;font-size:15px;color:#FFD54F}.lipoq.off{opacity:0}
+.rotr{display:grid;grid-template-rows:auto auto 1fr auto;gap:12px}
+.rfact,.rplan{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:22px}
+.rfact b,.rplan b{font-size:22px;display:block;margin-bottom:2px}.rfact p,.rplan p{margin:0;font-size:18px;line-height:1.6;color:#D3D9F2}
+.rotr .goodf{grid-column:auto}
+.rplan svg{width:205px;flex:none}.rfact.reveal:not(.shown),.rplan.reveal:not(.shown){opacity:.12;transform:none}.rfact.reveal,.rplan.reveal{transform:none}
+#rotQ path{fill:rgba(255,255,255,.12)}.rplan.shown #rotQ path{animation:rotq 4.8s infinite}
+#rotQ path:nth-child(2){animation-delay:1.2s!important}#rotQ path:nth-child(3){animation-delay:2.4s!important}#rotQ path:nth-child(4){animation-delay:3.6s!important}
+@keyframes rotq{0%,24%{fill:#FF5DB1}26%,100%{fill:rgba(255,255,255,.12)}}
+.rqn text{fill:#fff;font-size:30px;font-weight:900;text-anchor:middle;font-family:var(--sans)}
+/* real photo quiz */
+.rsee{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:20px;align-items:center}
+.rseeimg{height:566px}.rseeimg img{animation:fadein .5s}@keyframes fadein{from{opacity:0}}
+.rdots{display:flex;gap:8px;margin-bottom:16px}.rdots i{width:34px;height:8px;border-radius:9px;background:rgba(255,255,255,.14)}.rdots i.on{background:var(--pink2)}
+.rseeq h3{font-size:38px}
+.rsopts{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.rsopts div{padding:15px 20px;border-radius:18px;background:rgba(255,255,255,.07);font-size:23px;font-weight:700;display:flex;justify-content:space-between;align-items:center;transition:.3s}
+.rsopts div.ok{background:rgba(47,211,154,.22);box-shadow:0 0 0 2px var(--good) inset}.rsopts div.dim{opacity:.35}
+.rsans{margin-top:18px;padding:18px 20px;border-radius:20px;font-size:20px;line-height:1.7;min-height:126px;opacity:0;transition:.4s}.rsans.on{opacity:1}
+/* real diabetic foot */
+.dfr{display:grid;grid-template-columns:1fr 1fr .92fr;gap:22px;margin-top:18px}
+.dfrc .rp{height:400px}.dfrc .rp img{filter:blur(34px) brightness(.6);transform:scale(1.12);transition:filter .8s,transform .8s}.dfrc.on .rp img{filter:none;transform:none}
+.dfrt{padding:14px 4px 0;opacity:.0;transition:.5s}.dfrc.on .dfrt{opacity:1}.dfrt b{font-size:24px}.dfrt p{margin:4px 0 0;font-size:18px;line-height:1.6;color:#D3D9F2}
+.dfrw{position:relative;padding:24px;min-height:400px}
+.dfrw0{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:26px;font-size:19px;line-height:1.6}.dfrw0 b{font-size:24px;color:#FFD54F}.dfrw0 p{margin:0;color:#D3D9F2}.dfrw0 .icon{width:54px;height:54px;color:#FFD54F}
+.dfrw{display:flex;flex-direction:column;justify-content:center}.dfrw1{opacity:0;transition:.5s}.dfrw.on .dfrw1{opacity:1}.dfrw.on .dfrw0{display:none}
+.dfrw1 h3{font-size:27px}.dfrw1 ul{margin:14px 0;padding:0 22px 0 0;font-size:20px;line-height:1.6}.dfrw1 li{margin-bottom:10px}.dfrw1 p{font-size:19px;color:#FFB3BD;margin:0}
+.skip{margin-top:6px;padding:12px 22px;border-radius:14px;background:rgba(255,255,255,.12);font-weight:700}
+/* bag vote */
+.bagrow{display:flex;align-items:center;gap:14px;min-height:62px;margin-top:12px}.bagrow .feedback{margin:0;flex:1;min-height:0}
+.bagvote{display:flex;gap:8px}.bagvote span{padding:11px 18px;border-radius:14px;background:rgba(255,255,255,.1);font-size:18px;font-weight:700}.bagvote.off{display:none}
+.fkl.good{top:6px!important;line-height:1.35}.fork{padding-top:26px}
+/* optional clicks and the slide index */
+[data-go],[data-wrong],[data-skip]{cursor:pointer}
+.nope{animation:shake .4s;box-shadow:0 0 0 3px var(--bad) inset!important}
+.ttl{cursor:pointer}.ttl .icon{width:20px;height:20px;vertical-align:-4px;margin-inline-end:8px;color:var(--muted)}
+.drops{flex-wrap:nowrap}.drops svg{flex:none}
+.index{position:absolute;inset:0;z-index:60;background:rgba(7,10,38,.97);display:none;flex-direction:column;justify-content:center;padding:40px 64px}
+.index.on{display:flex}.index h3{font-size:44px;margin-bottom:22px}
+.ixg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ixg button{display:flex;align-items:center;gap:12px;min-height:96px;padding:12px 16px;border:0;border-radius:18px;background:linear-gradient(165deg,#161C63,#0C1145);text-align:start;font-size:19px;font-weight:700;line-height:1.4}
+.ixg button b{font-family:var(--serif);font-size:32px;color:var(--sky);min-width:40px}.ixg button.cur{box-shadow:0 0 0 3px var(--pink2) inset}
+.ixc{position:absolute;left:54px;top:40px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.12);display:grid;place-items:center}
+body.portrait .drops{gap:3px}body.portrait .drops svg{width:10px;height:14px}body.portrait .drops svg.cur{width:16px;height:21px}
+body.portrait .sites,body.portrait .how,body.portrait .rot,body.portrait .rsee,body.portrait .dfr{grid-template-columns:1fr;gap:16px}
+body.portrait .sitemap{height:500px}body.portrait .sitecards{height:660px}
+body.portrait .howv{min-height:500px;order:-1}body.portrait .lipo{height:480px}body.portrait .rseeimg{height:520px}
+body.portrait .dfr{grid-template-columns:1fr 1fr}body.portrait .dfrw{grid-column:span 2}body.portrait .index{padding:40px 36px}body.portrait .ixg{grid-template-columns:repeat(3,1fr)}
+body.portrait .ixc{left:36px}body.portrait .dfrw{min-height:330px}
 </style>
 </head>
 <body>
@@ -731,22 +837,22 @@ body.portrait .fork{min-height:340px}
   <p class="lead">قبل كل كشف: كل واحد يخمّن بصوت عالي، والأقرب يكسب.</p>
   <div class="statsrow">
     <div class="stats">
-      <div class="stat panel hidden" data-reveal-step="1" data-count="500" data-suffix="M+">
+      <div class="stat panel hidden" data-reveal-step="1" data-count="589" data-suffix="M">
         <div class="stat-top"><div class="ibox"><svg class="icon"><use href="#i-family"/></svg></div><span class="pill">حول العالم</span></div>
-        <div><div class="big"><span class="num">؟</span></div><div class="lbl" data-text="أكثر من ٥٠٠ مليون مصاب حول العالم">كم مصاب حول العالم؟</div></div>
+        <div><div class="big"><span class="num">؟</span></div><div class="lbl" data-text="٥٨٩ مليون بالغ حول العالم، يعني ١ من كل ٩">كم بالغ مصاب حول العالم؟</div></div>
       </div>
       <div class="stat panel hidden" data-reveal-step="2" data-count="5.3" data-suffix="M">
         <div class="stat-top"><div class="ibox"><svg class="icon"><use href="#i-heart"/></svg></div><span class="pill">في المملكة</span></div>
-        <div><div class="big"><span class="num">؟</span></div><div class="lbl" data-text="حوالي ٥٫٣ مليون مصاب في المملكة">وكم مصاب عندنا في المملكة؟</div></div>
+        <div><div class="big"><span class="num">؟</span></div><div class="lbl" data-text="حوالي ٥٫٣ مليون بالغ في المملكة، يعني ١ من كل ٥ تقريبًا">وكم مصاب عندنا في المملكة؟</div></div>
       </div>
       <div class="stat panel hidden" data-reveal-step="3" data-count="90" data-suffix="%">
         <div class="stat-top"><div class="ibox"><svg class="icon"><use href="#i-search"/></svg></div><span class="pill">النوع الثاني</span></div>
-        <div><div class="big"><span class="num">؟</span></div><div class="lbl" data-text="من الحالات في المملكة من النوع الثاني، وأغلب عوامل خطره بأيدينا">كم نسبة النوع الثاني من الحالات؟</div></div>
+        <div><div class="big"><span class="num">؟</span></div><div class="lbl" data-text="أكثر من ٩٠٪ من الحالات عالميًا من النوع الثاني، وكثير من عوامل خطره بأيدينا">كم نسبة النوع الثاني من الحالات؟</div></div>
       </div>
     </div>
     <img class="photo soft famimg" src="assets/img/family.webp" alt="عائلة سعودية من عدة أجيال">
   </div>
-  <template class="note">اسأل: كم مصاب حول العالم؟ خلّهم يخمّنون، ثم «التالي» يكشف الرقم. كرر مع المملكة ثم نسبة النوع الثاني. الرسالة: الكشف المبكر يكتشف المرض قبل الأعراض، ويبدأ العلاج في الوقت المناسب.</template>
+  <template class="note">اسأل: كم مصاب حول العالم؟ خلّهم يخمّنون، ثم «التالي» يكشف الرقم. كرر مع المملكة ثم نسبة النوع الثاني. الأرقام للبالغين ٢٠–٧٩ سنة من أطلس الاتحاد الدولي للسكري ٢٠٢٥، وأكثر من ٤ من كل ١٠ مصابين عالميًا ما يدرون. الرسالة: الكشف المبكر يكتشف المرض قبل الأعراض، ويبدأ العلاج في الوقت المناسب.</template>
 </section>
 
 <!-- 2 INSULIN KEY -->
@@ -803,10 +909,10 @@ body.portrait .fork{min-height:340px}
       <div class="fact panel reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-family"/></svg></span><div><b>من يصاب؟</b><p>يظهر في أي عمر، وأشيع عند الأطفال والمراهقين والشباب. يمثل نحو ٥–١٠٪ من حالات السكري.</p></div></div>
       <div class="fact panel reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-hourglass"/></svg></span><div><b>أعراضه سريعة</b><p>خلال أيام أو أسابيع: عطش شديد، كثرة تبول، نزول وزن، تعب.</p></div></div>
       <div class="fact panel alertf reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>إذا تأخر التشخيص: الحماض الكيتوني</b><p>غثيان وترجيع، ألم بطن، نفَس برائحة فواكه، تنفس سريع ونعاس. <span class="hot">هذي طوارئ</span>.</p></div></div>
-      <div class="fact panel goodf reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-syringe"/></svg></span><div><b>العلاج: الإنسولين مدى الحياة</b><p>بالقلم أو المضخة. لا توجد حاليًا طريقة مثبتة لمنعه، لكن مع العلاج يعيش حياة طبيعية.</p></div></div>
+      <div class="fact panel goodf reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-syringe"/></svg></span><div><b>العلاج: الإنسولين مدى الحياة</b><p>بالقلم أو المضخة. ما فيه طريقة تمنعه نهائيًا، لكن مع العلاج يعيش حياة طبيعية.</p></div></div>
     </div>
   </div>
-  <template class="note">«التالي» يكشف: السبب، ثم من يصاب، ثم الأعراض وعلامات الحماض الكيتوني، ثم العلاج. أكّد: النوع الأول ليس بسبب الحلويات، والحماض الكيتوني حالة طوارئ تحتاج المستشفى فورًا. المصدر: CDC وADA.</template>
+  <template class="note">«التالي» يكشف: السبب، ثم من يصاب، ثم الأعراض وعلامات الحماض الكيتوني، ثم العلاج. أكّد: النوع الأول ليس بسبب الحلويات، والحماض الكيتوني حالة طوارئ تحتاج المستشفى فورًا. إذا سُئلت عن المنع: يوجد دواء (تيبليزوماب) قد يؤخّر ظهور المرض عند بعض الأشخاص المعرضين له من عمر ٨ سنوات، لكنه لا يمنعه. المصدر: CDC وADA 2026.</template>
 </section>
 
 <!-- T1 DAY -->
@@ -829,6 +935,90 @@ body.portrait .fork{min-height:340px}
     <div class="dstep panel"><span class="dt">قبل النوم</span><span class="ibox"><svg class="icon"><use href="#i-moon"/></svg></span><b>الإنسولين القاعدي</b><small>طويل المفعول مرة يوميًا، أو المضخة تعطيه طول اليوم</small></div>
   </div>
   <template class="note">كل «التالي» يتقدم بالخط البياني خلال اليوم ويكشف خطوة. الفكرة: مريض النوع الأول يعوّض الإنسولين بنفسه، بجرعة قاعدية طول اليوم وجرعة مع كل وجبة، ويقيس باستمرار. المنطقة الخضراء ٧٠–١٨٠ هي الهدف المعتمد لأجهزة القياس المستمر (ADA).</template>
+</section>
+
+<!-- INJECTION SITES -->
+<section class="slide" id="injSites" data-title="أماكن حقن الإنسولين" data-steps="5">
+  <h2>وين <em>ينحقن الإنسولين</em>؟</h2>
+  <p class="lead">تحت الجلد في طبقة الدهون، وليس في العضل. <b style="color:#fff">أشّروا على جسمكم: وين تتوقعون؟</b></p>
+  <div class="sites">
+    <div class="sitemap panel" id="siteMap">
+      <figure><svg viewBox="-12 -10 525 1140" role="img" aria-label="مقدمة الجسم: البطن ومقدمة الفخذ">
+        <defs><linearGradient id="figFade" x1="0" y1="0" x2="0" y2="1"><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="figMask"><rect x="-12" y="-10" width="525" height="1140" fill="url(#figFade)"/></mask></defs>
+        <image href="assets/img/real/figure.webp" width="501" height="1290" mask="url(#figMask)"/>
+        <g class="zone" data-z="1"><path d="M140 585q111-24 222 0q10 80-4 160q-107 34-214 0q-14-80-4-160z"/></g>
+        <circle class="navel" cx="251" cy="668" r="5"/>
+        <g class="zone" data-z="3"><path d="M112 935q42-12 84 2q4 90-10 165q-30 10-58-2q-18-80-16-165zM390 935q-42-12-84 2q-4 90 10 165q30 10 58-2q18-80 16-165z"/></g>
+        <g class="nozone"><circle cx="251" cy="668" r="50"/><path d="M216 633l70 70M286 633l-70 70"/></g>
+      </svg><figcaption>من قدام</figcaption></figure>
+      <figure><svg viewBox="-12 -10 525 1140" role="img" aria-label="خلف الجسم: خلف الذراع وأعلى الأرداف">
+        <image href="assets/img/real/figure.webp" width="501" height="1290" mask="url(#figMask)"/>
+        <g class="zone" data-z="2"><path d="M10 430q26-12 54 0q4 74-8 146q-26 8-50 0q-6-74 4-146zM491 430q-26-12-54 0q-4 74 8 146q26 8 50 0q6-74-4-146z"/></g>
+        <g class="zone" data-z="4"><path d="M124 765q44-12 92 0q6 50-4 92q-44 14-94 2q-6-50 6-94zM378 765q-44-12-92 0q-6 50 4 92q44 14 94 2q6-50-6-94z"/></g>
+      </svg><figcaption>من ورا</figcaption></figure>
+    </div>
+    <div class="sitecards" id="siteCards">
+      <div class="scard panel"><div class="rp"><img src="assets/img/real/abdomen.webp" alt="رجل يحقن الإنسولين في بطنه" style="object-position:40% 88%"><span class="cr">Marcus Martell · CC0</span></div><div class="sct"><b>البطن</b><i>الأسرع امتصاصًا</i><small>بعيد ٥ سم عن السرة من كل جهة</small></div></div>
+      <div class="scard panel"><div class="rp"><img src="assets/img/real/arm.webp" alt="حقنة تحت الجلد في أعلى الذراع" style="object-position:72% 50%"><span class="cr">BCIT · CC BY 4.0</span></div><div class="sct"><b>خلف الذراع</b><i>سريع بعد البطن</i><small>الجزء العلوي من ورا، وأسهل إذا ساعدك أحد</small></div></div>
+      <div class="scard panel"><div class="rp"><img src="assets/img/real/pinch.webp" alt="رسم طبي لحقنة في مقدمة الفخذ" style="object-position:50% 40%"><span class="cr">رسم طبي: BruceBlaus · CC BY-SA 4.0</span></div><div class="sct"><b>الفخذ</b><i>أبطأ</i><small>أعلى الفخذ من قدام ومن الخارج، بعيد عن الركبة</small></div></div>
+      <div class="scard panel"><div class="rp figcrop"><svg viewBox="40 600 421 260" preserveAspectRatio="xMidYMid slice"><image href="assets/img/real/figure.webp" width="501" height="1290"/><path class="zfill" d="M124 765q44-12 92 0q6 50-4 92q-44 14-94 2q-6-50 6-94zM378 765q-44-12-92 0q-6 50 4 92q44 14 94 2q6-50-6-94z"/></svg></div><div class="sct"><b>أعلى الأرداف</b><i>الأبطأ</i><small>الجزء العلوي الخارجي فقط</small></div></div>
+      <div class="sitewarn" id="siteWarn"><svg class="icon"><use href="#i-x"/></svg><div><b>وين ما نحقن؟</b>حول السرة (٥ سم)، وفوق الندوب والشامات، وفي أي كتلة أو كدمة أو جلد ملتهب.</div></div>
+    </div>
+  </div>
+  <template class="note">اسأل: وين ينحقن الإنسولين؟ خلّهم يأشرون على أجسامهم، ثم كل «التالي» يضيء مكان: البطن، خلف الذراع، الفخذ، أعلى الأرداف، وآخر خطوة الأماكن الممنوعة. فرق السرعة واضح مع الإنسولين البشري، وأقل أهمية مع الأنواع السريعة الحديثة. صورتا البطن والذراع حقيقيتان، والفخذ رسم طبي. المكان والجرعة يحددهما الفريق المعالج. المصدر: ADA 2026 وتوصيات FITTER Forward 2025.</template>
+</section>
+
+<!-- INJECTION STEP BY STEP -->
+<section class="slide" id="injHow" data-title="حقنة القلم خطوة بخطوة" data-steps="6">
+  <h2>حقنة القلم <em>خطوة بخطوة</em></h2>
+  <div class="how">
+    <ol class="howl" id="howL">
+      <li><b>١</b><div>اغسل يديك وافحص القلم<small>نوع الإنسولين صحيح، والتاريخ ساري، وشكله طبيعي</small></div></li>
+      <li><b>٢</b><div>ركّب إبرة جديدة كل مرة<small>طول ٤ ملم يكفي أغلب الناس، كبار وصغار</small></div></li>
+      <li><b>٣</b><div>جرّب القلم بوحدتين<small>ارفعه لفوق واضغط لين تطلع قطرة</small></div></li>
+      <li><b>٤</b><div>اختر الجرعة والمكان<small>الجرعة من طبيبك، والمكان غير مكان أمس</small></div></li>
+      <li><b>٥</b><div>أدخلها بزاوية ٩٠° وعدّ إلى ١٠<small>اضغط الزر للآخر، عدّ ١٠ ثوانٍ، ثم اسحبها</small></div></li>
+      <li><b>٦</b><div>ارمِ الإبرة في علبة الأدوات الحادة<small>ولا تشارك قلمك مع أحد، حتى لو غيّرت الإبرة</small></div></li>
+    </ol>
+    <div class="howv rp" id="howV">
+      <div class="hv"><img src="assets/img/real/pens.webp" alt="قلما إنسولين"><span class="cr">Marius Vassnes · CC BY-SA 4.0</span></div>
+      <div class="hv"><img src="assets/img/real/needles.webp" alt="إبرة قلم طولها ٤ ملم"><span class="cr">Marius Vassnes · CC BY-SA 4.0</span></div>
+      <div class="hv"><img src="assets/img/real/pen.webp" alt="قلم إنسولين بدون غطاء"><span class="cr">Marius Vassnes · CC BY-SA 4.0</span></div>
+      <div class="hv"><img src="assets/img/real/abdomen.webp" alt="رجل يحقن الإنسولين في بطنه"><span class="cr">Marcus Martell · CC0</span></div>
+      <div class="hv"><svg viewBox="0 0 760 560" preserveAspectRatio="xMidYMax slice" id="skinCut" role="img" aria-label="مقطع في الجلد: الإبرة تصل إلى طبقة الدهون ولا تصل إلى العضل">
+        <rect width="760" height="560" fill="#0C1145"/>
+        <path d="M0 262q190-10 380 0t380 0v70H0z" fill="#F0BF9B"/><path d="M0 300q190-10 380 0t380 0v160H0z" fill="#FFD98A"/>
+        <g fill="#FFC95C" opacity=".75"><circle cx="60" cy="345" r="26"/><circle cx="130" cy="390" r="32"/><circle cx="210" cy="345" r="24"/><circle cx="270" cy="412" r="30"/><circle cx="520" cy="350" r="28"/><circle cx="590" cy="405" r="32"/><circle cx="670" cy="350" r="26"/><circle cx="715" cy="415" r="28"/><circle cx="480" cy="420" r="24"/><circle cx="40" cy="430" r="22"/></g>
+        <path d="M0 452q190-12 380 0t380 0v108H0z" fill="#B0475F"/><path d="M0 486q190-12 380 0t380 0M0 520q190-12 380 0t380 0" stroke="#8E3049" stroke-width="6" fill="none"/>
+        <g class="skl"><text x="724" y="290">الجلد</text><text x="724" y="384">الدهون: هنا</text><text x="724" y="512" class="w">العضل: لا</text></g>
+        <g id="skPen"><rect x="377" y="236" width="6" height="106" fill="#E8EDF8"/><path d="M352 196h56l-12 44h-32z" fill="#CFE8D8"/><rect x="346" y="20" width="68" height="180" rx="10" fill="#E5832E"/><rect x="364" y="70" width="32" height="96" rx="6" fill="#FFE7CF"/><rect x="346" y="-60" width="68" height="84" fill="#173C8F"/></g>
+        <g id="skDrop"><circle cx="380" cy="352" r="14"/><circle cx="356" cy="364" r="9"/><circle cx="404" cy="366" r="10"/></g>
+        <path d="M383 214h60M443 214v46" stroke="#fff" stroke-width="3" fill="none" opacity="0"/>
+        <g id="skCount"><circle cx="150" cy="128" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle id="skArc" cx="150" cy="128" r="84" fill="none" stroke="#FF5DB1" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 150 128)"/><text id="skN" x="150" y="140" text-anchor="middle">٠</text><text x="150" y="174" text-anchor="middle" class="sku">ثوانٍ</text></g>
+      </svg></div>
+      <div class="hv"><img src="assets/img/real/sharps.webp" alt="علبة حمراء للأدوات الحادة"><span class="cr">Joe Mabel · CC BY-SA 3.0</span></div>
+      <div class="hv0" id="howQ"><b>وش أول خطوة؟</b><span>قولوها قبل ما نكمل</span></div>
+    </div>
+  </div>
+  <template class="note">كل «التالي» خطوة مع صورتها. في الخطوة الخامسة عدّوا مع بعض بصوت عالي إلى ١٠: التوصيات الحديثة تقول ١٠ ثوانٍ مثاليًا، و٣ ثوانٍ على الأقل. إذا كان الشخص نحيفًا جدًا أو طفلًا صغيرًا قد يطلب منه الفريق الطبي رفع ثنية من الجلد. بعض الأقلام خطواتها تختلف قليلًا، والمرجع نشرة القلم والممرض أو المثقف الصحي. هذا شرح توعوي وليس تدريبًا على الحقن. المصدر: FITTER Forward 2025 وADA 2026.</template>
+</section>
+
+<!-- ROTATION -->
+<section class="slide" id="injRotate" data-title="ليش نبدّل المكان؟" data-steps="4">
+  <h2>ليش <em>نبدّل مكان</em> الحقنة؟</h2>
+  <div class="rot">
+    <div class="rp lipo"><svg viewBox="0 0 1023 995" preserveAspectRatio="xMidYMid slice"><image href="assets/img/real/lipo.webp" width="1023" height="995"/><ellipse id="lipoRing" cx="255" cy="385" rx="215" ry="285" pathLength="1"/></svg><span class="cr">Radschläger13 · CC BY 4.0</span><div class="lipoq" id="lipoQ"><b>صورة حقيقية</b><span>وش الغريب في هذا البطن؟</span></div></div>
+    <div class="rotr">
+      <div class="rfact panel reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><div><b>تكتّل دهني تحت الجلد</b><p>كتلة ليّنة تطلع من تكرار الحقن في نفس المكان.</p></div></div>
+      <div class="rfact panel reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>يخرّب مفعول الإنسولين</b><p>الامتصاص يصير مو ثابت: مرة يرتفع السكر، ومرة يهبط فجأة بدون سبب واضح.</p></div></div>
+      <div class="rplan panel reveal" data-step="3">
+        <svg viewBox="0 0 260 210" aria-label="البطن مقسوم أربعة أجزاء، جزء لكل أسبوع"><g id="rotQ"><path d="M126 14H60Q22 14 22 60V99H92A36 36 0 0 1 126 67z"/><path d="M134 14H200Q238 14 238 60V99H168A36 36 0 0 0 134 67z"/><path d="M134 196H200Q238 196 238 150V107H168A36 36 0 0 1 134 139z"/><path d="M126 196H60Q22 196 22 150V107H92A36 36 0 0 0 126 139z"/></g><circle cx="130" cy="103" r="5" fill="#fff"/><g class="rqn"><text x="62" y="64">١</text><text x="198" y="64">٢</text><text x="198" y="162">٣</text><text x="62" y="162">٤</text></g></svg>
+        <div><b>الحل: خطة تبديل</b><p>مثال: قسّم البطن أربعة أجزاء، وكل أسبوع جزء. وبين الحقنة والثانية مسافة إصبعين.</p></div>
+      </div>
+      <div class="rfact panel goodf reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-check"/></svg></span><div><b>تحسس المكان قبل كل حقنة</b><p>لقيت كتلة؟ ابعد عنها وكلّم طبيبك: الجرعة قد تحتاج تقل لما تنتقل لمكان سليم.</p></div></div>
+    </div>
+  </div>
+  <template class="note">الصورة حقيقية لتكتل دهني (Lipohypertrophy) حول السرة بسبب حقن الإنسولين. اسأل: وش الغريب؟ ثم «التالي» يحدد الكتلة. مهم: لما ينتقل الشخص من الكتلة إلى جلد سليم، يمتص الإنسولين أفضل وقد يهبط سكره، لذلك يراجع طبيبه ويقيس أكثر. تقسيم البطن مثال شائع، والخطة يرتبها الفريق المعالج. المصدر: ADA 2026 وFITTER.</template>
 </section>
 
 <!-- T2 DEEP -->
@@ -870,7 +1060,7 @@ body.portrait .fork{min-height:340px}
 <!-- 4 RISK -->
 <section data-orig="4" class="slide" data-title="ارفع يدك" data-steps="5">
   <h2>متى لازم <em>تفحص السكر</em>؟</h2>
-  <p class="lead">من عمر ٣٥ سنة حتى بدون أعراض، وقبلها إذا عندك أحد عوامل الخطر. <b style="color:#fff">ارفع يدك إذا ينطبق عليك أي عامل:</b></p>
+  <p class="lead">من عمر ٣٥ سنة حتى بدون أعراض، وقبلها إذا عندك زيادة وزن مع عامل خطر ثاني. <b style="color:#fff">ارفع يدك إذا ينطبق عليك أي عامل:</b></p>
   <div class="risk">
     <div class="factors">
       <div class="factor reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-hourglass"/></svg></span><span>العمر ٣٥ سنة فأكثر<small>الخطر يزيد مع العمر</small></span></div>
@@ -884,10 +1074,10 @@ body.portrait .fork{min-height:340px}
     </div>
     <div class="meter panel">
       <div class="handwrap" id="riskHand"><svg class="icon" style="width:110px;height:110px;color:var(--warn)"><use href="#i-hand"/></svg><div class="verdict">كم يد ارتفعت؟</div></div>
-      <div class="reveal" data-step="5" style="text-align:center"><div class="bigv">عامل واحد يكفي</div><div class="verdict" style="color:var(--warn)">إذا رفعت يدك ولو مرة: افحص سكرك الآن، حتى بدون أعراض.</div><div class="note">الفحص بسيط: سكر صائم أو سكر تراكمي.</div></div>
+      <div class="reveal" data-step="5" style="text-align:center"><div class="bigv">عامل واحد يكفي تسأل</div><div class="verdict" style="color:var(--warn)">إذا رفعت يدك ولو مرة: اسأل طبيبك متى تفحص سكرك، حتى بدون أعراض.</div><div class="note">الفحص بسيط: سكر صائم أو سكر تراكمي.</div></div>
     </div>
   </div>
-  <template class="note">كل «التالي» يعرض عاملين. اطلب من الحضور رفع اليد إذا انطبق عليهم أي عامل. في الأخير: عامل واحد يكفي ليفحص الشخص سكره مبكرًا.</template>
+  <template class="note">كل «التالي» يعرض عاملين. اطلب من الحضور رفع اليد إذا انطبق عليهم أي عامل. في الأخير: عامل واحد يكفي ليسأل الشخص طبيبه عن الفحص. التوصية (ADA 2026): الفحص للجميع من ٣٥ سنة، وقبلها لمن عنده زيادة وزن مع عامل خطر، ومن سبق لها سكري الحمل تفحص دوريًا مدى الحياة. وللأطفال: من عمر ١٠ سنوات أو بداية البلوغ إذا كان فيه زيادة وزن مع عامل خطر.</template>
 </section>
 
 <!-- 5 SIGNS: the room -->
@@ -921,14 +1111,14 @@ body.portrait .fork{min-height:340px}
   <div class="gm">
     <div style="padding-top:6px"><div class="device"><div class="screen"><div class="val" id="gVal">--</div><div class="u" id="gUnit">mg/dL</div><div class="tag" id="gTag">جاهز</div></div><div class="btns"><i></i><i></i></div><div class="strip"></div></div></div>
     <div>
-      <div class="tabs" id="gTabs"><span class="tab on" data-t="fast">السكر الصائم</span><span class="tab" data-t="post">بعد الأكل بساعتين</span><span class="tab" data-t="a1c">السكر التراكمي HbA1c</span></div>
+      <div class="tabs" id="gTabs"><span class="tab on" data-t="fast">السكر الصائم</span><span class="tab" data-t="post">بعد ساعتين من محلول الجلوكوز</span><span class="tab" data-t="a1c">السكر التراكمي HbA1c</span></div>
       <div class="range"><div class="bar" id="gBar"></div><div class="marker" id="gMark"></div><div class="ticks" id="gTicks"></div></div>
       <div class="verdict2" id="gVerdict"></div>
       <div class="legend" id="gLegend"></div>
       <div class="challenge" id="gRound"></div>
     </div>
   </div>
-  <template class="note">كل قراءة تظهر أولًا بدون تصنيف: اطلب من الحضور التصويت بالأيدي (طبيعي، ما قبل السكري، سكري)، ثم «التالي» يكشف. ما قبل السكري فرصة ذهبية: تعديل نمط الحياة قد يرجّع السكر للطبيعي.</template>
+  <template class="note">كل قراءة تظهر أولًا بدون تصنيف: اطلب من الحضور التصويت بالأيدي (طبيعي، ما قبل السكري، سكري)، ثم «التالي» يكشف. اختبار محلول الجلوكوز (OGTT) يُعمل في المختبر: يشرب الشخص ٧٥ غرام جلوكوز ويُقاس سكره بعد ساعتين. التشخيص يكون بتحليل مختبر ويحتاج عادة نتيجة ثانية تؤكده، وليس بقراءة جهاز البيت. ما قبل السكري فرصة ذهبية: تعديل نمط الحياة قد يرجّع السكر للطبيعي.</template>
 </section>
 
 <!-- PREDIABETES -->
@@ -948,11 +1138,11 @@ body.portrait .fork{min-height:340px}
         <circle cx="660" cy="190" r="22" fill="#FFD54F"/>
       </svg>
       <div class="fkl you">أنت هنا</div>
-      <div class="fkl bad">بدون تغيير<br><b>غالبًا يتطور للنوع الثاني</b></div>
+      <div class="fkl bad">بدون تغيير<br><b>خطر أعلى للنوع الثاني</b></div>
       <div class="fkl good reveal" data-step="3">مع تغيير نمط الحياة<br><b>الخطر يقل ٥٨٪</b><small>نزول ٧٪ من الوزن + ١٥٠ دقيقة نشاط أسبوعيًا</small></div>
     </div>
   </div>
-  <template class="note">ما قبل السكري: السكر أعلى من الطبيعي لكن أقل من حد السكري. «التالي» يكشف الأرقام، ثم إن أغلبهم ما يدرون (CDC)، ثم الطريقين. في دراسة برنامج الوقاية من السكري (DPP)، نزول ٧٪ من الوزن مع ١٥٠ دقيقة نشاط أسبوعيًا خفّض خطر التحول للنوع الثاني ٥٨٪.</template>
+  <template class="note">ما قبل السكري: السكر أعلى من الطبيعي لكن أقل من حد السكري. «التالي» يكشف الأرقام، ثم إن أغلبهم ما يدرون (إحصائية CDC في أمريكا)، ثم الطريقين. في دراسة برنامج الوقاية من السكري (DPP)، نزول ٧٪ من الوزن مع ١٥٠ دقيقة نشاط أسبوعيًا خفّض خطر التحول للنوع الثاني ٥٨٪.</template>
 </section>
 
 
@@ -964,13 +1154,13 @@ body.portrait .fork{min-height:340px}
       <div class="who2"><div class="emimg"><img class="photo soft" id="hypoImg" src="assets/img/hypo.webp" alt="رجل يتعرق ويشعر بالدوخة"><img class="photo soft" id="juiceImg" src="assets/img/juice.webp" alt="رجل يشرب عصيرًا" style="opacity:0"></div>
         <p>«أبو فهد» أخذ جرعته وتأخر على الأكل. الآن <b>يتعرّق ويرتجف</b>، ويحس بجوع ودوخة، وقلبه سريع. <b>وهو واعٍ.</b> ماذا تعطيه؟</p></div>
       <div class="chips" id="hypoChips">
-        <div class="chip" data-ok="1">كوب عصير أو ٣ تمرات</div>
+        <div class="chip" data-ok="1">نصف كوب عصير أو ٣ تمرات صغيرة</div>
         <div class="chip" data-ok="0">جرعة إنسولين</div>
         <div class="chip" data-ok="0">ماء فقط</div>
         <div class="chip" data-ok="0">ينتظر لين وقت الأكل</div>
       </div>
-      <div class="feedback reveal" data-step="1"><b style="color:var(--good)">الجواب: سكريات سريعة.</b> ١٥ غرام: كوب عصير، أو ٣ تمرات، أو ملعقة عسل. الإنسولين يخفضه أكثر، والماء لا يرفعه، والانتظار قد يفقده وعيه.</div>
-      <div class="alert reveal" data-step="4"><b>إذا فقد الوعي:</b> لا شيء بالفم (حتى لا يختنق)، اتصل بالإسعاف <b>997</b> فورًا، ضعه على جانبه، وراقب التنفس والنبض. ويُحقن بالجلوكاجون إن توفر.</div>
+      <div class="feedback reveal" data-step="1"><b style="color:var(--good)">الجواب: سكريات سريعة.</b> ١٥ غرام: نصف كوب عصير (١٢٠ مل)، أو ٣ تمرات صغيرة، أو ملعقة كبيرة عسل. الإنسولين يخفضه أكثر، والماء لا يرفعه، والانتظار قد يفقده وعيه.</div>
+      <div class="alert reveal" data-step="4"><b>إذا فقد الوعي:</b> لا شيء بالفم (حتى لا يختنق)، اتصل بالإسعاف <b>997</b> فورًا، ضعه على جانبه، وراقب التنفس والنبض. ويُعطى الجلوكاجون إن توفر (حقنة أو بخاخ أنف).</div>
     </div>
     <div class="story panel">
       <h3 style="font-size:30px">قاعدة <span style="color:var(--pink2)">١٥ × ١٥</span></h3>
@@ -983,10 +1173,10 @@ body.portrait .fork{min-height:340px}
           <div><b>٤</b>بعد التحسّن: وجبة خفيفة فيها نشويات وبروتين</div>
         </div>
       </div>
-      <div class="alert reveal" data-step="3" style="background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.5)"><b style="color:#FFD08A">وعند ارتفاع السكر:</b> اشرب ماء كثير، والتزم بجرعتك دون زيادة من نفسك، وتجنب السكريات. فوق ٣٠٠ ملغ/دل، أو غثيان وقيء، أو رائحة أسيتون: الطوارئ فورًا (احتمال حماض كيتوني).</div>
+      <div class="alert reveal" data-step="3" style="background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.5)"><b style="color:#FFD08A">وعند ارتفاع السكر:</b> اشرب ماء كثير، والتزم بجرعتك دون زيادة من نفسك، وتجنب السكريات. إذا بقي فوق ٣٠٠ ملغ/دل، أو غثيان وقيء، أو رائحة أسيتون: الطوارئ فورًا (احتمال حماض كيتوني).</div>
     </div>
   </div>
-  <template class="note">اسأل: ماذا تعطيه؟ خلّهم يجاوبون، ثم «التالي» يكشف الجواب. بعدها قاعدة ١٥×١٥ (العدّاد يعمل تلقائيًا)، ثم التعامل مع ارتفاع السكر، ثم فقدان الوعي.</template>
+  <template class="note">اسأل: ماذا تعطيه؟ خلّهم يجاوبون، ثم «التالي» يكشف الجواب. بعدها قاعدة ١٥×١٥ (العدّاد يعمل تلقائيًا؛ ويكرر إذا بقي السكر أقل من ٧٠)، ثم التعامل مع ارتفاع السكر، ثم فقدان الوعي.</template>
 </section>
 
 <!-- 8 COMPLICATIONS -->
@@ -1032,6 +1222,21 @@ body.portrait .fork{min-height:340px}
   <template class="note">كل «التالي» يبرز عضوًا. السبب: ارتفاع السكر لفترات طويلة يتلف الأوعية الدموية والأعصاب. ضبط السكر والفحوصات الدورية تمنع أغلبها أو تكشفها مبكرًا.</template>
 </section>
 
+<!-- REAL PHOTOS QUIZ -->
+<section class="slide" id="realSee" data-title="صور حقيقية" data-steps="9">
+  <h2>صورة حقيقية: <em>وش تشوفون؟</em></h2>
+  <div class="rsee">
+    <div class="rseeimg rp" id="rsImg"></div>
+    <div class="rseeq">
+      <div class="rdots" id="rsDots"></div>
+      <h3 id="rsQ"></h3>
+      <div class="rsopts" id="rsOpts"></div>
+      <div class="rsans panel" id="rsAns"></div>
+    </div>
+  </div>
+  <template class="note">خمس صور حقيقية. في كل صورة: اقرأ السؤال والخيارات، صوّتوا بالأيدي، ثم «التالي» يكشف الجواب. الصور: حسّاس السكر المستمر، شاشة مضخة إنسولين، صورة شبكية عليها ترسبات بسبب السكري، الشواك الأسود (Acanthosis nigricans)، وثلاث تمرات. نبّه بلطف: اسمرار الجلد ليس قلة نظافة، ولا نشير لأحد من الحضور.</template>
+</section>
+
 <!-- 13 DIABETIC FOOT: why -->
 <section class="slide" id="dfWhy" data-title="القدم السكري" data-steps="5">
   <span class="dfchap"><svg class="icon"><use href="#i-foot"/></svg>ملف القدم السكري · فريق الجراحة</span>
@@ -1056,6 +1261,21 @@ body.portrait .fork{min-height:340px}
   </div>
   <template class="note">ثلاثة أسباب تجتمع: ضعف الإحساس، وضعف الدورة الدموية، وضعف المناعة. «التالي» يكشف كل سبب، ثم سلسلة الأحداث من حصاة صغيرة إلى البتر، وآخر خطوة توضّح أن كسر السلسلة يبدأ من الفحص اليومي.</template>
 </section>
+<!-- REAL DIABETIC FOOT -->
+<section class="slide" id="dfReal" data-title="صور القدم السكري" data-steps="3">
+  <span class="dfchap"><svg class="icon"><use href="#i-foot"/></svg>ملف القدم السكري · فريق الجراحة</span>
+  <h2>كيف يبدو <em>الجرح المتأخر</em>؟</h2>
+  <div class="dfr">
+    <div class="dfrc"><div class="rp" id="dfr1"><img src="assets/img/real/ulcer.webp" alt="جرح أسود في إصبع القدم الكبير"><span class="cr">Intermedichbo · CC BY-SA 3.0</span></div><div class="dfrt"><b>جرح في الإصبع الكبير</b><p>السواد نسيج ميت. غالبًا بدأ بجرح صغير ما أحد انتبه له.</p></div></div>
+    <div class="dfrc"><div class="rp" id="dfr2"><img src="assets/img/real/charcot.webp" alt="قدم متورمة ومشوهة الشكل"><span class="cr">Medicalpal · CC BY-SA 4.0</span></div><div class="dfrt"><b>قدم شاركو</b><p>لما يضعف الإحساس، العظام تنكسر ويتغير شكل القدم، والشخص يكمل مشي.</p></div></div>
+    <div class="dfrw panel" id="dfrW">
+      <div class="dfrw0"><svg class="icon"><use href="#i-eye"/></svg><b>تنبيه: صور طبية حقيقية</b><p>اللي ما يحب يشوف الجروح يغمض عيونه، أو نتخطى.</p><span class="skip" data-skip>تخطّي الصور</span></div>
+      <div class="dfrw1"><h3>نفس اليوم للطبيب إذا شفت:</h3><ul><li>جرح أو فقاعة في القدم، حتى لو ما يألم</li><li>احمرار أو تورّم أو سخونة في قدم وحدة</li><li>لون أزرق أو أسود</li><li>إفرازات أو ريحة</li></ul><p><b>وإذا معها حرارة أو تعب شديد: الطوارئ.</b></p></div>
+    </div>
+  </div>
+  <template class="note">نبّه قبل ما تكشف: الصور طبية حقيقية. للابتدائي أو لمن يتحسس اضغط «تخطّي الصور». «التالي» يكشف الجرح، ثم قدم شاركو، ثم متى يراجع الطبيب. الرسالة ليست التخويف: أغلب هذي الحالات تُمنع بالفحص اليومي والعلاج المبكر. المصدر: IWGDF وADA 2026.</template>
+</section>
+
 <!-- 14 DIABETIC FOOT: Ipswich touch test -->
 <section class="slide" id="dfTouch" data-title="اختبار اللمس" data-steps="7">
   <h2>اختبار <em>اللمسة الخفيفة</em>: ٦ لمسات في ١٠ ثوانٍ</h2>
@@ -1109,7 +1329,7 @@ body.portrait .fork{min-height:340px}
       <div class="bagtop"><span class="act">ماذا يدخل الشنطة؟ صوّتوا</span><span class="score" style="font-size:30px"><span id="bagN">٠</span>/٤</span></div>
       <div class="bagzone"><svg viewBox="0 0 260 200"><rect x="40" y="60" width="180" height="134" rx="28" fill="#CC338B"/><rect x="40" y="60" width="180" height="40" rx="20" fill="#E5469E"/><path d="M95 60V40a12 12 0 0 1 12-12h46a12 12 0 0 1 12 12v20" fill="none" stroke="#E5469E" stroke-width="12"/><rect x="118" y="120" width="24" height="24" rx="4" fill="#fff"/><path d="M130 124v16M122 132h16" stroke="#CC338B" stroke-width="4"/></svg><div class="packed" id="packed"></div></div>
       <div class="items" id="items"></div>
-      <div class="feedback" id="bagFb" style="min-height:56px"></div>
+      <div class="bagrow"><div class="feedback" id="bagFb"></div><div class="bagvote" id="bagVote"><span data-v="1">تدخل</span><span data-v="0">ما تدخل</span></div></div>
     </div>
   </div>
   <template class="note">«التالي» ينقل بين رمضان والحج والسفر. بعدها لعبة الشنطة: الأداة المضيئة، اسأل: تدخل الشنطة أو لا؟ ثم «التالي» يكشف. قبل رمضان لازم مراجعة الطبيب لمعرفة إمكانية الصيام وضبط الجرعات.</template>
@@ -1121,7 +1341,7 @@ body.portrait .fork{min-height:340px}
   <div class="path">
     <svg class="road" viewBox="0 0 1470 330" preserveAspectRatio="none"><path d="M1420 250 C1250 250 1230 90 1060 90 S840 250 700 250 S480 90 330 90 S120 250 40 250" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/><path id="roadDone" d="M1420 250 C1250 250 1230 90 1060 90 S840 250 700 250 S480 90 330 90 S120 250 40 250" fill="none" stroke="#FF5DB1" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" style="transition:stroke-dasharray .9s"/></svg>
     <div class="stepn reveal" data-step="1" style="right:0;top:110px"><img class="disc" src="assets/img/scale.webp" alt=""><b>١. وزن صحي</b><small>حتى نزول بسيط في الوزن يفرق</small></div>
-    <div class="stepn reveal" data-step="2" style="right:290px;top:-40px"><img class="disc" src="assets/img/walk.webp" alt=""><b>٢. تحرّك بانتظام</b><small>٣٠ دقيقة يوميًا على الأقل</small></div>
+    <div class="stepn reveal" data-step="2" style="right:290px;top:-40px"><img class="disc" src="assets/img/walk.webp" alt=""><b>٢. تحرّك بانتظام</b><small>١٥٠ دقيقة أسبوعيًا: ٣٠ دقيقة ٥ أيام</small></div>
     <div class="stepn reveal" data-step="3" style="right:610px;top:110px"><img class="disc" src="assets/img/plate.webp" alt=""><b>٣. غذاء متوازن</b><small>أقل سكريات ودهون مشبعة</small></div>
     <div class="stepn reveal" data-step="4" style="right:910px;top:-40px"><img class="disc" src="assets/img/nosmoke.webp" alt=""><b>٤. أقلع عن التدخين</b><small>يحمي قلبك وأوعيتك</small></div>
     <div class="stepn reveal" data-step="5" style="right:1210px;top:110px"><img class="disc" src="assets/img/checkup.webp" alt=""><b>٥. افحص دوريًا</b><small>خاصة بعد ٣٥ أو مع عوامل الخطر</small></div>
@@ -1132,7 +1352,7 @@ body.portrait .fork{min-height:340px}
     <div class="check panel"><span class="ibox"><svg class="icon"><use href="#i-eye"/></svg></span><b>فحص العين</b><small>سنويًا</small></div>
     <div class="check panel"><span class="ibox"><svg class="icon"><use href="#i-kidney"/></svg></span><b>وظائف الكلى</b><small>سنويًا</small></div>
     <div class="check panel"><span class="ibox"><svg class="icon"><use href="#i-heart"/></svg></span><b>الكوليسترول</b><small>سنويًا</small></div>
-    <div class="check panel"><span class="ibox"><svg class="icon"><use href="#i-foot"/></svg></span><b>فحص القدمين</b><small>كل زيارة</small></div>
+    <div class="check panel"><span class="ibox"><svg class="icon"><use href="#i-foot"/></svg></span><b>فحص القدمين</b><small>سنويًا، وكل زيارة إذا ضعف الإحساس</small></div>
     <div class="check panel"><span class="ibox"><svg class="icon"><use href="#i-bp"/></svg></span><b>الضغط والوزن</b><small>كل مراجعة</small></div>
   </div>
   <template class="note">كل «التالي» يضيف خطوة على الطريق، وهذا شعار الحملة: بخطوة وعي. ثم الفحوصات الدورية للمصابين، ومواعيدها يحددها الطبيب حسب الحالة.</template>
@@ -1144,7 +1364,8 @@ body.portrait .fork{min-height:340px}
     <div>
       <h2 style="font-size:76px">صحتك تبدأ <em>بخطوة</em></h2>
       <p class="lead">افحص سكرك، تحرّك كل يوم، وشارك اللي تعلمته مع أهلك.</p>
-      <div class="sources">المصادر: وزارة الصحة السعودية (moh.gov.sa) · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الاتحاد الدولي للسكري (IDF) · الفريق الدولي للقدم السكري (IWGDF) · برنامج الوقاية من السكري (DPP) · الجمعية الأمريكية للسكري (ADA).</div>
+      <div class="sources">المصادر: معايير الرعاية ٢٠٢٦ (ADA) · أطلس السكري ٢٠٢٥ (IDF) · توصيات حقن الإنسولين (FITTER Forward 2025) · وزارة الصحة السعودية (moh.gov.sa) · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الفريق الدولي للقدم السكري (IWGDF) · برنامج الوقاية من السكري (DPP) · الجمعية الأمريكية للسكري (ADA).</div>
+      <div class="sources">الصور الحقيقية من ويكيميديا كومنز برخص مفتوحة، واسم المصور والرخصة على كل صورة. <a href="credits.html" target="_blank" rel="noopener">قائمة الصور وروابطها</a></div>
       <div class="restartnote"><svg class="icon"><use href="#i-restart"/></svg>«التالي» هنا يعيد العرض من البداية</div>
     </div>
     <div class="endimg"><img class="photo soft" src="assets/img/family.webp" alt="عائلة سعودية"></div>
@@ -1163,6 +1384,7 @@ body.portrait .fork{min-height:340px}
     <button class="nextc" id="bNext" title="التالي"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="rgba(255,255,255,.15)"/><circle id="ringArc" cx="50" cy="50" r="46" stroke="#fff" pathLength="1" stroke-dasharray="0 1" stroke-linecap="round"/></svg><svg class="icon" id="nextIco"><use href="#i-next"/></svg></button>
   </div>
 </footer>
+<div class="index" id="index"><h3>الفهرس</h3><button class="ixc" id="ixClose" title="إغلاق"><svg class="icon"><use href="#i-x"/></svg></button><div class="ixg" id="ixg"></div></div>
 
 </div></div>
 
@@ -1173,7 +1395,7 @@ body.portrait .fork{min-height:340px}
 
 <script src="assets/js/gsap.min.js"></script>
 <script>
-window.SLIDE_SEQ=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+window.SLIDE_SEQ=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const PANC_OUT="M52 170 A18.4 18.4 0 0 1 58 140 A18.7 18.7 0 0 1 78 116 A17.2 17.2 0 0 1 104 104 A16.8 16.8 0 0 1 132 104 A16.8 16.8 0 0 1 160 104 A17.0 17.0 0 0 1 188 100 A17.2 17.2 0 0 1 216 94 A17.2 17.2 0 0 1 244 88 A17.2 17.2 0 0 1 272 82 A17.1 17.1 0 0 1 300 77 A17.1 17.1 0 0 1 328 72 A17.1 17.1 0 0 1 356 67 A15.7 15.7 0 0 1 382 64 A13.3 13.3 0 0 1 404 66 C416 68 420 80 410 88 C384 96 352 106 320 118 C280 132 250 150 232 176 C214 204 210 240 180 256 C150 272 100 262 78 240 C58 220 50 196 52 170 Z", PANC_DUO="M122 74 C60 74 20 128 22 190 C24 252 70 292 142 290 C182 289 208 276 222 258";
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
@@ -1201,7 +1423,7 @@ let tt; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.clas
 /* ---------- slides & steps ---------- */
 const slides = $$('.slide');
 /* a screen can show only part of the deck: SEQ lists the slide indexes it plays, in order */
-const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides.length);
+const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides.length && !(i === slides.indexOf($('#dfReal')) && /[?&]kids/.test(location.search))); /* ?kids leaves out the wound photos */
 const pos = () => SEQ.indexOf(cur);
 let cur = SEQ[0], step = 0;
 const prog = $('#progress');
@@ -1211,7 +1433,7 @@ const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide num
 const stepsOf = i => +(slides[i].dataset.steps || 0);
 function applySteps() {
   $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
-  hooks[cur]?.step?.(step);
+  hooks[cur]?.step?.(step); markTaps();
 }
 function show(i, atEnd = false) {
   slides[cur].classList.remove('active'); hooks[cur]?.leave?.();
@@ -1238,7 +1460,7 @@ function ui() {
   $('#bNext').title = last ? 'إعادة العرض' : 'التالي';
   const left = n - step;
   $('#hint').textContent = last ? 'إعادة العرض من البداية' : left > 0 ? `باقي ${ar(left)} ${left > 2 && left < 11 ? 'خطوات' : left === 2 ? 'خطوتين' : 'خطوة'} في هذي الشريحة` : '';
-  $('#ttl').innerHTML = `<b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${slides[cur].dataset.title}`;
+  $('#ttl').innerHTML = `<svg class="icon"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${slides[cur].dataset.title}`;
   $('#bignum').textContent = ar(String(pos() + 1).padStart(2, '0'));
   updateNotes();
 }
@@ -1252,6 +1474,8 @@ addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx,
 /* ---------- keyboard: presentation clickers send PageDown/PageUp or arrows ---------- */
 addEventListener('keydown', e => {
   const k = e.key;
+  if (k === 'm' || k === 'M' || k === 'ة') return toggleIndex();
+  if ($('#index').classList.contains('on')) { if (k === 'Escape') toggleIndex(false); return; }
   if (['PageDown', 'ArrowLeft', 'ArrowDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
   else if (['PageUp', 'ArrowRight', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
   else if (k === 'f' || k === 'F' || k === 'F5') { e.preventDefault(); toggleFull(); }
@@ -1426,7 +1650,7 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
 (function meter() {
   const cfg = {
     fast: { min: 40, max: 250, unit: 'mg/dL', tag: 'صائم ٨ ساعات', bands: [[40, 70, 'هبوط', 'var(--sky)', 'هبوط سكر! أقل من ٧٠: طبّق قاعدة ١٥×١٥'], [70, 100, 'طبيعي', 'var(--good)', 'طبيعي: من ٧٠ إلى ٩٩'], [100, 126, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٠٠–١٢٥'], [126, 251, 'سكري', 'var(--bad)', 'سكري: ١٢٦ فأكثر']] },
-    post: { min: 60, max: 320, unit: 'mg/dL', tag: 'بعد الأكل بساعتين', bands: [[60, 140, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ١٤٠'], [140, 200, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٤٠–١٩٩'], [200, 321, 'سكري', 'var(--bad)', 'سكري: ٢٠٠ فأكثر']] },
+    post: { min: 60, max: 320, unit: 'mg/dL', tag: 'بعد ساعتين من المحلول', bands: [[60, 140, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ١٤٠'], [140, 200, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٤٠–١٩٩'], [200, 321, 'سكري', 'var(--bad)', 'سكري: ٢٠٠ فأكثر']] },
     a1c: { min: 4, max: 10, unit: '% HbA1c', tag: 'متوسط ٢–٣ أشهر', bands: [[4, 5.7, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ٥٫٧٪'], [5.7, 6.5, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ٥٫٧–٦٫٤٪'], [6.5, 10.01, 'سكري', 'var(--bad)', 'سكري: ٦٫٥٪ فأكثر']] }
   };
   const rounds = [['fast', 92], ['post', 168], ['a1c', 6.9], ['fast', 62]];
@@ -1435,14 +1659,15 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
     $$('#gTabs .tab').forEach(x => x.classList.toggle('on', x.dataset.t === t));
     $('#gBar').innerHTML = c.bands.map(b => `<span style="flex:${Math.min(b[1], c.max) - b[0]};background:${b[3]}"></span>`).join('');
     $('#gTicks').innerHTML = [c.min, ...c.bands.slice(0, -1).map(b => b[1]), c.max].map(x => `<span>${x}</span>`).join('');
-    $('#gLegend').innerHTML = c.bands.filter(b => b[2] !== 'هبوط').map(b => `<div style="border-color:${b[3]}"><b style="color:${b[3]}">${b[2]}</b>${b[4].split(': ')[1]}</div>`).join('');
+    $('#gLegend').classList.toggle('four', c.bands.length === 4);
+    $('#gLegend').innerHTML = c.bands.map(b => `<div style="border-color:${b[3]}"><b style="color:${b[3]}">${b[2]}</b>${b[2] === 'هبوط' ? 'أقل من ٧٠' : b[4].split(': ')[1]}</div>`).join('');
     $('#gUnit').textContent = c.unit; $('#gTag').textContent = c.tag;
   }
   function setRound(i, reveal) {
     const [t, v] = rounds[i], c = cfg[t]; draw(t);
     $('#gVal').textContent = t === 'a1c' ? v.toFixed(1) : v;
     const vd = $('#gVerdict'), mk = $('#gMark');
-    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'هل كان تصويتكم صحيح؟' : 'صوّتوا: طبيعي؟ ما قبل السكري؟ سكري؟'}</span></div>`;
+    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'هل كان تصويتكم صحيح؟' : 'صوّتوا: هبوط؟ طبيعي؟ ما قبل السكري؟ سكري؟'}</span></div>`;
     if (!reveal) { vd.innerHTML = '؟ ارفعوا أيديكم وصوّتوا'; vd.style.background = 'rgba(255,255,255,.08)'; vd.style.border = '1px dashed rgba(255,255,255,.3)'; mk.style.display = 'none'; return; }
     const b = c.bands.find(b => v >= b[0] && v < b[1]);
     vd.innerHTML = `<svg class="icon"><use href="#i-drop"/></svg>${b[4]}`; vd.style.background = `color-mix(in srgb, ${b[3]} 22%, transparent)`; vd.style.border = `1px solid ${b[3]}`;
@@ -1494,12 +1719,12 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
 /* ---------- 10 living: 3 seasons, then 6 bag items ---------- */
 (function living() {
   const tips = {
-    ramadan: [['i-hand', 'راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات'], ['i-meter', 'افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور'], ['i-syringe', 'تناول الدواء بانتظام وحسب تعليمات الطبيب'], ['i-burger', 'قلّل السكريات والدهون، وقسّم الإفطار لعدة وجبات']],
-    hajj: [['i-walk', 'تجنب المشي الطويل والازدحام قدر الإمكان'], ['i-glass', 'اشرب الماء باستمرار'], ['i-syringe', 'خذ الدواء بانتظام في وقته'], ['i-juice', 'احمل وجبة خفيفة وسكرًا للطوارئ']],
-    travel: [['i-id', 'احمل بطاقة تعريف بالمرض'], ['i-snow', 'احفظ الإنسولين في مكان بارد'], ['i-meter', 'افحص السكر بانتظام أثناء السفر'], ['i-juice', 'احمل وجبات خفيفة وسكرًا للطوارئ']]
+    ramadan: [['i-hand', 'راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات'], ['i-alert', 'أفطر فورًا إذا نزل السكر تحت ٧٠، أو حسّيت بأعراض هبوط أو ارتفاع'], ['i-meter', 'افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور'], ['i-syringe', 'تناول الدواء بانتظام وحسب تعليمات الطبيب'], ['i-burger', 'قلّل السكريات والدهون، وقسّم الإفطار لعدة وجبات']],
+    hajj: [['i-foot', 'البس حذاء مريح، ولا تمشِ حافيًا، وافحص قدمك كل يوم'], ['i-glass', 'اشرب الماء باستمرار'], ['i-syringe', 'خذ الدواء بانتظام في وقته'], ['i-juice', 'احمل وجبة خفيفة وسكرًا للطوارئ']],
+    travel: [['i-id', 'احمل بطاقة تعريف بالمرض'], ['i-snow', 'الإنسولين في شنطة اليد، مبرّد بدون تجميد، وليس مع العفش'], ['i-meter', 'افحص السكر بانتظام أثناء السفر'], ['i-juice', 'احمل وجبات خفيفة وسكرًا للطوارئ']]
   };
   const imgs = { ramadan: 'assets/img/ramadan.webp', hajj: 'assets/img/hajj.webp', travel: 'assets/img/travel.webp' };
-  const items = [['i-snow', 'إنسولين في حافظة باردة', 1, 'يُحفظ باردًا بعيدًا عن الشمس.'], ['i-candy', 'علبة حلويات كبيرة', 0, 'الحلويات بكميات كبيرة ترفع السكر. يكفي سكر بسيط للطوارئ.'], ['i-meter', 'جهاز القياس والشرائح', 1, 'لقياس السكر بانتظام.'], ['i-foot', 'حذاء جديد ضيّق', 0, 'الحذاء الضيق يجرح القدم. اختر حذاءً مريحًا ومجرّبًا.'], ['i-id', 'بطاقة تعريف بالمرض', 1, 'تساعد المسعفين وقت الطوارئ.'], ['i-juice', 'عصير أو تمر للطوارئ', 1, 'لعلاج هبوط السكر بسرعة.']];
+  const items = [['i-snow', 'إنسولين في حافظة باردة', 1, 'يُحفظ باردًا بعيدًا عن الشمس، ولا يُجمّد أبدًا.'], ['i-candy', 'علبة حلويات كبيرة', 0, 'الحلويات بكميات كبيرة ترفع السكر. يكفي سكر بسيط للطوارئ.'], ['i-meter', 'جهاز القياس والشرائح', 1, 'لقياس السكر بانتظام.'], ['i-foot', 'حذاء جديد ضيّق', 0, 'الحذاء الضيق يجرح القدم. اختر حذاءً مريحًا ومجرّبًا.'], ['i-id', 'بطاقة تعريف بالمرض', 1, 'تساعد المسعفين وقت الطوارئ.'], ['i-juice', 'عصير أو تمر للطوارئ', 1, 'لعلاج هبوط السكر بسرعة.']];
   $('#items').innerHTML = items.map(it => `<div class="item"><svg class="icon"><use href="#${it[0]}"/></svg>${it[1]}</div>`).join('');
   let shownTab = '';
   function setTab(l) { if (l === shownTab) return; shownTab = l; $$('#ltabs .tab').forEach(b => b.classList.toggle('on', b.dataset.l === l)); $('#liveImg').src = imgs[l]; $('#tips').innerHTML = tips[l].map((t, i) => `<div class="tip" style="animation-delay:${i * 70}ms"><span class="ibox"><svg class="icon"><use href="#${t[0]}"/></svg></span>${t[1]}</div>`).join(''); }
@@ -1511,7 +1736,7 @@ hooks[K(3)] = { step(s) { $$('.who').forEach(w => w.classList.toggle('open', +w.
       let packed = '';
       $$('#items .item').forEach((e, i) => { const it = items[i]; e.classList.toggle('cur', i === done && s >= 2); e.classList.toggle('ok', i < done && it[2] === 1); e.classList.toggle('no', i < done && it[2] === 0); if (i < done && it[2]) packed += `<span><svg class="icon"><use href="#${it[0]}"/></svg></span>`; });
       $('#packed').innerHTML = packed; $('#bagN').textContent = ar(items.slice(0, done).filter(i => i[2]).length);
-      const fb = $('#bagFb');
+      const fb = $('#bagFb'); $('#bagVote').classList.toggle('off', s < 2 || s >= 8);
       if (s < 2) fb.textContent = '';
       else if (done === 0) fb.innerHTML = '<b style="color:var(--warn)">الأداة المضيئة:</b> تدخل الشنطة أو لا؟';
       else { const it = items[done - 1]; fb.innerHTML = it[2] ? `<b style="color:var(--good)">تدخل ✓</b> ${it[3]}` : `<b style="color:var(--bad)">لا تدخل ✗</b> ${it[3]}`; if (done === items.length) celebrate(); }
@@ -1609,6 +1834,100 @@ hooks[ix('dfWhy')] = { step(s) {
     else t.innerHTML = '<b>ما حسّ بلمستين من ٦ ← علامة ضعف إحساس</b>راجع الطبيب لفحص الأعصاب، وابدأ العناية اليومية بالقدم';
   } };
 })();
+
+/* injection sites: each step lights a zone on the body and its card */
+hooks[ix('injSites')] = { step(s) {
+  $$('#siteMap .zone').forEach(z => { const k = +z.dataset.z; z.classList.toggle('on', k <= s); z.classList.toggle('cur', k === s); });
+  $$('#siteCards .scard').forEach((c, i) => { c.classList.toggle('on', i < s); c.classList.toggle('cur', i === s - 1); });
+  $('#siteMap .nozone').classList.toggle('on', s >= 5); $('#siteWarn').classList.toggle('on', s >= 5);
+} };
+
+/* pen injection: one picture per step, step 5 counts ten seconds */
+(function how() {
+  let raf;
+  const stop = () => { cancelAnimationFrame(raf); $('#skArc').setAttribute('stroke-dasharray', '0 1'); $('#skN').textContent = '٠'; };
+  function count() { const t0 = performance.now() + 1100, D = reduce ? 1 : 10000;
+    (function loop(n) { const p = clamp((n - t0) / D); $('#skArc').setAttribute('stroke-dasharray', `${p} 1`); $('#skN').textContent = ar(Math.floor(p * 10)); if (p < 1) raf = requestAnimationFrame(loop); })(performance.now()); }
+  hooks[ix('injHow')] = { step(s) {
+    $$('#howL li').forEach((l, i) => { l.classList.toggle('on', i < s); l.classList.toggle('cur', i === s - 1); });
+    $$('#howV .hv').forEach((v, i) => v.classList.toggle('on', i === s - 1)); $('#howQ').classList.toggle('on', s === 0);
+    stop(); $('#skinCut').classList.toggle('in', s === 5); if (s === 5) count();
+  }, leave: stop };
+})();
+
+hooks[ix('injRotate')] = { step(s) { $('#lipoRing').classList.toggle('on', s >= 1); $('#lipoQ').classList.toggle('off', s >= 1); } };
+
+/* real photos: question, then answer */
+const REAL = [
+  ['cgm', 'قرص أبيض على الذراع، وش هو؟', ['حسّاس سكر مستمر', 'لصقة جرح', 'مضخة إنسولين'], 0, 'يقيس السكر من تحت الجلد كل كم دقيقة، ويقلل وخز الإصبع كثير.', 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
+  ['pump', 'شاشة مضخة إنسولين تعرض ٢٨٧. كيف السكر؟', ['منخفض', 'ضمن الهدف', 'مرتفع'], 2, 'الهدف أغلب اليوم بين ٧٠ و١٨٠. المضخة تعطي الإنسولين طول اليوم، وصاحبها يراقب ويتصرف.', 'MallardTV · CC0', '50% 50%'],
+  ['edema', 'هذي صورة من داخل الجسم. من وين؟', ['القلب', 'شبكية العين', 'المعدة'], 1, 'البقع الصفراء ترسبات تسربت من أوعية تضررت بسبب السكري. فحص قاع العين كل سنة يكشفها بدري.', 'National Eye Institute · Public domain', '50% 50%'],
+  ['acan', 'اسمرار مخملي في ثنية الجسم، وش ممكن يعني؟', ['قلة نظافة', 'حرق شمس', 'مقاومة إنسولين'], 2, 'اسمه الشواك الأسود، وما يروح بالفرك. يظهر غالبًا في الرقبة والإبط، ويستاهل سؤال الطبيب عن فحص السكر.', 'Brady & Rawla · CC BY-SA 4.0', '50% 60%'],
+  ['dates', 'سكرك هبط، ومعك ٣ تمرات صغيرة. تكفي كبداية؟', ['تكفي، فيها ١٥ غرام تقريبًا', 'لا، لازم ١٠ تمرات'], 0, 'تناولها، انتظر ١٥ دقيقة، ثم قس. إذا بقي أقل من ٧٠ كرّرها.', 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
+];
+hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
+  const i = Math.floor(s / 2), open = s % 2 === 1, d = REAL[i], im = $('#rsImg');
+  if (im.dataset.k !== d[0]) { im.dataset.k = d[0]; im.innerHTML = `<img src="assets/img/real/${d[0]}.webp" alt="" style="object-position:${d[6]}"><span class="cr">${d[5]}</span>`; }
+  $('#rsDots').innerHTML = REAL.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
+  $('#rsQ').textContent = d[1];
+  $('#rsOpts').innerHTML = d[2].map((o, k) => `<div class="${open ? (k === d[3] ? 'ok' : 'dim') : ''}">${o}${open && k === d[3] ? '<svg class="icon"><use href="#i-check"/></svg>' : ''}</div>`).join('');
+  $('#rsAns').textContent = d[4]; $('#rsAns').classList.toggle('on', open);
+  if (s === 9) celebrate();
+} };
+
+/* real foot photos stay blurred until Next */
+hooks[ix('dfReal')] = { step(s) { $$('#dfReal .dfrc').forEach((c, i) => c.classList.toggle('on', i < s)); $('#dfrW').classList.toggle('on', s >= 3); } };
+
+/* ---------- optional clicks: Next always works alone; a tap on an item jumps to its step or answers the question ---------- */
+const on = (cond, v) => cond ? v : null;
+const answer = (right, s) => right ? s + 1 : 'x';
+const after = s => (el, i) => on(i + 1 > s, i + 1); /* card i opens at step i+1 */
+const nextOnly = s => (el, i) => on(i === s, s + 1);
+const meterBand = s => { const v = [92, 168, 6.9, 62][(s - 1) / 2], t = ['fast', 'post', 'a1c', 'fast'][(s - 1) / 2]; return ({ fast: ['هبوط', 'طبيعي', 'ما قبل السكري', 'سكري'], post: ['طبيعي', 'ما قبل السكري', 'سكري'], a1c: ['طبيعي', 'ما قبل السكري', 'سكري'] })[t].indexOf({ 92: 'طبيعي', 168: 'ما قبل السكري', 6.9: 'سكري', 62: 'هبوط' }[v]); };
+const TAPS = {
+  [K(1)]: s => [['.stat', nextOnly(s)]],
+  [K(2)]: s => [['.mode', (el, i) => on(i !== s, i)]],
+  [K(3)]: s => [['.who', nextOnly(s)]],
+  [ix('t1Day')]: s => [['.dstep', (el, i) => i + 1]],
+  [ix('injSites')]: s => [['.scard', (el, i) => i + 1], ['.sitewarn', () => 5]],
+  [ix('injHow')]: s => [['.howl li', (el, i) => i + 1]],
+  [ix('injRotate')]: s => [['.lipo', () => on(s === 0, 1)]],
+  [ix('typeSort')]: s => s < 8 ? [['.tbin', el => { const k = ['1', '2', '1', '2', 'b', '1', '2', 'b'][s]; return answer(el.classList.contains({ 1: 'b1', 2: 'b2', b: 'b3' }[k]), s); }]] : [],
+  [K(5)]: s => [['.pin', (el, i) => on(i + 1 !== s, i + 1)]],
+  [K(6)]: s => [['#gTabs .tab', (el, i) => [1, 3, 5][i]], ...(s % 2 ? [['#gLegend div', (el, i) => answer(i === meterBand(s), s)]] : [])],
+  [ix('preDm')]: s => [['.pn2', () => 1], ['.preq', () => 2], ['.fork', () => on(s < 3, 3)]],
+  [K(7)]: s => [...(s === 0 ? [['#hypoChips .chip', el => answer(el.dataset.ok === '1', 0)]] : []), ['.rule', () => on(s !== 2, 2)]],
+  [K(8)]: s => [['.ocard', (el, i) => on(i + 1 !== s, i + 1)]],
+  [ix('realSee')]: s => s % 2 ? [] : [['#rsOpts div', (el, i) => answer(i === REAL[s / 2][3], s)]],
+  [ix('dfReal')]: s => [['.dfrc', after(s)]],
+  [ix('dfWhy')]: s => [['.dfchain', () => on(s !== 5, s < 4 ? 4 : 5)]],
+  [ix('dfTouch')]: s => [['.tpt', (el, i) => on(i + 1 > s, i + 1)]],
+  [K(9)]: s => [['.myth.cur .vote span', (el, i) => answer(i === (s === 2 || s === 6 ? 0 : 1), s)]],
+  [K(10)]: s => [['#ltabs .tab', (el, i) => on(i !== s, i)], ...(s >= 2 && s < 8 ? [['#bagVote span', el => answer((el.dataset.v === '1') === [1, 0, 1, 0, 1, 1][s - 2] > 0, s)]] : [])]
+};
+function markTaps() {
+  $$('[data-go],[data-wrong]').forEach(e => { delete e.dataset.go; delete e.dataset.wrong; });
+  const sl = slides[cur], set = (el, v) => { if (v === 'x') el.dataset.wrong = ''; else if (v != null) el.dataset.go = v; };
+  $$('.fact,.rung,.factor,.dfcause,.stepn,.rfact,.rplan', sl).forEach(el => set(el, on(+el.dataset.step > step, +el.dataset.step)));
+  (TAPS[cur]?.(step) || []).forEach(([sel, f]) => $$(sel, sl).forEach((el, i) => set(el, f(el, i))));
+}
+function goStep(n) { step = clamp(n, 0, stepsOf(cur)); applySteps(); ui(); }
+stage.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-wrong],[data-skip]'); if (!t || !slides[cur].contains(t)) return;
+  if ('skip' in t.dataset) { if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]); }
+  else if ('go' in t.dataset) goStep(+t.dataset.go);
+  else { t.classList.remove('nope'); void t.getBoundingClientRect(); t.classList.add('nope'); setTimeout(() => t.classList.remove('nope'), 900); toast('جرّبوا مرة ثانية'); }
+});
+
+/* ---------- slide index: tap the title in the footer, or press M ---------- */
+const ixEl = $('#index');
+function toggleIndex(v = !ixEl.classList.contains('on')) {
+  ixEl.classList.toggle('on', v); if (!v) return;
+  $('#ixg').innerHTML = SEQ.map((i, k) => `<button data-p="${k}" class="${i === cur ? 'cur' : ''}"><b>${ar(k + 1)}</b>${slides[i].dataset.title}</button>`).join('');
+}
+$('#ttl').onclick = () => toggleIndex(true); $('#ixClose').onclick = () => toggleIndex(false);
+$('#ixg').onclick = e => { const b = e.target.closest('button'); if (b) { toggleIndex(false); show(SEQ[+b.dataset.p]); } };
+window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

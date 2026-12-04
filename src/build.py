@@ -17,8 +17,16 @@ slides = r("slides.html").replace("{{COVERLOGO}}", cover).replace("{{BODY}}", r(
 out = r("template.html").replace("{{SLIDES}}", slides).replace("{{SCRIPT}}", "const PANC_OUT=" + json.dumps(P["OUT"]) + ", PANC_DUO=" + json.dumps(P["DUO"]) + ";" + chr(10) + r("script.js"))
 open(os.path.join(root, "index.html"), "w", encoding="utf8").write(out)
 # two screens, each playing half the deck (both open on the cover)
-for n, seq in ((1, list(range(0, 10))), (2, [0] + list(range(10, 20)))):
+for n, seq in ((1, list(range(0, 13))), (2, [0] + list(range(13, 25)))):
     page = out.replace("const PANC_OUT=", f"window.SLIDE_SEQ={seq};" + chr(10) + "const PANC_OUT=", 1)
     open(os.path.join(root, f"screen-{n}.html"), "w", encoding="utf8").write(page)
     print(f"screen-{n}.html", seq)
 print("index.html", len(out))
+
+# credits page for the real photos
+C = json.load(open(os.path.join(here, "credits.json"), encoding="utf8"))
+used = ["abdomen", "arm", "pinch", "back", "lipo", "pens", "needles", "pen", "sharps", "cgm", "pump", "edema", "acan", "dates", "ulcer", "charcot"]
+rows = "".join(f'<li><a href="{C[k]["page"]}">{C[k]["title"]}</a><span>{C[k]["author"]} · ' + (f'<a href="{C[k]["licurl"]}">{C[k]["licence"]}</a>' if C[k]["licurl"] else C[k]["licence"]) + '</span></li>' for k in used)
+open(os.path.join(root, "credits.html"), "w", encoding="utf8").write(f'''<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصادر الصور الحقيقية · سكّرنا وعي</title>
+<style>body{{margin:0;background:#070A26;color:#F4F7FF;font:18px/1.8 "Thmanyah Sans",Tahoma,sans-serif}}main{{max-width:860px;margin:auto;padding:48px 24px}}a{{color:#8FCBFF}}li{{margin-bottom:14px;direction:ltr;text-align:left}}ul{{list-style:none;padding:0}}span{{display:block;color:#C9D0EE;font-size:16px}}</style>
+<main><h1>مصادر الصور الحقيقية</h1><p>كل الصور من ويكيميديا كومنز. قصّينا بعضها وصغّرنا حجمها، والصور المعدّلة ذات رخصة CC BY-SA تبقى بنفس الرخصة. ظل الجسم في شريحة أماكن الحقن مرسوم من حدود صورة Insulin Injection Sites (Posterior).</p><ul>{rows}</ul></main></html>''')

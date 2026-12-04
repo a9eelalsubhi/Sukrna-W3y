@@ -7,6 +7,7 @@ os.makedirs(os.path.join(site, "dw"), exist_ok=True)
 
 def relink(html):
     # everything under assets/ now lives one level up
+    html = html.replace('href="credits.html"', 'href="../credits.html"')
     return re.sub(r'(?<=["\'(])assets/', "../assets/", html)
 
 UQU = '<img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب">'

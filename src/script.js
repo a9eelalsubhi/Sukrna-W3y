@@ -35,22 +35,27 @@ const chapOf = i => { for (; i >= 0; i--) if (slides[i].dataset.chap) return sli
 const stepsOf = i => +(slides[i].dataset.steps || 0);
 function applySteps() {
   $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
+  $$('.pnl', slides[cur]).forEach(p => p.classList.toggle('on', step >= +p.dataset.from && step <= +p.dataset.to));
   hooks[cur]?.step?.(step); markTaps();
 }
+/* a chapter opens with a short title screen: it leaves by itself, or at once with Next */
+let spT; const hideSplash = () => { clearTimeout(spT); const s = $('.splash.on'); s?.classList.remove('on'); return !!s; };
+function splash(n) { hideSplash(); if (!n) return; $('#sp' + n).classList.add('on'); spT = setTimeout(hideSplash, 3500); }
 function show(i, atEnd = false) {
   slides[cur].classList.remove('active'); hooks[cur]?.leave?.();
   cur = SEQ.includes(i) ? i : SEQ[0]; step = atEnd ? stepsOf(cur) : 0;
   slides[cur].classList.add('active'); hooks[cur]?.enter?.();
-  applySteps(); ui();
+  applySteps(); ui(); splash(!atEnd && slides[cur].dataset.chap);
   history.replaceState(null, '', '#' + (pos() + 1));
 }
 const atLast = () => pos() === SEQ.length - 1 && step >= stepsOf(cur);
 function next() {
+  if (hideSplash()) return;
   if (step < stepsOf(cur)) { step++; applySteps(); ui(); }
   else if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]);
   else { show(SEQ[0]); toast('عاد العرض إلى البداية'); }
 }
-function prev() { if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
+function prev() { hideSplash(); if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
 function ui() {
   $$('#progress svg').forEach((el, i) => el.setAttribute('class', i < pos() ? 'on' : i === pos() ? 'cur' : ''));
   $('#bPrev').disabled = pos() === 0 && step === 0;
@@ -62,7 +67,7 @@ function ui() {
   $('#bNext').title = last ? 'إعادة العرض' : 'التالي';
   const left = n - step;
   $('#hint').textContent = last ? 'إعادة العرض من البداية' : left > 0 ? `${left === 1 ? 'بقيت خطوة' : left === 2 ? 'بقيت خطوتان' : 'بقيت ' + ar(left) + ' خطوات'} في هذه الشريحة` : '';
-  $('#ttl').innerHTML = `<svg class="icon"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${!slides[cur].dataset.chap && cur < slides.length - 1 && chapOf(cur) ? chapOf(cur).dataset.title + ' · ' : ''}${slides[cur].dataset.title}`;
+  $('#ttl').innerHTML = `<svg class="icon"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>${ar(pos() + 1)}</b>/ ${ar(SEQ.length)} · ${cur < slides.length - 1 && chapOf(cur) ? chapOf(cur).dataset.ctitle + ' · ' : ''}${slides[cur].dataset.title}`;
   $('#bignum').textContent = ar(String(pos() + 1).padStart(2, '0'));
   updateNotes();
 }
@@ -87,7 +92,7 @@ addEventListener('keydown', e => {
 });
 function toggleFull() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => toast('ملء الشاشة غير متاح هنا')); else document.exitFullscreen(); }
 function toggleNotes() { $('#notes').classList.toggle('open'); updateNotes(); }
-function updateNotes() { const n = $('template.note', slides[cur]); $('#notesT').textContent = `نص المتحدث · ${!slides[cur].dataset.chap && cur < slides.length - 1 && chapOf(cur) ? chapOf(cur).dataset.title + ' · ' : ''}${slides[cur].dataset.title}`; $('#notesB').textContent = n ? n.content.textContent.trim() : ''; }
+function updateNotes() { const n = $('template.note', slides[cur]); $('#notesT').textContent = `نص المتحدث · ${cur < slides.length - 1 && chapOf(cur) ? chapOf(cur).dataset.ctitle + ' · ' : ''}${slides[cur].dataset.title}`; $('#notesB').textContent = n ? n.content.textContent.trim() : ''; }
 $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
 
 /* ---------- 0 cover: logo intro + balanced loop (GSAP timeline) ---------- */
@@ -144,75 +149,6 @@ $('#bFull').onclick = toggleFull; $('#bNotes').onclick = toggleNotes;
     if (k > s) { c.classList.add('hidden'); $('.num', c).textContent = '؟'; $('.lbl', c).textContent = $('.lbl', c).dataset.q; } }); } };
 })();
 
-/* ---------- 2 insulin key scene ---------- */
-(function keyScene() {
-  const svg = $('#keyScene'), NS = 'http://www.w3.org/2000/svg';
-  const el = (n, a, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-  const g0 = el('g', {});
-  el('rect', { x: 0, y: 40, width: 800, height: 150, fill: '#7A1E3E', opacity: .55 }, g0);
-  el('rect', { x: 0, y: 40, width: 800, height: 10, fill: '#B03060', opacity: .6 }, g0);
-  el('rect', { x: 0, y: 180, width: 800, height: 10, fill: '#B03060', opacity: .6 }, g0);
-  const lab = (x, y, t, fs = 18, c = '#fff', p = svg) => { const e = el('text', { x, y, 'text-anchor': 'middle', 'font-size': fs, fill: c, 'font-weight': 700, 'font-family': 'Thmanyah Sans, Tahoma' }, p); e.textContent = t; return e; };
-  lab(720, 30, 'الدم', 18, '#FFB3C8');
-  const pg = el('g', { transform: 'translate(40 250)' });
-  const pin = el('g', { transform: 'translate(-6 -40) scale(.5)' }, pg);
-  el('path', { d: PANC_OUT, fill: 'none', stroke: '#4FB3FF', 'stroke-width': 11, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, pin);
-  el('path', { d: PANC_DUO, fill: 'none', stroke: '#4FB3FF', 'stroke-width': 11, 'stroke-linecap': 'round' }, pin);
-  lab(110, 176, 'البنكرياس', 18, '#AEB7DA', pg);
-  const cross = el('g', { opacity: 0 }, pg); el('path', { d: 'M40 20l120 100M160 20L40 120', stroke: '#FF5A6E', 'stroke-width': 8, 'stroke-linecap': 'round' }, cross);
-  const immune = el('g', { opacity: 0 }, pg);
-  [[30, 10], [170, 30], [100, 120]].forEach(([x, y]) => { const c = el('g', { transform: `translate(${x} ${y})` }, immune); el('circle', { r: 14, fill: '#FFD54F' }, c); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el('line', { x1: 14 * Math.cos(a), y1: 14 * Math.sin(a), x2: 22 * Math.cos(a), y2: 22 * Math.sin(a), stroke: '#FFD54F', 'stroke-width': 4, 'stroke-linecap': 'round' }, c); } });
-  const cg = el('g', { transform: 'translate(560 380)' });
-  const cellC = el('circle', { r: 130, fill: 'rgba(79,179,255,.10)', stroke: '#4FB3FF', 'stroke-width': 5 }, cg);
-  el('circle', { r: 40, cx: 30, cy: 30, fill: 'rgba(204,51,139,.35)' }, cg);
-  const energy = lab(0, 100, 'طاقة: ٠', 20, '#fff', cg);
-  lab(0, 156, 'خلية الجسم', 18, '#AEB7DA', cg);
-  const door = el('g', { transform: 'translate(560 252)' });
-  const lockBody = el('rect', { x: -26, y: -22, width: 52, height: 44, rx: 10, fill: '#FFD54F' }, door);
-  const shackle = el('path', { d: 'M-14 -22v-12a14 14 0 0 1 28 0v12', fill: 'none', stroke: '#FFD54F', 'stroke-width': 8 }, door);
-  el('circle', { r: 6, fill: '#1B1F5E' }, door);
-  const rust = el('g', { opacity: 0 }, door); [[-14, 10], [10, -8], [16, 12], [-8, -12]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 6, fill: '#B36B2E' }, rust));
-  const glu = [], keys = []; const gLayer = el('g', {}), kLayer = el('g', {});
-  function sugar() { const g = el('g', {}, gLayer); el('rect', { x: -9, y: -9, width: 18, height: 18, rx: 4, fill: '#fff' }, g); el('rect', { x: -9, y: -9, width: 18, height: 6, rx: 3, fill: '#FFC2E3' }, g); return { g, x: -20 - Math.random() * 200, y: 70 + Math.random() * 90, vx: 3 + Math.random() * 2, state: 'flow' }; }
-  function key() { const g = el('g', {}, kLayer); el('circle', { r: 9, fill: 'none', stroke: '#4FB3FF', 'stroke-width': 5 }, g); el('path', { d: 'M9 0h22M24 0v7M31 0v6', stroke: '#4FB3FF', 'stroke-width': 5, 'stroke-linecap': 'round' }, g); return { g, x: 230, y: 300, t: 0 }; }
-  const texts = {
-    normal: '<b>الجسم السليم:</b> يرتفع السكر بعد الأكل، فيفرز البنكرياس الإنسولين (المفتاح)، فيفتح باب الخلية ويتحول الجلوكوز إلى طاقة. والزائد يخزّنه الكبد.',
-    t1: '<b>النوع الأول:</b> يهاجم جهاز المناعة خلايا البنكرياس، فلا يوجد إنسولين. تبقى الأبواب مغلقة، ويتراكم السكر في الدم، ولا تجد الخلية طاقتها.',
-    t2: '<b>النوع الثاني:</b> الإنسولين موجود، لكن القفل لا يستجيب له جيدًا، وهذا ما يسمى مقاومة الإنسولين. فيدخل جزء قليل ويبقى أغلب السكر في الدم.'
-  };
-  let mode = 'normal', raf, last = 0, spawn = 0, kspawn = 0, en = 0, open = 0;
-  function setMode(m) {
-    mode = m; $$('.mode').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); $('#keyExplain').innerHTML = texts[m];
-    cross.setAttribute('opacity', m === 't1' ? 1 : 0); immune.setAttribute('opacity', m === 't1' ? 1 : 0); rust.setAttribute('opacity', m === 't2' ? 1 : 0);
-    glu.splice(0).forEach(s => s.g.remove()); keys.splice(0).forEach(k => k.g.remove()); en = 0;
-  }
-  function tick(n) {
-    const dt = Math.min(50, n - (last || n)); last = n; spawn += dt; kspawn += dt;
-    if (spawn > 260 && glu.length < (mode === 'normal' ? 26 : 60)) { glu.push(sugar()); spawn = 0; }
-    if (mode !== 't1' && kspawn > (mode === 'normal' ? 700 : 1600) && keys.length < 3) { keys.push(key()); kspawn = 0; }
-    keys.forEach(k => { k.t += dt / 1400; const p = ease(clamp(k.t)); k.x = 230 + 300 * p; k.y = 300 - 50 * Math.sin(p * Math.PI) - 48 * p; k.g.setAttribute('transform', `translate(${k.x} ${k.y})`); if (k.t >= 1) { open = mode === 't2' ? 500 : 1800; k.g.remove(); k.dead = 1; } });
-    for (let i = keys.length - 1; i >= 0; i--) if (keys[i].dead) keys.splice(i, 1);
-    open = Math.max(0, open - dt);
-    shackle.setAttribute('transform', open > 0 && mode !== 't1' ? 'translate(0 -10) rotate(-20 14 -22)' : '');
-    lockBody.setAttribute('fill', open > 0 ? '#2FD39A' : '#FFD54F');
-    glu.forEach(s => {
-      if (s.state === 'flow') { s.x += s.vx * dt / 16;
-        if (s.x > 520 && s.x < 620 && open > 0 && !s.tried) { s.tried = 1; if (mode === 'normal' || Math.random() < .3) s.state = 'in'; }
-        if (s.x > 820) { s.x = -20; s.tried = 0; } }
-      else { s.y += 3.2 * dt / 16; s.x += (560 - s.x) * .08; if (s.y > 360) { s.g.remove(); s.dead = 1; en++; } }
-      s.g.setAttribute('transform', `translate(${s.x} ${s.y})`);
-    });
-    for (let i = glu.length - 1; i >= 0; i--) if (glu[i].dead) glu.splice(i, 1);
-    energy.textContent = 'طاقة: ' + ar(en); cellC.setAttribute('fill', `rgba(79,179,255,${.08 + Math.min(.3, en * .01)})`);
-    raf = requestAnimationFrame(tick);
-  }
-  hooks[K(2)] = {
-    enter() { setMode('normal'); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); },
-    leave() { cancelAnimationFrame(raf); },
-    step(s) { const m = ['normal', 't1', 't2'][s]; if (m !== mode) setMode(m); }
-  };
-})();
-
 /* ---------- 4 risk ---------- */
 hooks[K(4)] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; } };
 
@@ -245,35 +181,22 @@ hooks[K(4)] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; }
   };
 })();
 
-/* ---------- 6 glucose meter: show reading, then reveal ---------- */
-(function meter() {
-  const cfg = {
-    fast: { min: 40, max: 250, unit: 'mg/dL', tag: 'صائم ٨ ساعات', bands: [[40, 70, 'هبوط', 'var(--sky)', 'هبوط، أقل من ٧٠: طبّق قاعدة ١٥ في ١٥'], [70, 100, 'طبيعي', 'var(--good)', 'طبيعي: من ٧٠ إلى ٩٩'], [100, 126, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٠٠–١٢٥'], [126, 251, 'سكري', 'var(--bad)', 'سكري: ١٢٦ فأكثر']] },
-    post: { min: 60, max: 320, unit: 'mg/dL', tag: 'بعد ساعتين من المحلول', bands: [[60, 140, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ١٤٠'], [140, 200, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ١٤٠–١٩٩'], [200, 321, 'سكري', 'var(--bad)', 'سكري: ٢٠٠ فأكثر']] },
-    a1c: { min: 4, max: 10, unit: '% HbA1c', tag: 'متوسط ٢–٣ أشهر', bands: [[4, 5.7, 'طبيعي', 'var(--good)', 'طبيعي: أقل من ٥٫٧٪'], [5.7, 6.5, 'ما قبل السكري', 'var(--warn)', 'ما قبل السكري: ٥٫٧–٦٫٤٪'], [6.5, 10.01, 'سكري', 'var(--bad)', 'سكري: ٦٫٥٪ فأكثر']] }
+/* ---------- 6 glucose meter: one reading, one scale; the answer lights up ---------- */
+const METER = (() => {
+  const LOW = 'bl', OK = 'gr', PRE = 'pr', DM = 're';
+  const T = {
+    fast: ['السكر الصائم', 'بعد ٨ ساعات دون طعام', 'mg/dL', [[DM, 'سكري', '١٢٦ فأكثر'], [PRE, 'ما قبل السكري', 'من ١٠٠ إلى ١٢٥'], [OK, 'طبيعي', 'من ٧٠ إلى ٩٩'], [LOW, 'هبوط', 'أقل من ٧٠']]],
+    post: ['اختبار تحمّل الجلوكوز', 'بعد ساعتين من شرب محلول الجلوكوز في المختبر', 'mg/dL', [[DM, 'سكري', '٢٠٠ فأكثر'], [PRE, 'ما قبل السكري', 'من ١٤٠ إلى ١٩٩'], [OK, 'طبيعي', 'أقل من ١٤٠']]],
+    a1c: ['السكر التراكمي', 'متوسط السكر خلال ٣ أشهر', '%', [[DM, 'سكري', '٦٫٥٪ فأكثر'], [PRE, 'ما قبل السكري', 'من ٥٫٧ إلى ٦٫٤٪'], [OK, 'طبيعي', 'أقل من ٥٫٧٪']]]
   };
-  const rounds = [['fast', 92], ['post', 168], ['a1c', 6.9], ['fast', 62]];
-  function draw(t) {
-    const c = cfg[t];
-    $$('#gTabs .tab').forEach(x => x.classList.toggle('on', x.dataset.t === t));
-    $('#gBar').innerHTML = c.bands.map(b => `<span style="flex:${Math.min(b[1], c.max) - b[0]};background:${b[3]}"></span>`).join('');
-    $('#gTicks').innerHTML = c.bands.slice(0, -1).map(b => `<span style="left:${(b[1] - c.min) / (c.max - c.min) * 100}%">${b[1]}</span>`).join('');
-    $('#gLegend').classList.toggle('four', c.bands.length === 4);
-    $('#gLegend').innerHTML = c.bands.map(b => `<div style="border-color:${b[3]}"><b style="color:${b[3]}">${b[2]}</b>${b[2] === 'هبوط' ? 'أقل من ٧٠' : b[4].split(': ')[1]}</div>`).join('');
-    $('#gUnit').textContent = c.unit; $('#gTag').textContent = c.tag;
-  }
-  function setRound(i, reveal) {
-    const [t, v] = rounds[i], c = cfg[t]; draw(t);
-    $('#gVal').textContent = t === 'a1c' ? v.toFixed(1) : v;
-    const vd = $('#gVerdict'), mk = $('#gMark');
-    $('#gRound').innerHTML = `<div class="rd">${rounds.map((_, k) => `<i class="${k <= i ? 'on' : ''}">${ar(k + 1)}</i>`).join('')}<span style="margin-inline-start:8px">${reveal ? 'الجواب الصحيح' : 'ما تصنيف هذه القراءة؟'}</span></div>`;
-    if (!reveal) { vd.innerHTML = 'صوّت قبل أن يظهر الجواب'; vd.style.background = 'rgba(255,255,255,.08)'; vd.style.border = '1px dashed rgba(255,255,255,.3)'; mk.style.display = 'none'; return; }
-    const b = c.bands.find(b => v >= b[0] && v < b[1]);
-    vd.innerHTML = `<svg class="icon"><use href="#i-drop"/></svg>${b[4]}`; vd.style.background = `color-mix(in srgb, ${b[3]} 22%, transparent)`; vd.style.border = `1px solid ${b[3]}`;
-    mk.style.display = 'block'; mk.style.left = `${(v - c.min) / (c.max - c.min) * 100}%`;
-  }
-  function reset() { draw('fast'); $('#gVal').textContent = '--'; $('#gTag').textContent = 'جاهز'; $('#gVerdict').innerHTML = 'القراءة الأولى بعد قليل'; $('#gVerdict').style.cssText = 'background:rgba(255,255,255,.06)'; $('#gMark').style.display = 'none'; $('#gRound').innerHTML = ''; }
-  hooks[K(6)] = { enter: reset, step(s) { if (s === 0) return reset(); setRound(Math.floor((s - 1) / 2), (s - 1) % 2 === 1); } };
+  const rounds = [['fast', '92', OK], ['post', '168', PRE], ['a1c', '6.9', DM], ['fast', '62', LOW]];
+  hooks[K(6)] = { step(s) {
+    const i = Math.max(0, Math.floor((s - 1) / 2)), open = s > 0 && s % 2 === 0, [k, v, ok] = rounds[i], d = T[k];
+    $('#gDots').innerHTML = rounds.map((_, n) => `<i class="${s && n <= i ? 'on' : ''}"></i>`).join('');
+    $('#gVal').textContent = s ? v : '--'; $('#gUnit').textContent = d[2]; $('#gTest').textContent = d[0]; $('#gWhat').textContent = d[1];
+    $('#gBands').innerHTML = d[3].map(b => `<div class="${b[0]}${open ? b[0] === ok ? ' ok' : ' dim' : ''}"><b>${b[1]}</b><span>${b[2]}</span></div>`).join('');
+  } };
+  return rounds;
 })();
 
 /* ---------- 7 hypo ---------- */
@@ -350,7 +273,7 @@ hooks[K(4)] = { step(s) { $('#riskHand').style.display = s >= 5 ? 'none' : ''; }
 })();
 
 /* ---------- 11 prevention ---------- */
-hooks[K(11)] = { step(s) { $('#roadDone').setAttribute('stroke-dasharray', `${s / 5} 1`); } };
+hooks[K(11)] = { step(s) { $('#roadDone').setAttribute('stroke-dasharray', `${clamp((s - 1) / 5)} 1`); } };
 
 /* ---------- confetti (drops) ---------- */
 const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], craf;
@@ -375,9 +298,6 @@ function celebrate() {
 /* ---------- added slides (found by id, so their numbers can move) ---------- */
 const ix = id => slides.indexOf(document.getElementById(id));
 
-/* prediabetes: the good road draws on the last step */
-hooks[ix('preDm')] = { step(s) { $('#fkGood').setAttribute('stroke-dasharray', s >= 3 ? '1 1' : '0 1'); } };
-
 /* diabetic foot: nerves, vessels, the wound, then the protection */
 const listStep = (sel, s) => $$(sel).forEach((l, i) => { l.classList.toggle('on', i < s); l.classList.toggle('cur', i === s - 1); });
 hooks[ix('dfWhy')] = { step(s) { listStep('#dfChain li', s); $('#dfV').classList.toggle('hurt', s >= 3); } };
@@ -390,12 +310,12 @@ $$('#a1c .cell').forEach(c => { const n = +c.dataset.n; for (let i = 0; i < n; i
   const a = i * 2.39996 + .6, q = Math.sqrt((i + .5) / n) * (n < 5 ? .62 : .9), u = q * Math.cos(a) * 41, v = q * Math.sin(a) * 27, w = -.5;
   c.insertAdjacentHTML('beforeend', `<i style="left:${50 + u * Math.cos(w) - v * Math.sin(w)}%;top:${50 + u * Math.sin(w) + v * Math.cos(w)}%;--r:${(i * 47) % 60 - 30}deg;--d:${i * 45}ms"></i>`); } });
 
-/* case quiz: each case has a misleading clue; k = the clues that decide it */
+/* case quiz: each clue repeats something taught just before; k = the clues that decide it */
 const CASES = [
-  { img: 'reem', n: 'ريم، ١٦ سنة', c: ['وزنها زائد، ووالدتها مصابة بالسكري', 'أصبح جلد رقبتها داكنًا وسميكًا', 'لا تشعر بشيء، واكتُشف سكرها في فحص روتيني', 'لا توجد أجسام مضادة في تحليلها'], k: [1, 3], a: 't2', h: 'النوع الثاني', w: 'صغر العمر لا يعني النوع الأول دائمًا. الجلد الداكن في الرقبة علامة على مقاومة الإنسولين.' },
-  { img: 'majed', n: 'ماجد، ٣٨ سنة', c: ['نحيف ويمارس الرياضة بانتظام', 'فقد ٨ كجم خلال شهر، مع عطش شديد', 'لم تنفعه حبوب السكري', 'ظهرت أجسام مضادة في تحليله'], k: [1, 3], a: 't1', h: 'النوع الأول', w: 'قد يبدأ النوع الأول بعد الثلاثين. الأجسام المضادة تعني أن جهاز المناعة يهاجم البنكرياس.' },
-  { img: 'hind', n: 'هند، ٣١ سنة', c: ['حامل في الأسبوع الثامن', 'سكر الصائم ١٣٢، والتراكمي ٦٫٩٪', 'والداها مصابان بالنوع الثاني', 'لم تفحص سكرها قبل الحمل'], k: [0, 1], a: 't2', h: 'النوع الثاني', w: 'سكري الحمل يظهر غالبًا في منتصف الحمل. هذه الأرقام في بدايته تدل على سكري سبق الحمل.' },
-  { img: 'nasser', n: 'أبو ناصر، ٥٠ سنة', c: ['لا يشعر بأي أعراض', 'والده مصاب بالنوع الثاني', 'سكر الصائم ١١٨', 'السكر التراكمي ٦٫١٪'], k: [2, 3], a: 'pr', h: 'ما قبل السكري', w: 'أعلى من الطبيعي، وأقل من حد السكري. هذه أفضل فرصة للوقاية.' }
+  { img: 'majed', n: 'ماجد، ٣٨ سنة', c: ['رياضي ووزنه طبيعي', 'خلال شهر: عطش شديد ونقص في الوزن', 'يحتاج إلى الإنسولين كل يوم'], k: [1, 2], a: 't1', h: 'النوع الأول', w: 'أعراض سريعة وإنسولين كل يوم. ويظهر في أي عمر، لا عند الأطفال فقط.' },
+  { img: 'hind', n: 'هند، ٣١ سنة', c: ['كان سكرها طبيعيًا قبل الحمل', 'هي الآن حامل في الشهر السادس', 'لا تشعر بأي أعراض'], k: [0, 1], a: 'gd', h: 'سكري الحمل', w: 'بدأ أثناء الحمل، ويزول غالبًا بعد الولادة. وتبقى متابعة السكر مهمة.' },
+  { img: 'reem', n: 'ريم، ١٦ سنة', c: ['وزنها زائد وحركتها قليلة', 'والدتها مصابة بالنوع الثاني', 'لا تشعر بأعراض، واكتُشف سكرها في فحص عادي'], k: [0, 1], a: 't2', h: 'النوع الثاني', w: 'زيادة الوزن وقلة الحركة والوراثة تزيد مقاومة الإنسولين، حتى عند الصغار.' },
+  { img: 'nasser', n: 'أبو ناصر، ٥٠ سنة', c: ['ارتفع سكره ببطء خلال سنوات', 'جسمه ينتج الإنسولين', 'تحسّن سكره بالمشي والغذاء والحبوب'], k: [1, 2], a: 't2', h: 'النوع الثاني', w: 'الإنسولين موجود لكنه لا يكفي، والحركة والغذاء أساس العلاج.' }
 ];
 hooks[ix('cases')] = { enter() { $('#csImg').dataset.k = ''; }, step(s) {
   const i = Math.floor(s / 2), open = s % 2 === 1, d = CASES[i], im = $('#csImg');
@@ -446,16 +366,13 @@ const on = (cond, v) => cond ? v : null;
 const answer = (right, s) => right ? s + 1 : 'x';
 const after = s => (el, i) => on(i + 1 > s, i + 1); /* card i opens at step i+1 */
 const nextOnly = s => (el, i) => on(i === s, s + 1);
-const meterBand = s => { const v = [92, 168, 6.9, 62][(s - 1) / 2], t = ['fast', 'post', 'a1c', 'fast'][(s - 1) / 2]; return ({ fast: ['هبوط', 'طبيعي', 'ما قبل السكري', 'سكري'], post: ['طبيعي', 'ما قبل السكري', 'سكري'], a1c: ['طبيعي', 'ما قبل السكري', 'سكري'] })[t].indexOf({ 92: 'طبيعي', 168: 'ما قبل السكري', 6.9: 'سكري', 62: 'هبوط' }[v]); };
 const TAPS = {
   [K(1)]: s => [['.stat', nextOnly(s)]],
-  [K(2)]: s => [['.mode', (el, i) => on(i !== s, i)]],
   [ix('eat')]: s => [['#eatL li', (el, i) => on(i + 1 > s, i + 1)]],
   [ix('cases')]: s => s % 2 ? [] : [['#csOpts div', el => answer(el.classList[0] === CASES[s / 2].a, s)]],
   [ix('injSites')]: s => [['#siteMap .zone', el => +el.dataset.z], ['#siteMap .nozone', () => on(s !== 5, 5)]],
   [K(5)]: s => [['.pin', (el, i) => on(i + 1 !== s, i + 1)]],
-  [K(6)]: s => [['#gTabs .tab', (el, i) => [1, 3, 5][i]], ...(s % 2 ? [['#gLegend div', (el, i) => answer(i === meterBand(s), s)]] : [])],
-  [ix('preDm')]: s => [['.pn2', () => 1], ['.preq', () => 2], ['.fork', () => on(s < 3, 3)]],
+  [K(6)]: s => s % 2 ? [['#gBands div', el => answer(el.classList[0] === METER[(s - 1) / 2][2], s)]] : [],
   [K(7)]: s => [...(s === 0 ? [['#hypoChips .chip', el => answer(el.dataset.ok === '1', 0)]] : [])],
   [K(8)]: s => [['.ocard', (el, i) => on(i + 1 !== s, i + 1)]],
   [ix('realSee')]: s => s % 2 ? [] : [['#rsOpts div', (el, i) => answer(i === REAL[s / 2][3], s)]],
@@ -481,11 +398,11 @@ stage.addEventListener('click', e => {
 const ixEl = $('#index');
 function toggleIndex(v = !ixEl.classList.contains('on')) {
   ixEl.classList.toggle('on', v); if (!v) return;
-  $('#ixg').innerHTML = SEQ.map((i, k) => `<button data-p="${k}" class="${i === cur ? 'cur' : ''}${slides[i].dataset.chap ? ' ch' : ''}"><b>${ar(k + 1)}</b>${slides[i].dataset.title}</button>`).join('');
+  $('#ixg').innerHTML = SEQ.map((i, k) => `${slides[i].dataset.chap ? `<h4>${slides[i].dataset.ctitle}</h4>` : ''}<button data-p="${k}" class="${i === cur ? 'cur' : ''}"><b>${ar(k + 1)}</b>${slides[i].dataset.title}</button>`).join('');
 }
 $('#ttl').onclick = () => toggleIndex(true); $('#ixClose').onclick = () => toggleIndex(false);
 $('#ixg').onclick = e => { const b = e.target.closest('button'); if (b) { toggleIndex(false); show(SEQ[+b.dataset.p]); } };
-window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
+window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); hideSplash(); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

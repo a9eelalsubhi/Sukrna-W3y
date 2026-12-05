@@ -581,6 +581,30 @@ body.portrait .factors{grid-template-columns:1fr 1fr}body.portrait .factor{font-
 .a1f{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:22px 0 0;padding:0;list-style:none}.a1f li{background:rgba(255,255,255,.07);border-radius:20px;padding:14px 20px;font-size:20px;line-height:1.55;color:#DCE2F8}.a1f b{display:block;font-size:24px;color:#fff;margin-bottom:2px}
 #a1c .cell{width:265px;height:265px}body.portrait #a1c .cell{width:240px;height:240px}
 body.portrait .a1f{grid-template-columns:1fr;gap:12px}
+/* v10: diabetic foot risks */
+.dfr{display:grid;grid-template-columns:520px 1fr;gap:50px;margin-top:30px;align-items:center}.dfr.b{grid-template-columns:1fr 1fr;margin-top:34px}
+.dfbig{padding:40px 38px;border-radius:30px;background:linear-gradient(160deg,rgba(255,90,110,.24),rgba(255,90,110,.06));border:1px solid rgba(255,90,110,.4)}
+.dfbig b{display:block;font-family:var(--serif);font-size:92px;line-height:1.1;color:#FF8A9A}.dfbig p{font-size:27px;line-height:1.6;margin:14px 0 0;color:#fff}.dfbig p.hl{font-size:22px;color:#DCE2F8;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.dfh{font-size:32px;margin:0 0 24px;color:#FFD54F}
+.dfl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}.dfl li{display:flex;gap:20px;align-items:center}
+.dfl b{display:block;font-size:31px;line-height:1.35}.dfl small{display:block;font-size:23px;line-height:1.5;color:#DCE2F8;margin-top:2px}
+.dfl .ibox{width:70px;height:70px;border:0}.dfl .ibox .icon{width:32px;height:32px}.dfl .am .ibox{background:#FFD54F;color:#231A00}.dfl .re .ibox{background:#FF5A6E;color:#2E0B1A}
+.dfdoc{padding:34px;border-radius:30px;background:linear-gradient(160deg,rgba(47,211,154,.24),rgba(47,211,154,.06));border:1px solid rgba(47,211,154,.45)}.dfdoc .ibox{width:66px;height:66px;background:#2FD39A;color:#062A22;border:0}
+.dfdoc b{display:block;font-size:32px;line-height:1.35;margin:18px 0 10px}.dfdoc p{font-size:23px;line-height:1.6;margin:0;color:#DCE2F8}
+body.portrait .dfr,body.portrait .dfr.b{grid-template-columns:1fr;gap:30px}body.portrait .dfbig b{font-size:80px}body.portrait .dfl b{font-size:28px}body.portrait .dfl small{font-size:21px}body.portrait .dfl{gap:20px}
+/* v11: drinks, classmate */
+.drg{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:26px;align-items:start}
+.drk{display:flex;flex-direction:column;align-items:center;text-align:center}
+.drk svg{width:88px;height:150px;flex:none}.drk h3{font-size:26px;margin:12px 0 0}.drk p{margin:2px 0 0;font-size:19px;color:var(--muted)}
+.cubes{display:grid;grid-template-columns:repeat(2,30px);gap:6px;direction:ltr;transform:rotate(180deg);height:174px;align-content:end;margin-bottom:8px}
+.cubes i{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#fff 45%,#CBD6F2);box-shadow:0 4px 8px rgba(0,0,0,.35);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.5,.5,1) var(--d)}.cubes.shown i{transform:scale(1)}
+.dn{height:66px;font-family:var(--serif);font-size:58px;line-height:1;color:#FF8A9A;margin-bottom:10px}.dn small{font-family:inherit;font-size:22px;margin-inline-start:8px;color:#DCE2F8}.dn.zero{color:#2FD39A}
+.drlim{position:absolute;inset-inline:0;top:70px;border-top:3px dashed #FFD54F;z-index:2}.drlim span{position:absolute;inset-inline-end:0;top:-42px;font-size:22px;font-weight:700;color:#FFD54F;background:#0B1033;padding:2px 12px;border-radius:10px}
+.drmsg{margin:10px 0 0;font-size:26px;text-align:center;color:#DCE2F8}.drmsg b{color:#2FD39A}
+.mtg{display:grid;grid-template-columns:420px 1fr;gap:56px;margin-top:20px;align-items:center}.mtg>img{width:420px;height:560px;object-fit:contain}
+.dfl .bl .ibox{background:#4FB3FF;color:#06223D}.dfl .gr .ibox{background:#2FD39A;color:#062A22}
+body.portrait .drg{grid-template-columns:repeat(3,1fr);height:auto;row-gap:34px}body.portrait .drlim{display:none}
+body.portrait .mtg{grid-template-columns:1fr;gap:24px}body.portrait .mtg>img{width:260px;height:340px;margin-inline:auto}
 </style>
 </head>
 <body>

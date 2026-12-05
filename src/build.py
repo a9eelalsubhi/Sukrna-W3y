@@ -17,7 +17,7 @@ slides = r("slides.html").replace("{{COVERLOGO}}", cover).replace("{{MAP}}", r("
 out = r("template.html").replace("{{SLIDES}}", slides).replace("{{SCRIPT}}", "/* deck */" + chr(10) + r("script.js"))
 open(os.path.join(root, "index.html"), "w", encoding="utf8").write(out)
 # two screens: chapters 1 and 2, then the cover with chapter 3
-for n, seq in ((1, list(range(0, 13))), (2, [0] + list(range(13, 23)))):
+for n, seq in ((1, list(range(0, 14))), (2, [0] + list(range(14, 26)))):
     page = out.replace("/* deck */", f"window.SLIDE_SEQ={seq};", 1)
     open(os.path.join(root, f"screen-{n}.html"), "w", encoding="utf8").write(page)
     print(f"screen-{n}.html", seq)

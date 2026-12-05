@@ -23,9 +23,9 @@ console.log('slides', n);
 const mode = process.argv[4] || 'shot';
 if (mode === 'probe') { console.log(await ev(`[...document.body.children].map(e=>e.tagName+'#'+e.id+'.'+e.className).join(' | ')`)); }
 const key = async () => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37, nativeVirtualKeyCode: 37 }); };
-// the myths slide (22) hides its statements once revealed, so it also gets a page at its first step
+// the myths slide (25) hides its statements once revealed, so it also gets a page at its first step
 const plan = [];
-for (let i = 0; i < n; i++) { if (i === 21) plan.push([i, 0, '-0']); plan.push([i, null, '']); }
+for (let i = 0; i < n; i++) { if (i === 24) plan.push([i, 0, '-0']); plan.push([i, null, '']); }
 for (const [i, upto, suffix] of plan) {
   await send('Page.navigate', { url: 'file:///' + path.resolve(file).split(path.sep).join('/') + '#' + (i + 1) }); await sleep(2200);
   await send('Page.reload', {}); await sleep(2600); await ev('document.fonts.ready.then(()=>1)');

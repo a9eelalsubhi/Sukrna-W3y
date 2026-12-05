@@ -555,8 +555,6 @@ body.portrait .vesg,body.portrait .vesr{grid-template-columns:1fr;gap:16px}
 body.portrait .dfv{height:570px}
 /* ---------- v8: fewer slides, fewer boxes ---------- */
 .pnls{display:grid}.pnl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s}.pnl.on{opacity:1;visibility:visible}
-.splash{position:absolute;inset:0;z-index:30;display:flex;align-items:center;padding:0 90px;background:radial-gradient(1200px 700px at 85% -10%,#0A3E78,transparent 60%),radial-gradient(900px 600px at 0 110%,#4A1740,transparent 60%),#070A26;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.splash.on{opacity:1;visibility:visible}.splash .chapg{width:100%}
-.splash h2{font-size:104px;margin:0}.splash h2 em{color:#fff}.splash ul{list-style:none;margin:26px 0 0;padding:0;font-size:31px;line-height:1.9;color:#DCE2F8}.splash li{display:flex;align-items:center;gap:16px}.splash li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sky)}
 .ixg h4{grid-column:1/-1;margin:8px 0 0;font-size:24px;color:var(--pink2)}.ixg button{min-height:74px}
 /* meal picture: healthy, then type 1, then type 2 */
 .s3 .ec,.s4 .ec,.s5 .ec,.s6 .ec,.s5 .e1,.s6 .e1,.s5 .e2,.s6 .e2,.s6 .e3,.s5 .e5,.s6 .e6,.s5 .e7,.s6 .e7{opacity:1!important}
@@ -574,9 +572,15 @@ body.portrait .dfv{height:570px}
 /* prediabetes and the way back */
 .path{margin-top:60px;height:300px}.prefacts{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:40px;margin-top:22px}.prefacts div{font-size:25px;line-height:1.45}.bigv{text-wrap:balance}.prefacts b{display:block;font-size:36px;white-space:nowrap;color:var(--c);font-family:var(--serif)}
 /* portrait */
-body.portrait .splash{padding:0 50px}body.portrait .splash h2{font-size:88px}body.portrait .gm{grid-template-columns:1fr;gap:26px}body.portrait .gm .device{transform:none;margin:0 auto 50px;height:440px}
+body.portrait .gm{grid-template-columns:1fr;gap:26px}body.portrait .gm .device{transform:none;margin:0 auto 50px;height:440px}
 body.portrait .csopts{grid-template-columns:repeat(3,1fr)}body.portrait .csopts b{font-size:25px}body.portrait .clues li{font-size:27px}body.portrait .csans{height:170px}
 body.portrait .factors{grid-template-columns:1fr 1fr}body.portrait .factor{font-size:23px}body.portrait .path{height:auto;margin-top:16px}body.portrait .prefacts{grid-template-columns:1fr;gap:12px}body.portrait .stepn small{font-size:21px}body.portrait .stepn b{font-size:25px}
+/* v9: richer tool answers, A1c facts */
+.rsopts div.dim{max-height:0;padding-block:0;margin-top:-12px;opacity:0;overflow:hidden}.rsopts div{max-height:90px}
+.rsans{min-height:0}.rsans b{display:block;font-size:27px;color:#fff;margin-bottom:6px}.rsans ul{margin:0;padding:0;list-style:none}.rsans li{position:relative;padding-inline-start:22px;font-size:21px;line-height:1.6;margin-top:6px}.rsans li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.a1f{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:22px 0 0;padding:0;list-style:none}.a1f li{background:rgba(255,255,255,.07);border-radius:20px;padding:14px 20px;font-size:20px;line-height:1.55;color:#DCE2F8}.a1f b{display:block;font-size:24px;color:#fff;margin-bottom:2px}
+#a1c .cell{width:265px;height:265px}body.portrait #a1c .cell{width:240px;height:240px}
+body.portrait .a1f{grid-template-columns:1fr;gap:12px}
 </style>
 </head>
 <body>

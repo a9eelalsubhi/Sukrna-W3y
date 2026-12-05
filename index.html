@@ -555,8 +555,6 @@ body.portrait .vesg,body.portrait .vesr{grid-template-columns:1fr;gap:16px}
 body.portrait .dfv{height:570px}
 /* ---------- v8: fewer slides, fewer boxes ---------- */
 .pnls{display:grid}.pnl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s}.pnl.on{opacity:1;visibility:visible}
-.splash{position:absolute;inset:0;z-index:30;display:flex;align-items:center;padding:0 90px;background:radial-gradient(1200px 700px at 85% -10%,#0A3E78,transparent 60%),radial-gradient(900px 600px at 0 110%,#4A1740,transparent 60%),#070A26;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.splash.on{opacity:1;visibility:visible}.splash .chapg{width:100%}
-.splash h2{font-size:104px;margin:0}.splash h2 em{color:#fff}.splash ul{list-style:none;margin:26px 0 0;padding:0;font-size:31px;line-height:1.9;color:#DCE2F8}.splash li{display:flex;align-items:center;gap:16px}.splash li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sky)}
 .ixg h4{grid-column:1/-1;margin:8px 0 0;font-size:24px;color:var(--pink2)}.ixg button{min-height:74px}
 /* meal picture: healthy, then type 1, then type 2 */
 .s3 .ec,.s4 .ec,.s5 .ec,.s6 .ec,.s5 .e1,.s6 .e1,.s5 .e2,.s6 .e2,.s6 .e3,.s5 .e5,.s6 .e6,.s5 .e7,.s6 .e7{opacity:1!important}
@@ -574,9 +572,15 @@ body.portrait .dfv{height:570px}
 /* prediabetes and the way back */
 .path{margin-top:60px;height:300px}.prefacts{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:40px;margin-top:22px}.prefacts div{font-size:25px;line-height:1.45}.bigv{text-wrap:balance}.prefacts b{display:block;font-size:36px;white-space:nowrap;color:var(--c);font-family:var(--serif)}
 /* portrait */
-body.portrait .splash{padding:0 50px}body.portrait .splash h2{font-size:88px}body.portrait .gm{grid-template-columns:1fr;gap:26px}body.portrait .gm .device{transform:none;margin:0 auto 50px;height:440px}
+body.portrait .gm{grid-template-columns:1fr;gap:26px}body.portrait .gm .device{transform:none;margin:0 auto 50px;height:440px}
 body.portrait .csopts{grid-template-columns:repeat(3,1fr)}body.portrait .csopts b{font-size:25px}body.portrait .clues li{font-size:27px}body.portrait .csans{height:170px}
 body.portrait .factors{grid-template-columns:1fr 1fr}body.portrait .factor{font-size:23px}body.portrait .path{height:auto;margin-top:16px}body.portrait .prefacts{grid-template-columns:1fr;gap:12px}body.portrait .stepn small{font-size:21px}body.portrait .stepn b{font-size:25px}
+/* v9: richer tool answers, A1c facts */
+.rsopts div.dim{max-height:0;padding-block:0;margin-top:-12px;opacity:0;overflow:hidden}.rsopts div{max-height:90px}
+.rsans{min-height:0}.rsans b{display:block;font-size:27px;color:#fff;margin-bottom:6px}.rsans ul{margin:0;padding:0;list-style:none}.rsans li{position:relative;padding-inline-start:22px;font-size:21px;line-height:1.6;margin-top:6px}.rsans li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.a1f{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:22px 0 0;padding:0;list-style:none}.a1f li{background:rgba(255,255,255,.07);border-radius:20px;padding:14px 20px;font-size:20px;line-height:1.55;color:#DCE2F8}.a1f b{display:block;font-size:24px;color:#fff;margin-bottom:2px}
+#a1c .cell{width:265px;height:265px}body.portrait #a1c .cell{width:240px;height:240px}
+body.portrait .a1f{grid-template-columns:1fr;gap:12px}
 </style>
 </head>
 <body>
@@ -655,9 +659,6 @@ body.portrait .factors{grid-template-columns:1fr 1fr}body.portrait .factor{font-
   <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"><span class="sep"></span><img class="st" src="assets/logos/surgery-white.png" alt="فريق الجراحة"></div>
 </header>
 
-<div class="splash" id="sp1"><div class="chapg"><div><span class="chapn">١</span><h2>نفهم <em>السكري</em></h2><ul><li>ماذا يحدث عندما نأكل؟</li><li>ما دور الإنسولين؟</li><li>ما الفرق بين الأنواع؟</li></ul></div><img src="assets/img/ch-family.webp" alt="عائلة سعودية حول مائدة صحية"></div></div>
-<div class="splash" id="sp2"><div class="chapg"><div><span class="chapn">٢</span><h2>نكتشفه <em>مبكرًا</em></h2><ul><li>من يحتاج إلى الفحص؟</li><li>ما العلامات؟</li><li>كيف نقرأ النتائج ونقي أنفسنا؟</li></ul></div><img src="assets/img/ch-test.webp" alt="الحلقة الزرقاء رمز السكري مع جهاز قياس وقلم إنسولين"></div></div>
-<div class="splash" id="sp3"><div class="chapg"><div><span class="chapn">٣</span><h2>نعيش معه <em>بأمان</em></h2><ul><li>الأدوات وأماكن الحقن</li><li>هبوط السكر وارتفاعه</li><li>حماية الأعضاء والقدمين</li></ul></div><img src="assets/img/ch-life.webp" alt="أب وابنه يمارسان الرياضة"></div></div>
 
 <section data-orig="0" class="slide coverslide" data-title="البداية">
   <div class="hero">
@@ -804,10 +805,11 @@ body.portrait .factors{grid-template-columns:1fr 1fr}body.portrait .factor{font-
   <template class="note">اعرض الغرفة، واسأل الحضور عن العلامات التي يرونها، ثم سلّط الضوء على كل علامة. أعراض النوع الأول تظهر سريعًا، أما النوع الثاني فيتطور ببطء وقد لا تظهر له أعراض.</template>
 </section>
 
-<section class="slide" id="a1c" data-title="السكر التراكمي" data-steps="3">
+<section class="slide" id="a1c" data-title="السكر التراكمي" data-steps="4">
   <h2>السكر التراكمي: <em>ذاكرة ثلاثة أشهر</em></h2>
   <p class="lead big">يلتصق السكر بكريات الدم الحمراء. كلما ارتفع سكر الدم، زاد السكر الملتصق بها.</p>
   <div class="a1g"><div class="a1 gr reveal" data-step="1"><div class="cell" data-n="3"><img src="assets/img/blood-cell.webp" alt=""></div><h3>طبيعي</h3><b>أقل من ٥٫٧٪</b></div><div class="a1 am reveal" data-step="2"><div class="cell" data-n="8"><img src="assets/img/blood-cell.webp" alt=""></div><h3>ما قبل السكري</h3><b>٥٫٧٪ إلى ٦٫٤٪</b></div><div class="a1 re reveal" data-step="3"><div class="cell" data-n="18"><img src="assets/img/blood-cell.webp" alt=""></div><h3>سكري</h3><b>٦٫٥٪ فأكثر</b></div></div>
+  <ul class="a1f reveal" data-step="4"><li><b>تحليل دم بسيط</b>لا يحتاج إلى صيام، ويُجرى في أي وقت.</li><li><b>لماذا ٣ أشهر؟</b>تعيش كرية الدم نحو ٣ أشهر، فيعكس التحليل متوسط السكر خلالها.</li><li><b>للمصاب</b>يعيده كل ٣ إلى ٦ أشهر ليعرف هل علاجه ناجح.</li></ul>
   <template class="note">تعيش كرية الدم الحمراء نحو ثلاثة أشهر، ولهذا يعبّر التحليل عن متوسط السكر خلال هذه المدة، لا عن وجبة الأمس. لا يحتاج إلى صيام. بعض الحالات، مثل فقر الدم والحمل، قد تؤثر في دقته. عدد مكعبات السكر في الرسم توضيحي. المصدر: ADA 2026.</template>
 </section>
 
@@ -1034,7 +1036,8 @@ const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides
 const pos = () => SEQ.indexOf(cur);
 let cur = SEQ[0], step = 0;
 const prog = $('#progress');
-SEQ.forEach(() => { prog.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>'); });
+/* drops are grouped by chapter: a wider gap where a chapter (or the closing slide) starts */
+SEQ.forEach(i => { prog.insertAdjacentHTML('beforeend', `<svg${slides[i].dataset.chap || i === slides.length - 1 ? ' style="margin-inline-start:12px"' : ''} viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>`); });
 const hooks = {};
 const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide number -> current index */
 const chapOf = i => { for (; i >= 0; i--) if (slides[i].dataset.chap) return slides[i]; return null; };
@@ -1044,24 +1047,20 @@ function applySteps() {
   $$('.pnl', slides[cur]).forEach(p => p.classList.toggle('on', step >= +p.dataset.from && step <= +p.dataset.to));
   hooks[cur]?.step?.(step); markTaps();
 }
-/* a chapter opens with a short title screen: it leaves by itself, or at once with Next */
-let spT; const hideSplash = () => { clearTimeout(spT); const s = $('.splash.on'); s?.classList.remove('on'); return !!s; };
-function splash(n) { hideSplash(); if (!n) return; $('#sp' + n).classList.add('on'); spT = setTimeout(hideSplash, 3500); }
 function show(i, atEnd = false) {
   slides[cur].classList.remove('active'); hooks[cur]?.leave?.();
   cur = SEQ.includes(i) ? i : SEQ[0]; step = atEnd ? stepsOf(cur) : 0;
   slides[cur].classList.add('active'); hooks[cur]?.enter?.();
-  applySteps(); ui(); splash(!atEnd && slides[cur].dataset.chap);
+  applySteps(); ui();
   history.replaceState(null, '', '#' + (pos() + 1));
 }
 const atLast = () => pos() === SEQ.length - 1 && step >= stepsOf(cur);
 function next() {
-  if (hideSplash()) return;
   if (step < stepsOf(cur)) { step++; applySteps(); ui(); }
   else if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]);
   else { show(SEQ[0]); toast('عاد العرض إلى البداية'); }
 }
-function prev() { hideSplash(); if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
+function prev() { if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
 function ui() {
   $$('#progress svg').forEach((el, i) => el.setAttribute('class', i < pos() ? 'on' : i === pos() ? 'cur' : ''));
   $('#bPrev').disabled = pos() === 0 && step === 0;
@@ -1352,10 +1351,10 @@ hooks[ix('cases')] = { enter() { $('#csImg').dataset.k = ''; }, step(s) {
 
 /* real photos: question, then answer */
 const REAL = [
-  ['cgm', 'ما هذا القرص الأبيض على الذراع؟', ['لصقة للجروح', 'حسّاس لقياس السكر', 'ساعة ذكية'], 1, 'يقيس السكر على مدار اليوم ويرسل القراءة إلى الجوال، ويقلل الحاجة إلى وخز الإصبع.', 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
-  ['pens', 'تشبه الأقلام، لكنها لا تكتب. ما هي؟', ['أقلام تلوين', 'أقلام إنسولين', 'مقاييس حرارة'], 1, 'يحدد المصاب جرعته بتدوير القلم، ثم يحقنها بإبرة قصيرة ورفيعة.', 'Marius Vassnes · CC BY-SA 4.0', '50% 50%'],
-  ['pump', 'جهاز صغير يلازم صاحبه. ما وظيفته؟', ['يضخ الإنسولين', 'يقيس ضغط الدم', 'يعدّ الخطوات'], 0, 'مضخة تعطي الإنسولين باستمرار عبر أنبوب رفيع تحت الجلد، وتغني عن الحقن المتكرر.', 'MallardTV · CC0', '50% 50%'],
-  ['dates', 'هبط سكره، ومعه ٣ تمرات صغيرة. هل تكفي للبداية؟', ['نعم، تكفي', 'لا، يحتاج إلى ١٠'], 0, 'فيها نحو ١٥ غرامًا من السكر. يأكلها، وينتظر ١٥ دقيقة، ثم يقيس سكره.', 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
+  ['cgm', 'ما هذا القرص الأبيض على الذراع؟', ['لصقة للجروح', 'حسّاس لقياس السكر', 'ساعة ذكية'], 1, ['حسّاس السكر المستمر', 'يُلصق على الذراع ويبقى من ١٠ إلى ١٤ يومًا، ثم يُستبدل.', 'تحته إبرة دقيقة جدًا تقيس السكر كل بضع دقائق، ليلًا ونهارًا.', 'يرسل القراءة إلى الجوال، وينبّه صاحبه إذا هبط سكره أو ارتفع.'], 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
+  ['pens', 'تشبه الأقلام، لكنها لا تكتب. ما هي؟', ['أقلام تلوين', 'أقلام إنسولين', 'مقاييس حرارة'], 1, ['أقلام الإنسولين', 'فيها إنسولين جاهز. يدير المصاب الزر ليحدد جرعته، ثم يحقنها.', 'يركّب إبرة جديدة قصيرة ورفيعة لكل حقنة، فلا تؤلم كثيرًا.', 'في الصورة نوعان: سريع المفعول يؤخذ مع الوجبات، وأطول مفعولًا يغطي ساعات اليوم.'], 'Marius Vassnes · CC BY-SA 4.0', '50% 50%'],
+  ['pump', 'جهاز صغير يلازم صاحبه. ما وظيفته؟', ['يضخ الإنسولين', 'يقيس ضغط الدم', 'يعدّ الخطوات'], 0, ['مضخة الإنسولين', 'جهاز بحجم الكف، يُحمل في الجيب أو على الحزام.', 'تعطي الإنسولين بكميات صغيرة طوال اليوم عبر أنبوب رفيع تحت الجلد، يُغيَّر موضعه كل يومين أو ثلاثة.', 'قبل الوجبة يضغط صاحبها زرًا ليأخذ جرعتها، فلا يحتاج إلى حقن متكرر.'], 'MallardTV · CC0', '50% 50%'],
+  ['dates', 'هبط سكره، ومعه ٣ تمرات صغيرة. هل تكفي للبداية؟', ['نعم، تكفي', 'لا، يحتاج إلى ١٠'], 0, ['قاعدة ١٥ و١٥', '٣ تمرات صغيرة فيها نحو ١٥ غرامًا من السكر، ومثلها نصف كوب عصير.', 'يأكلها، وينتظر ١٥ دقيقة، ثم يقيس سكره.', 'إذا بقي أقل من ٧٠ يكرر، وإذا تحسّن يأكل وجبة خفيفة.'], 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
 ];
 hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
   const i = Math.floor(s / 2), open = s % 2 === 1, d = REAL[i], im = $('#rsImg');
@@ -1363,7 +1362,7 @@ hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
   $('#rsDots').innerHTML = REAL.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
   $('#rsQ').textContent = d[1];
   $('#rsOpts').innerHTML = d[2].map((o, k) => `<div class="${open ? (k === d[3] ? 'ok' : 'dim') : ''}">${o}${open && k === d[3] ? '<svg class="icon"><use href="#i-check"/></svg>' : ''}</div>`).join('');
-  $('#rsAns').textContent = d[4]; $('#rsAns').classList.toggle('on', open);
+  $('#rsAns').innerHTML = `<b>${d[4][0]}</b><ul>${d[4].slice(1).map(x => `<li>${x}</li>`).join('')}</ul>`; $('#rsAns').classList.toggle('on', open);
   if (s === 7) celebrate();
 } };
 
@@ -1408,7 +1407,7 @@ function toggleIndex(v = !ixEl.classList.contains('on')) {
 }
 $('#ttl').onclick = () => toggleIndex(true); $('#ixClose').onclick = () => toggleIndex(false);
 $('#ixg').onclick = e => { const b = e.target.closest('button'); if (b) { toggleIndex(false); show(SEQ[+b.dataset.p]); } };
-window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); hideSplash(); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
+window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

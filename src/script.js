@@ -28,7 +28,8 @@ const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides
 const pos = () => SEQ.indexOf(cur);
 let cur = SEQ[0], step = 0;
 const prog = $('#progress');
-SEQ.forEach(() => { prog.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>'); });
+/* drops are grouped by chapter: a wider gap where a chapter (or the closing slide) starts */
+SEQ.forEach(i => { prog.insertAdjacentHTML('beforeend', `<svg${slides[i].dataset.chap || i === slides.length - 1 ? ' style="margin-inline-start:12px"' : ''} viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>`); });
 const hooks = {};
 const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide number -> current index */
 const chapOf = i => { for (; i >= 0; i--) if (slides[i].dataset.chap) return slides[i]; return null; };
@@ -38,24 +39,20 @@ function applySteps() {
   $$('.pnl', slides[cur]).forEach(p => p.classList.toggle('on', step >= +p.dataset.from && step <= +p.dataset.to));
   hooks[cur]?.step?.(step); markTaps();
 }
-/* a chapter opens with a short title screen: it leaves by itself, or at once with Next */
-let spT; const hideSplash = () => { clearTimeout(spT); const s = $('.splash.on'); s?.classList.remove('on'); return !!s; };
-function splash(n) { hideSplash(); if (!n) return; $('#sp' + n).classList.add('on'); spT = setTimeout(hideSplash, 3500); }
 function show(i, atEnd = false) {
   slides[cur].classList.remove('active'); hooks[cur]?.leave?.();
   cur = SEQ.includes(i) ? i : SEQ[0]; step = atEnd ? stepsOf(cur) : 0;
   slides[cur].classList.add('active'); hooks[cur]?.enter?.();
-  applySteps(); ui(); splash(!atEnd && slides[cur].dataset.chap);
+  applySteps(); ui();
   history.replaceState(null, '', '#' + (pos() + 1));
 }
 const atLast = () => pos() === SEQ.length - 1 && step >= stepsOf(cur);
 function next() {
-  if (hideSplash()) return;
   if (step < stepsOf(cur)) { step++; applySteps(); ui(); }
   else if (pos() < SEQ.length - 1) show(SEQ[pos() + 1]);
   else { show(SEQ[0]); toast('عاد العرض إلى البداية'); }
 }
-function prev() { hideSplash(); if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
+function prev() { if (step > 0) { step--; applySteps(); ui(); } else if (pos() > 0) show(SEQ[pos() - 1], true); }
 function ui() {
   $$('#progress svg').forEach((el, i) => el.setAttribute('class', i < pos() ? 'on' : i === pos() ? 'cur' : ''));
   $('#bPrev').disabled = pos() === 0 && step === 0;
@@ -346,10 +343,10 @@ hooks[ix('cases')] = { enter() { $('#csImg').dataset.k = ''; }, step(s) {
 
 /* real photos: question, then answer */
 const REAL = [
-  ['cgm', 'ما هذا القرص الأبيض على الذراع؟', ['لصقة للجروح', 'حسّاس لقياس السكر', 'ساعة ذكية'], 1, 'يقيس السكر على مدار اليوم ويرسل القراءة إلى الجوال، ويقلل الحاجة إلى وخز الإصبع.', 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
-  ['pens', 'تشبه الأقلام، لكنها لا تكتب. ما هي؟', ['أقلام تلوين', 'أقلام إنسولين', 'مقاييس حرارة'], 1, 'يحدد المصاب جرعته بتدوير القلم، ثم يحقنها بإبرة قصيرة ورفيعة.', 'Marius Vassnes · CC BY-SA 4.0', '50% 50%'],
-  ['pump', 'جهاز صغير يلازم صاحبه. ما وظيفته؟', ['يضخ الإنسولين', 'يقيس ضغط الدم', 'يعدّ الخطوات'], 0, 'مضخة تعطي الإنسولين باستمرار عبر أنبوب رفيع تحت الجلد، وتغني عن الحقن المتكرر.', 'MallardTV · CC0', '50% 50%'],
-  ['dates', 'هبط سكره، ومعه ٣ تمرات صغيرة. هل تكفي للبداية؟', ['نعم، تكفي', 'لا، يحتاج إلى ١٠'], 0, 'فيها نحو ١٥ غرامًا من السكر. يأكلها، وينتظر ١٥ دقيقة، ثم يقيس سكره.', 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
+  ['cgm', 'ما هذا القرص الأبيض على الذراع؟', ['لصقة للجروح', 'حسّاس لقياس السكر', 'ساعة ذكية'], 1, ['حسّاس السكر المستمر', 'يُلصق على الذراع ويبقى من ١٠ إلى ١٤ يومًا، ثم يُستبدل.', 'تحته إبرة دقيقة جدًا تقيس السكر كل بضع دقائق، ليلًا ونهارًا.', 'يرسل القراءة إلى الجوال، وينبّه صاحبه إذا هبط سكره أو ارتفع.'], 'Thirunavukkarasye-Raveendran · CC BY 4.0', '50% 50%'],
+  ['pens', 'تشبه الأقلام، لكنها لا تكتب. ما هي؟', ['أقلام تلوين', 'أقلام إنسولين', 'مقاييس حرارة'], 1, ['أقلام الإنسولين', 'فيها إنسولين جاهز. يدير المصاب الزر ليحدد جرعته، ثم يحقنها.', 'يركّب إبرة جديدة قصيرة ورفيعة لكل حقنة، فلا تؤلم كثيرًا.', 'في الصورة نوعان: سريع المفعول يؤخذ مع الوجبات، وأطول مفعولًا يغطي ساعات اليوم.'], 'Marius Vassnes · CC BY-SA 4.0', '50% 50%'],
+  ['pump', 'جهاز صغير يلازم صاحبه. ما وظيفته؟', ['يضخ الإنسولين', 'يقيس ضغط الدم', 'يعدّ الخطوات'], 0, ['مضخة الإنسولين', 'جهاز بحجم الكف، يُحمل في الجيب أو على الحزام.', 'تعطي الإنسولين بكميات صغيرة طوال اليوم عبر أنبوب رفيع تحت الجلد، يُغيَّر موضعه كل يومين أو ثلاثة.', 'قبل الوجبة يضغط صاحبها زرًا ليأخذ جرعتها، فلا يحتاج إلى حقن متكرر.'], 'MallardTV · CC0', '50% 50%'],
+  ['dates', 'هبط سكره، ومعه ٣ تمرات صغيرة. هل تكفي للبداية؟', ['نعم، تكفي', 'لا، يحتاج إلى ١٠'], 0, ['قاعدة ١٥ و١٥', '٣ تمرات صغيرة فيها نحو ١٥ غرامًا من السكر، ومثلها نصف كوب عصير.', 'يأكلها، وينتظر ١٥ دقيقة، ثم يقيس سكره.', 'إذا بقي أقل من ٧٠ يكرر، وإذا تحسّن يأكل وجبة خفيفة.'], 'Douglas P. Perkins · CC BY-SA 3.0', '50% 50%']
 ];
 hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
   const i = Math.floor(s / 2), open = s % 2 === 1, d = REAL[i], im = $('#rsImg');
@@ -357,7 +354,7 @@ hooks[ix('realSee')] = { enter() { $('#rsImg').dataset.k = ''; }, step(s) {
   $('#rsDots').innerHTML = REAL.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
   $('#rsQ').textContent = d[1];
   $('#rsOpts').innerHTML = d[2].map((o, k) => `<div class="${open ? (k === d[3] ? 'ok' : 'dim') : ''}">${o}${open && k === d[3] ? '<svg class="icon"><use href="#i-check"/></svg>' : ''}</div>`).join('');
-  $('#rsAns').textContent = d[4]; $('#rsAns').classList.toggle('on', open);
+  $('#rsAns').innerHTML = `<b>${d[4][0]}</b><ul>${d[4].slice(1).map(x => `<li>${x}</li>`).join('')}</ul>`; $('#rsAns').classList.toggle('on', open);
   if (s === 7) celebrate();
 } };
 
@@ -402,7 +399,7 @@ function toggleIndex(v = !ixEl.classList.contains('on')) {
 }
 $('#ttl').onclick = () => toggleIndex(true); $('#ixClose').onclick = () => toggleIndex(false);
 $('#ixg').onclick = e => { const b = e.target.closest('button'); if (b) { toggleIndex(false); show(SEQ[+b.dataset.p]); } };
-window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); hideSplash(); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
+window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

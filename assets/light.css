@@ -1,0 +1,130 @@
+/* سكّرنا وعي — light theme. Loaded after the main styles by light.html and light-screen-*.html. */
+:root{
+  --night:#FFFFFF; --sky:#1E88E5; --pink2:#E0358F; --pink:#B8257A;
+  --ink:#141A4F; --muted:#545C86; --line:rgba(20,26,79,.10); --glass:rgba(20,26,79,.035); --glass2:rgba(20,26,79,.06);
+  --good:#12A877; --warn:#D98A00; --bad:#E2374E;
+  --card:#FFFFFF; --cardb:#E4E8F4; --soft:#F3F5FB; --sub:#3B4370;
+  --shadow:0 1px 2px rgba(20,26,79,.05),0 8px 24px rgba(20,26,79,.07);
+}
+html,body{background:#fff;color:var(--ink)}
+#viewport{background:
+  radial-gradient(1200px 700px at 85% -10%,rgba(30,136,229,.07),transparent 60%),
+  radial-gradient(900px 600px at 0% 110%,rgba(224,53,143,.05),transparent 60%),#fff}
+.dots{background-image:radial-gradient(rgba(20,26,79,.07) 1.2px,transparent 1.3px)}
+.blob{opacity:.18}
+.bgdrops{opacity:.35}
+
+/* logos: white artwork shown in navy */
+.partners img.st{filter:brightness(0) saturate(100%) invert(10%) sepia(40%) saturate(3000%) hue-rotate(225deg) brightness(70%)}
+.partners .sep{background:rgba(20,26,79,.18)}
+#coverLogo{filter:drop-shadow(0 24px 40px rgba(0,115,207,.14))}
+#cvOut,#cvDuo{stroke:#0073CF}
+#cvWm,#cvTag{fill:#1B1F5E}
+
+/* chrome */
+.drops svg path{fill:rgba(20,26,79,.13)}
+.ttl b{color:var(--ink)}
+.ghost{border-color:rgba(20,26,79,.18);color:var(--muted)}
+.nextc,.nextc.restart{box-shadow:0 10px 22px rgba(20,26,79,.18);color:#fff}
+.index{background:rgba(255,255,255,.97)}
+.ixc{background:var(--soft)}
+.ixg button.ch b{color:var(--ink)}
+.notes{background:#F4F6FC}
+.toast{background:var(--ink);color:#fff}
+kbd{background:rgba(20,26,79,.08)}
+
+/* surfaces that used deep-navy gradients become white cards */
+.panel,.factor,.front,.tip,.roomfound li,.ixg button,.bodl .ocard,.dfst li,.hp .chip,.card,.stat,.meter,.story,.bag,.ocard{
+  background:var(--card);border:1px solid var(--cardb);box-shadow:var(--shadow)}
+.factor,.factor.shown,.risk .meter{background:none;border:0;box-shadow:none}
+.factor.shown .ibox{background:#FFD54F;color:#231A00}
+.rp,.caseimg{background:var(--soft)}
+.stepn img.disc{border-color:#E4E8F4;background:var(--soft);box-shadow:0 10px 24px rgba(20,26,79,.12)}
+.stepn .disc{color:#fff;border-color:rgba(255,255,255,.6);box-shadow:0 10px 24px rgba(20,26,79,.18)}
+.pill,.chip,.tab,.item,.rsopts div,.clues li,.a1f li,.front .vote span,.bagvote span,.skip,.rdots i{background:rgba(20,26,79,.06)}
+.tab.on{color:#fff}
+.rdots i.on{background:var(--pink2)}
+.ibox{color:#1B1F5E;background:linear-gradient(140deg,rgba(30,136,229,.14),rgba(224,53,143,.10))}
+.steps15 b,.sc h3 i{color:#fff}
+.clues li.key{background:#FFD54F;color:#231A00}
+
+/* text that was set light on dark */
+.lead,.lead.big,.chap ul,.sc p,.scq span,.hypa,.fc p,.gr2 p,.dfbig p.hl,.dfl small,.dfdoc p,.dn small,.drmsg,.a1f li,
+.factor small,.meter .note,.stepn small,.roommore,.dfst small,.hero .sub,.stat .lbl,.sources{color:var(--sub)}
+.stat .big,.bigv,.rsans b,.a1f b,.bodl .ocard p,.dfbig p,.dfst li>b,.chap h2 em{color:var(--ink)}
+.dfst li>b{background:rgba(20,26,79,.07)}
+.sources a{color:#0A6FC2}
+.restartnote{background:rgba(30,136,229,.10);color:#0B5CA8}
+.sym span{background:#FFF3C4;color:#7A5C00}
+.hypa b,.ocard.hl p.prot{color:#0A7F59}
+.ocard.hl p:not(.prot),.sc.bad h3{color:#B81D35}
+.noinj span{background:#FDECEE;border:1px solid #F7C9D0}
+.noinj span::before{color:#E2374E}
+.dfh{color:#B07A00}
+.dfbig b,.dn{color:#D42A45}
+.dfbig p.hl{border-top-color:rgba(20,26,79,.12)}
+.dn.zero,.drmsg b{color:#12A877}
+.drlim{border-top-color:#E5A800}
+.drlim span{color:#9A6B00;background:#fff}
+.roomask{color:#B87500}
+.meter .verdict[style*="warn"],.verdict[style*="warn"]{color:#B87500!important}
+
+/* sugar cubes need an edge on white */
+.cubes i,.cell i{box-shadow:0 0 0 1.5px #C3CBE2,0 4px 8px rgba(20,26,79,.18)}
+#cu rect:first-child{stroke:#AEB8D6;stroke-width:1.5}
+
+/* SVG drawings */
+[stroke="rgba(255,255,255,.12)"],[stroke="rgba(255,255,255,.1)"]{stroke:rgba(20,26,79,.10)}
+.keyline text,.mapcap text,.eatfig text{fill:var(--ink)}
+.kx{stroke:rgba(20,26,79,.3)}
+.lk.rust,.lk.half{stroke:#F2B705}
+.rclock text{fill:var(--ink)}
+.rclock text.s{fill:#C42840}
+.rcb{fill:rgba(30,136,229,.06);stroke:rgba(30,136,229,.45)}
+.rcn,.nozone circle{fill:#FDECEE}
+.rcp circle{fill:#EEF1FA;stroke:rgba(20,26,79,.25)}
+.rcp.on circle{fill:#F7B9DA;stroke:#E0358F}
+.rcp.cur circle{fill:#E0358F;stroke:#fff}
+.rcp.cur text{fill:#fff}
+.zone ellipse{stroke:#B8257A}
+.organ circle{stroke:#F2A900}
+.bodfig{background:radial-gradient(closest-side,rgba(30,136,229,.12),transparent)}
+
+/* meaning colours: pale tints for cards, deep shades for text */
+.t1,.bl{--c:#3A9BEA;--c1:#EAF4FE;--c2:#D9EBFC;--cl:#0B5CA8}
+.t2{--c:#F7913A;--c1:#FFF2E6;--c2:#FDE3CB;--cl:#B0520A}
+.gd,.vi{--c:#A672F0;--c1:#F5EEFE;--c2:#E9DDFC;--cl:#6A30C0}
+.pr,.am{--c:#F5C518;--c1:#FFF9DE;--c2:#FDEFB8;--cl:#866700}
+.re{--c:#EF4F64;--c1:#FEEEF0;--c2:#FBDADF;--cl:#B51C35}
+.gr{--c:#1FBF88;--c1:#E7F9F2;--c2:#CFF2E4;--cl:#087C57}
+.tc,.cmpc,.cmph,.csans,.vesr div,.chg,.dfst li.on{border:1px solid rgba(20,26,79,.06)}
+.cmph.no{border:0}
+.ty h2 em,.a1 h3,.vesg figcaption b,.dfv figcaption,.prefacts b{color:var(--cl)}
+.tc .ibox,.csopts div,.bands div,.a1 b{color:#141A4F}
+
+.stat:nth-child(1){--k:#1E88E5;background:linear-gradient(165deg,#EAF4FE,#D9EBFC)}
+.stat:nth-child(2){--k:#0FA472;background:linear-gradient(165deg,#E7F9F2,#CFF2E4)}
+.stat:nth-child(3){--k:#E07A1F;background:linear-gradient(165deg,#FFF2E6,#FDE3CB)}
+.stat{border:0}
+.stat .lbl{color:var(--sub)}
+
+.hp.red{background:linear-gradient(165deg,#FEEEF0,#FBDADF);border:1px solid #F7C9D0}
+.hp.red li::before{background:rgba(181,28,53,.12);color:#B51C35}
+.hp.red li:first-child{color:#B51C35}
+.hp .chip.ok{background:#E2F7EF}
+.hi.good{background:linear-gradient(165deg,#E7F9F2,#CFF2E4)}.hi.good h3{color:#087C57}
+.hi.warn{background:linear-gradient(165deg,#FFF9DE,#FDEFB8)}.hi.warn h3{color:#866700}
+.hi.bad{background:linear-gradient(165deg,#FEEEF0,#FBDADF)}.hi.bad h3{color:#B51C35}
+.hi{border:0;box-shadow:none}
+.back{background:linear-gradient(165deg,#FEEEF0,#FBDADF);color:var(--ink)}
+.back.yes{background:linear-gradient(165deg,#E7F9F2,#CFF2E4)}
+.fc:last-child{background:linear-gradient(165deg,#FEEEF0,#FBDADF);border-color:#F7C9D0}
+.bodl .ocard.hl{background:linear-gradient(165deg,#EAF4FE,#D9EBFC);border-color:#B9D8F7}
+.myth.cur .front{background:#fff}
+/* labels in the meal drawing carry inline light fills */
+.eatfig text[style*="#A9DBFF"]{fill:#0B5CA8!important}
+.eatfig text[style*="#FFCB9A"]{fill:#B0520A!important}
+.eatfig text[style*="#8FF0CB"]{fill:#087C57!important}
+.eatfig text[style*="#FFB3BD"]{fill:#B51C35!important}
+/* the travel photos have a dark backdrop: frame them as rounded pictures */
+#liveImg{border-radius:28px;-webkit-mask-image:none;mask-image:none}

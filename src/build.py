@@ -30,3 +30,12 @@ rows = "".join(f'<li><a href="{C[k]["page"]}">{C[k]["title"]}</a><span>{C[k]["au
 open(os.path.join(root, "credits.html"), "w", encoding="utf8").write(f'''<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصادر الصور الحقيقية · سكّرنا وعي</title>
 <style>body{{margin:0;background:#070A26;color:#F4F7FF;font:18px/1.8 "Thmanyah Sans",Tahoma,sans-serif}}main{{max-width:860px;margin:auto;padding:48px 24px}}a{{color:#8FCBFF}}li{{margin-bottom:14px;direction:ltr;text-align:left}}ul{{list-style:none;padding:0}}span{{display:block;color:#C9D0EE;font-size:16px}}</style>
 <main><h1>مصادر الصور الحقيقية</h1><p>كل الصور من ويكيميديا كومنز. قصّينا بعضها وصغّرنا حجمها. وتبقى الصور المعدّلة ذات رخصة CC BY-SA بالرخصة نفسها.</p><ul>{rows}</ul></main></html>''')
+
+# light version: same deck, white background (assets/light.css on top of the main styles)
+def lighten(page):
+    page = page.replace("assets/logos/sukkarna-white.svg", "assets/logos/sukkarna-color.svg").replace("assets/logos/uqu-med-white.png", "assets/logos/uqu-med-color.png")
+    page = page.replace('<meta name="theme-color" content="#070A26">', '<meta name="theme-color" content="#FFFFFF">')
+    return page.replace("</head>", '<link rel="stylesheet" href="assets/light.css">\n</head>', 1)
+for src, dst in (("index.html", "light.html"), ("screen-1.html", "light-screen-1.html"), ("screen-2.html", "light-screen-2.html")):
+    open(os.path.join(root, dst), "w", encoding="utf8").write(lighten(open(os.path.join(root, src), encoding="utf8").read()))
+    print(dst)

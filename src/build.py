@@ -43,6 +43,7 @@ for src, dst in (("index.html", "light.html"), ("screen-1.html", "light-screen-1
 # three vertical screens (1080x1920): stations 1-3, related slides merged into one slide with parts
 vslides = slides.replace("</section>\n", "</section>\n", 1) + r("vslides.html")
 vbase = r("template.html").replace("{{SLIDES}}", vslides).replace("{{SCRIPT}}", "/* deck */" + chr(10) + r("script.js"))
+vbase = vbase.replace('alt="فريق الجراحة"></div>', 'alt="فريق الجراحة"><span class="sep"></span><img class="dh" src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div>', 1)
 vbase = vbase.replace("</head>", "<style>\n" + r("vertical.css") + "\n</style>\n</head>", 1).replace("<body", '<body class="vert"', 1)
 PART_NAMES = {3: "النوع الأول", 4: "النوع الثاني", 5: "سكري الحمل", 6: "المقارنة", 8: "من يفحص؟", 9: "الغرفة", 10: "التراكمي", 11: "اقرأ النتيجة",
               12: "المشروبات", 13: "ما قبل السكري", 14: "الأدوات", 15: "أماكن الحقن", 16: "الهبوط", 17: "الارتفاع", 18: "زميلك", 23: "رمضان والسفر",
@@ -50,12 +51,12 @@ PART_NAMES = {3: "النوع الأول", 4: "النوع الثاني", 5: "سك
 GROUP_TITLES = {0: "البداية", 3: "أنواع السكري", 8: "اكتشف العلامات", 10: "السكر التراكمي", 12: "السكر والوقاية", 14: "أدوات السكري والحقن",
                 16: "الهبوط والارتفاع", 18: "حياة يومية آمنة", 19: "أثر السكر في الجسم", 21: "القدم السكرية", 32: "الختام"}
 SCREENS = {
-    1: ([0, 1, 2, 3, 7, 27], [[0, 26], [3, 4, 5, 6]]),
-    2: ([0, 8, 10, 12, 14, 29], [[0, 28], [8, 9], [10, 11], [12, 13], [14, 15]]),
-    3: ([0, 16, 18, 19, 21, 24, 32], [[0, 30], [16, 17], [18, 23], [19, 20], [21, 31, 22], [32, 25]]),
+    1: ([26, 1, 2, 3, 7, 27], [[3, 4, 5, 6]]),
+    2: ([28, 8, 10, 12, 14, 29], [[8, 9], [10, 11], [12, 13], [14, 15]]),
+    3: ([30, 16, 18, 19, 21, 24, 32], [[16, 17], [18, 23], [19, 20], [21, 31, 22], [32, 25]]),
 }
 for n, (seq, groups) in SCREENS.items():
-    cfg = (f"window.VERT=true;window.SLIDE_SEQ={seq};window.SLIDE_GROUPS={groups};window.NOBAR=[0,32];"
+    cfg = (f"window.VERT=true;window.VMAX=1.7;window.SLIDE_SEQ={seq};window.SLIDE_GROUPS={groups};window.NOBAR=[0,32];"
            f"window.PART_NAMES={json.dumps(PART_NAMES, ensure_ascii=False)};window.GROUP_TITLES={json.dumps(GROUP_TITLES, ensure_ascii=False)};")
     page = vbase.replace("/* deck */", cfg, 1)
     open(os.path.join(root, f"vertical-{n}.html"), "w", encoding="utf8").write(page)

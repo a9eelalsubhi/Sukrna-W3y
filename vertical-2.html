@@ -624,7 +624,6 @@ body.vert .slide{padding:8px 34px 0}
 body.vert .bignum{display:none}
 
 /* station intro and end */
-.stw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding:10px 6px}
 .sttrack{display:flex;align-items:center;gap:0;margin-bottom:8px}
 .sttrack span{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#8C95C8;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03)}
 .sttrack i{width:70px;height:3px;background:rgba(255,255,255,.14)}
@@ -659,21 +658,27 @@ body.vert .bignum{display:none}
 
 /* foot self-check */
 .fk{display:grid;gap:18px;margin-top:16px}
-.fkfig{padding:14px 10px 6px}
-.fkfig svg{width:100%;display:block}
-.fksole use{fill:url(#fkG);stroke:#8FCBFF;stroke-width:2.5}
-.fklbl{fill:#8C95C8;font-size:22px;text-anchor:middle;font-family:inherit}
-.fktouch circle{fill:#FFB86B;opacity:0;transition:opacity .4s}
-.fkfig:has(.hs[data-step="6"].shown) .fktouch circle{opacity:1;animation:tdot 1.2s ease-in-out infinite}
-@keyframes tdot{50%{opacity:.35}}
+.fkfig{padding:18px 12px 8px;background:radial-gradient(ellipse at 50% 40%,#1A2A86,#0C1145 70%)}
+.fkfig svg{width:100%;display:block;overflow:visible}
+.fkglow{fill:none;stroke:#FF5DB1;stroke-width:10;opacity:.35;filter:url(#fkGlow)}
+.fkbody{fill:url(#fkG);stroke:#A9D8FF;stroke-width:2.5}
+.fkline{fill:none;stroke:#A9D8FF;stroke-opacity:.25;stroke-width:2;stroke-linecap:round}
+.fklbl{fill:#AEB6E2;font-size:22px;font-weight:700;text-anchor:middle;font-family:inherit}
+.fktouch circle{fill:#FFB86B;stroke:#fff;stroke-width:3;opacity:0;transition:opacity .4s}
+.fkfig:has(.hs[data-step="6"].on) .fktouch circle{opacity:1;animation:tdot 1.1s ease-in-out infinite}
+@keyframes tdot{50%{opacity:.3}}
 .fkfig .hs,.fkfig .hs.reveal,.fkfig .hs.pnl{opacity:1!important;visibility:visible!important;cursor:pointer}
 .hs circle{fill:#0C1145;stroke:#FF8FC7;stroke-width:3;transition:fill .3s,stroke .3s}
+.hs .hr{fill:none;stroke:#FF5DB1;stroke-width:2;opacity:0}
 .hs text{fill:#fff;font-size:28px;font-weight:800;text-anchor:middle;font-family:inherit}
-.hs:not(.shown) circle{animation:hsPulse 2s ease-in-out infinite}
-@keyframes hsPulse{50%{stroke-width:9;stroke:#FF5DB1}}
-.hs.shown circle{fill:#1E9E62;stroke:#1E9E62}
-.hs.on circle{fill:#FF5DB1;stroke:#fff;stroke-width:4}
-.fkinfo{min-height:250px}
+.hs .ck{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.hs:not(.shown) .hr{animation:hsRing 1.8s ease-out infinite}
+@keyframes hsRing{0%{opacity:.9;r:27px}100%{opacity:0;r:46px}}
+.hs.shown:not(.on) circle:not(.hr){fill:#1E9E62;stroke:#1E9E62}
+.hs.shown:not(.on) text{opacity:0}.hs.shown:not(.on) .ck{opacity:1}
+.hs.on circle:not(.hr){fill:#FF5DB1;stroke:#fff;stroke-width:4}
+.hs.on .hr{opacity:.8;r:38px;stroke-width:3}
+.fkinfo{min-height:0}
 .fkc{display:flex;gap:20px;align-items:flex-start;padding:24px 26px}
 .fkc h3{margin:0 0 8px;font-size:34px}
 .fkc p{margin:0 0 8px;font-size:25px;line-height:1.55;color:#DCE2F8}
@@ -683,6 +688,29 @@ body.vert .bignum{display:none}
 .fkn{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#FF5DB1;color:#fff;font-size:32px;font-weight:800}
 .fkn .icon{width:34px;height:34px}
 .fkc.go .fkn{background:#1E9E62}
+
+/* corner (station) opening page */
+.stw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding:6px 4px}
+.stbadge{position:relative;width:300px;height:300px;flex:none;margin-top:6px}
+.stdial{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#FF5DB1 0 calc(var(--p) * 120deg),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));mask:radial-gradient(farthest-side,transparent calc(100% - 12px),#000 calc(100% - 11px))}
+.stbadge::before{content:"";position:absolute;inset:24px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 .7deg,transparent .7deg 6deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 16px),#000 calc(100% - 15px));mask:radial-gradient(farthest-side,transparent calc(100% - 16px),#000 calc(100% - 15px))}
+.stbadge::after{content:"";position:absolute;inset:52px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#24318F,#0C1145);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.35)}
+.stnum{position:absolute;inset:52px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.stnum small{font-size:28px;font-weight:700;color:#8FCBFF;margin-bottom:6px}
+.stnum b{font-size:130px;font-weight:800;color:#fff}
+.stico{position:absolute;z-index:2;left:6px;bottom:14px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#FF5DB1;color:#fff;border:6px solid #0B1050}
+.stico .icon{width:46px;height:46px}
+.sth{font-size:96px!important;line-height:1.12;margin:0}
+.stw .lead.big{font-size:30px;max-width:24ch;margin:0}
+.stimg{width:100%;display:grid;place-items:center}
+.stimg img{height:330px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4))}
+.vst .stdo{grid-template-columns:1fr 1fr;max-width:none}
+.vst .stdo li{flex-direction:column;justify-content:center;text-align:center;gap:12px;padding:20px 14px;font-size:25px}
+.vst .sttrack{margin:4px 0 0}
+.vst .sttrack span{width:52px;height:52px;font-size:24px}
+.vst .sttrack i{width:44px}
+.vend .stw{gap:22px}
+body.vert .partners img.dh{height:62px}
 
 </style>
 </head>
@@ -759,7 +787,7 @@ body.vert .bignum{display:none}
 <div class="bignum" id="bignum">٠١</div>
 <header class="topbar">
   <div class="brand"><img src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"></div>
-  <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"><span class="sep"></span><img class="st" src="assets/logos/surgery-white.png" alt="فريق الجراحة"></div>
+  <div class="partners"><img src="assets/logos/uqu-med-white.png" alt="جامعة أم القرى، كلية الطب"><span class="sep"></span><img class="st" src="assets/logos/surgery-white.png" alt="فريق الجراحة"><span class="sep"></span><img class="dh" src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div>
 </header>
 
 
@@ -1116,85 +1144,73 @@ body.vert .bignum{display:none}
 </section>
 
 <!-- slides used only by the three vertical screens (vertical-1/2/3.html) -->
-<section class="slide vst" data-title="المحطة الأولى" data-steps="0">
+<section class="slide vst" data-title="الركن الأول" data-steps="0">
   <div class="stw">
-    <div class="sttrack"><span class="on">١</span><i></i><span>٢</span><i></i><span>٣</span></div>
-    <p class="stk">المحطة الأولى من ثلاث</p>
+    <div class="stbadge" style="--p:1"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>١</b></div><span class="stico"><svg class="icon"><use href="#i-drop"/></svg></span></div>
     <h2 class="sth">نفهم <em>السكري</em></h2>
     <p class="lead big">ماذا يحدث للسكر في الجسم، ولماذا يختلف كل نوع عن الآخر.</p>
-    <ol class="stdo">
-      <li><span class="ibox"><svg class="icon"><use href="#i-family"/></svg></span><b>خمّن كم شخصًا يعيش مع السكري</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-key"/></svg></span><b>تابع رحلة السكر في الجسم</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-dna"/></svg></span><b>فرّق بين أنواع السكري</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><b>شخّص حالة أبو ناصر بنفسك</b></li>
-    </ol>
+    <div class="stimg"><img src="assets/img/ch-family.webp" alt=""></div>
+    <ol class="stdo"><li><span class="ibox"><svg class="icon"><use href="#i-family"/></svg></span><b>خمّن كم شخصًا يعيش مع السكري</b></li><li><span class="ibox"><svg class="icon"><use href="#i-key"/></svg></span><b>تابع رحلة السكر في الجسم</b></li><li><span class="ibox"><svg class="icon"><use href="#i-dna"/></svg></span><b>فرّق بين أنواع السكري</b></li><li><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><b>شخّص حالة أبو ناصر</b></li></ol>
     <button class="sttap" data-skip><svg class="icon"><use href="#i-hand"/></svg>المس هنا لتبدأ</button>
+    <div class="sttrack"><span class="on">١</span><i></i><span class="">٢</span><i></i><span class="">٣</span></div>
   </div>
   <template class="note">رحّب بالزائر، واسأله: هل تعرف أحدًا عنده سكري؟ ثم ابدأ.</template>
 </section>
 
-<section class="slide vend" data-title="أنهيت المحطة الأولى" data-steps="1">
+<section class="slide vend" data-title="أنهيت الركن الأول" data-steps="1">
   <div class="stw">
     <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span>٢</span><i></i><span>٣</span></div>
     <div class="stdone"><svg class="icon"><use href="#i-check"/></svg></div>
-    <h2 class="sth">أنهيت <em>المحطة الأولى</em></h2>
+    <h2 class="sth">أنهيت <em>الركن الأول</em></h2>
     <div class="sq panel">
       <p class="sqk">سؤال قبل أن تنتقل</p>
       <p class="sqq">في النوع الأول من السكري، ما المشكلة؟</p>
       <div class="sqo"><button>الإنسولين موجود لكنه لا يكفي</button><button data-ok="1">الجسم لا يصنع الإنسولين</button><button>سببه كثرة أكل الحلويات</button></div>
       <p class="sqa reveal" data-step="1">صح. في النوع الأول يهاجم الجهاز المناعي خلايا البنكرياس، فلا يُصنع الإنسولين، ويحتاج المصاب إلى الإنسولين كل يوم.</p>
     </div>
-    <div class="stnext"><span>المحطة التالية</span><b>نكتشفه مبكرًا</b><svg class="icon"><use href="#i-next"/></svg></div>
+    <div class="stnext"><span>الركن التالي</span><b>نكتشفه مبكرًا</b><svg class="icon"><use href="#i-next"/></svg></div>
   </div>
-  <template class="note">اطلب من الزائر أن يختار الجواب بنفسه، ثم وجّهه إلى المحطة الثانية.</template>
+  <template class="note">اطلب من الزائر أن يختار الجواب بنفسه، ثم وجّهه إلى الركن الثاني.</template>
 </section>
 
-<section class="slide vst" data-title="المحطة الثانية" data-steps="0">
+<section class="slide vst" data-title="الركن الثاني" data-steps="0">
   <div class="stw">
-    <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="on">٢</span><i></i><span>٣</span></div>
-    <p class="stk">المحطة الثانية من ثلاث</p>
+    <div class="stbadge" style="--p:2"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٢</b></div><span class="stico"><svg class="icon"><use href="#i-search"/></svg></span></div>
     <h2 class="sth">نكتشفه <em>مبكرًا</em></h2>
     <p class="lead big">كثيرون عندهم سكري ولا يعرفون. هنا تعرف متى تفحص، وكيف تقرأ النتيجة.</p>
-    <ol class="stdo">
-      <li><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><b>اعثر على ٧ علامات في الغرفة</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-meter"/></svg></span><b>اقرأ نتيجة السكر التراكمي</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-juice"/></svg></span><b>خمّن كم ملعقة سكر في مشروبك</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-sensor"/></svg></span><b>تعرّف على أدوات السكري</b></li>
-    </ol>
+    <div class="stimg"><img src="assets/img/ch-test.webp" alt=""></div>
+    <ol class="stdo"><li><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><b>اعثر على ٧ علامات في الغرفة</b></li><li><span class="ibox"><svg class="icon"><use href="#i-meter"/></svg></span><b>اقرأ نتيجة السكر التراكمي</b></li><li><span class="ibox"><svg class="icon"><use href="#i-juice"/></svg></span><b>خمّن كم ملعقة سكر في مشروبك</b></li><li><span class="ibox"><svg class="icon"><use href="#i-sensor"/></svg></span><b>تعرّف على أدوات السكري</b></li></ol>
     <button class="sttap" data-skip><svg class="icon"><use href="#i-hand"/></svg>المس هنا لتبدأ</button>
+    <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="on">٢</span><i></i><span class="">٣</span></div>
   </div>
   <template class="note">اسأل الزائر: متى آخر مرة فحصت السكر؟ ثم ابدأ.</template>
 </section>
 
-<section class="slide vend" data-title="أنهيت المحطة الثانية" data-steps="1">
+<section class="slide vend" data-title="أنهيت الركن الثاني" data-steps="1">
   <div class="stw">
     <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="ok">٢</span><i class="ok"></i><span>٣</span></div>
     <div class="stdone"><svg class="icon"><use href="#i-check"/></svg></div>
-    <h2 class="sth">أنهيت <em>المحطة الثانية</em></h2>
+    <h2 class="sth">أنهيت <em>الركن الثاني</em></h2>
     <div class="sq panel">
       <p class="sqk">سؤال قبل أن تنتقل</p>
       <p class="sqq">نتيجة السكر التراكمي ٦٪. ماذا تعني؟</p>
       <div class="sqo"><button>طبيعي</button><button data-ok="1">ما قبل السكري</button><button>سكري</button></div>
       <p class="sqa reveal" data-step="1">صح. من ٥٫٧٪ إلى ٦٫٤٪ ما قبل السكري، وهي فرصة للعودة بالحركة والغذاء وإنقاص الوزن.</p>
     </div>
-    <div class="stnext"><span>المحطة التالية</span><b>نعيش معه بأمان</b><svg class="icon"><use href="#i-next"/></svg></div>
+    <div class="stnext"><span>الركن التالي</span><b>نعيش معه بأمان</b><svg class="icon"><use href="#i-next"/></svg></div>
   </div>
-  <template class="note">اطلب من الزائر أن يختار الجواب بنفسه، ثم وجّهه إلى المحطة الثالثة.</template>
+  <template class="note">اطلب من الزائر أن يختار الجواب بنفسه، ثم وجّهه إلى الركن الثالث.</template>
 </section>
 
-<section class="slide vst" data-title="المحطة الثالثة" data-steps="0">
+<section class="slide vst" data-title="الركن الثالث" data-steps="0">
   <div class="stw">
-    <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="ok">٢</span><i class="ok"></i><span class="on">٣</span></div>
-    <p class="stk">المحطة الثالثة والأخيرة</p>
+    <div class="stbadge" style="--p:3"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٣</b></div><span class="stico"><svg class="icon"><use href="#i-shield"/></svg></span></div>
     <h2 class="sth">نعيش معه <em>بأمان</em></h2>
     <p class="lead big">كيف تتصرف في الهبوط والارتفاع، وكيف تحمي جسمك وقدميك.</p>
-    <ol class="stdo">
-      <li><span class="ibox"><svg class="icon"><use href="#i-candy"/></svg></span><b>ساعد أبو فهد حين يهبط سكره</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-heart"/></svg></span><b>كن سندًا لزميلك المصاب</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-foot"/></svg></span><b>افحص قدمك في دقيقة</b></li>
-      <li><span class="ibox"><svg class="icon"><use href="#i-help"/></svg></span><b>صواب أم خطأ؟ اختبر نفسك</b></li>
-    </ol>
+    <div class="stimg"><img src="assets/img/ch-life.webp" alt=""></div>
+    <ol class="stdo"><li><span class="ibox"><svg class="icon"><use href="#i-candy"/></svg></span><b>ساعد أبو فهد حين يهبط سكره</b></li><li><span class="ibox"><svg class="icon"><use href="#i-heart"/></svg></span><b>كن سندًا لزميلك المصاب</b></li><li><span class="ibox"><svg class="icon"><use href="#i-foot"/></svg></span><b>افحص قدمك بنفسك</b></li><li><span class="ibox"><svg class="icon"><use href="#i-help"/></svg></span><b>صواب أم خطأ؟ اختبر نفسك</b></li></ol>
     <button class="sttap" data-skip><svg class="icon"><use href="#i-hand"/></svg>المس هنا لتبدأ</button>
+    <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="ok">٢</span><i class="ok"></i><span class="on">٣</span></div>
   </div>
   <template class="note">اسأل الزائر: لو طاح أحد قدامك وسكره هابط، وش تسوي؟ ثم ابدأ.</template>
 </section>
@@ -1204,18 +1220,18 @@ body.vert .bignum{display:none}
   <p class="lead big">المس النقاط على القدم لتعرف أين تنظر، وماذا تبحث عنه.</p>
   <div class="fk">
     <div class="fkfig panel">
-      <svg viewBox="0 0 600 560" aria-label="باطن القدمين ونقاط الفحص">
-        <defs><linearGradient id="fkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB3FF" stop-opacity=".34"/><stop offset="1" stop-color="#4FB3FF" stop-opacity=".12"/></linearGradient>
-          <g id="fkSole"><path d="M42 150C40 116 108 110 150 118C200 126 236 142 232 182C228 232 206 270 202 320C198 370 206 420 196 462C186 506 142 522 110 516C70 510 54 480 60 440C66 400 92 362 88 312C84 262 44 222 42 150Z"/><ellipse cx="72" cy="66" rx="33" ry="44"/><ellipse cx="126" cy="46" rx="20" ry="26"/><ellipse cx="164" cy="56" rx="18" ry="23"/><ellipse cx="196" cy="78" rx="16" ry="20"/><ellipse cx="222" cy="108" rx="14" ry="17"/></g></defs>
-        <g class="fksole"><use href="#fkSole" transform="translate(282 20) scale(-1 1)"/><use href="#fkSole" transform="translate(318 20)"/></g>
-        <text class="fklbl" x="160" y="552">اليسرى</text><text class="fklbl" x="440" y="552">اليمنى</text>
-        <g class="fktouch"><circle cx="210" cy="86" r="11"/><circle cx="118" cy="76" r="11"/><circle cx="60" cy="128" r="11"/><circle cx="390" cy="86" r="11"/><circle cx="482" cy="76" r="11"/><circle cx="540" cy="128" r="11"/></g>
-        <g transform="translate(462 120)"><g class="hs tapstep reveal pnl" data-step="1" data-from="1" data-to="1"><circle r="27"/><text y="10">١</text></g></g>
-        <g transform="translate(390 50)"><g class="hs tapstep reveal pnl" data-step="2" data-from="2" data-to="2"><circle r="27"/><text y="10">٢</text></g></g>
-        <g transform="translate(466 250)"><g class="hs tapstep reveal pnl" data-step="3" data-from="3" data-to="3"><circle r="27"/><text y="10">٣</text></g></g>
-        <g transform="translate(452 470)"><g class="hs tapstep reveal pnl" data-step="4" data-from="4" data-to="4"><circle r="27"/><text y="10">٤</text></g></g>
-        <g transform="translate(150 330)"><g class="hs tapstep reveal pnl" data-step="5" data-from="5" data-to="5"><circle r="27"/><text y="10">٥</text></g></g>
-        <g transform="translate(300 76)"><g class="hs tapstep reveal pnl" data-step="6" data-from="6" data-to="6"><circle r="27"/><text y="10">٦</text></g></g>
+      <svg viewBox="0 0 600 590" aria-label="باطن القدمين ونقاط الفحص">
+        <defs>
+          <radialGradient id="fkG" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#7CC8FF" stop-opacity=".55"/><stop offset=".6" stop-color="#3D8BFF" stop-opacity=".28"/><stop offset="1" stop-color="#2A3FB8" stop-opacity=".22"/></radialGradient>
+          <radialGradient id="fkP" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#BFE4FF" stop-opacity=".35"/><stop offset="1" stop-color="#BFE4FF" stop-opacity="0"/></radialGradient>
+          <filter id="fkGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+          <g id="fkShape"><path d="M70 150C60 128 80 112 112 110C150 108 196 118 220 140C238 158 236 190 228 222C218 262 210 300 210 340C210 382 214 420 206 456C196 500 160 520 130 518C96 516 72 496 70 460C68 430 80 404 92 380C104 352 110 322 104 292C96 252 62 214 62 182C62 168 64 158 70 150Z"/><ellipse cx="88" cy="64" rx="31" ry="41" transform="rotate(-6 88 64)"/><ellipse cx="142" cy="50" rx="19" ry="25"/><ellipse cx="178" cy="62" rx="17" ry="22"/><ellipse cx="206" cy="83" rx="15" ry="19"/><ellipse cx="229" cy="111" rx="13" ry="16"/></g>
+          <g id="fkFoot"><use href="#fkShape" class="fkglow"/><use href="#fkShape" class="fkbody"/><ellipse cx="150" cy="168" rx="66" ry="36" fill="url(#fkP)"/><ellipse cx="140" cy="462" rx="50" ry="40" fill="url(#fkP)"/><path class="fkline" d="M96 140C130 128 180 132 214 150"/></g>
+        </defs>
+        <use href="#fkFoot" transform="translate(282 20) scale(-1 1)"/><use href="#fkFoot" transform="translate(318 20)"/>
+        <text class="fklbl" x="150" y="580">القدم اليسرى</text><text class="fklbl" x="450" y="580">القدم اليمنى</text>
+        <g class="fktouch"><circle cx="194" cy="84" r="12"/><circle cx="104" cy="82" r="12"/><circle cx="53" cy="131" r="12"/><circle cx="406" cy="84" r="12"/><circle cx="496" cy="82" r="12"/><circle cx="547" cy="131" r="12"/></g>
+        <g transform="translate(474 124)"><g class="hs tapstep reveal pnl" data-step="1" data-from="1" data-to="1"><circle class="hr" r="40"/><circle r="27"/><text y="10">١</text><path class="ck" d="M-11 1l7 7 14-15"/></g></g><g transform="translate(406 58)"><g class="hs tapstep reveal pnl" data-step="2" data-from="2" data-to="2"><circle class="hr" r="40"/><circle r="27"/><text y="10">٢</text><path class="ck" d="M-11 1l7 7 14-15"/></g></g><g transform="translate(470 272)"><g class="hs tapstep reveal pnl" data-step="3" data-from="3" data-to="3"><circle class="hr" r="40"/><circle r="27"/><text y="10">٣</text><path class="ck" d="M-11 1l7 7 14-15"/></g></g><g transform="translate(458 480)"><g class="hs tapstep reveal pnl" data-step="4" data-from="4" data-to="4"><circle class="hr" r="40"/><circle r="27"/><text y="10">٤</text><path class="ck" d="M-11 1l7 7 14-15"/></g></g><g transform="translate(124 322)"><g class="hs tapstep reveal pnl" data-step="5" data-from="5" data-to="5"><circle class="hr" r="40"/><circle r="27"/><text y="10">٥</text><path class="ck" d="M-11 1l7 7 14-15"/></g></g><g transform="translate(300 96)"><g class="hs tapstep reveal pnl" data-step="6" data-from="6" data-to="6"><circle class="hr" r="40"/><circle r="27"/><text y="10">٦</text><path class="ck" d="M-11 1l7 7 14-15"/></g></g>
       </svg>
     </div>
     <div class="pnls fkinfo">
@@ -1232,11 +1248,11 @@ body.vert .bignum{display:none}
   <template class="note">اطلب من الزائر أن يلمس النقاط بنفسه بالترتيب. في النقطة ٦ جرّب معه اختبار اللمس (Ipswich Touch Test) على يده أو قدمه إن رغب. المصدر: IWGDF وADA 2026.</template>
 </section>
 
-<section class="slide vend" data-title="أنهيت المحطات الثلاث" data-steps="1">
+<section class="slide vend" data-title="أنهيت الأركان الثلاثة" data-steps="1">
   <div class="stw">
     <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="ok">٢</span><i class="ok"></i><span class="ok">٣</span></div>
     <div class="stdone"><svg class="icon"><use href="#i-check"/></svg></div>
-    <h2 class="sth">أنهيت <em>المحطات الثلاث</em></h2>
+    <h2 class="sth">أنهيت <em>الأركان الثلاثة</em></h2>
     <div class="sq panel">
       <p class="sqk">السؤال الأخير</p>
       <p class="sqq">مريض السكري، كم مرة يفحص قدميه؟</p>
@@ -1270,7 +1286,7 @@ body.vert .bignum{display:none}
 
 <script src="assets/js/gsap.min.js"></script>
 <script>
-window.VERT=true;window.SLIDE_SEQ=[0, 8, 10, 12, 14, 29];window.SLIDE_GROUPS=[[0, 28], [8, 9], [10, 11], [12, 13], [14, 15]];window.NOBAR=[0,32];window.PART_NAMES={"3": "النوع الأول", "4": "النوع الثاني", "5": "سكري الحمل", "6": "المقارنة", "8": "من يفحص؟", "9": "الغرفة", "10": "التراكمي", "11": "اقرأ النتيجة", "12": "المشروبات", "13": "ما قبل السكري", "14": "الأدوات", "15": "أماكن الحقن", "16": "الهبوط", "17": "الارتفاع", "18": "زميلك", "23": "رمضان والسفر", "19": "الأوعية", "20": "الجسم", "21": "ما هي؟", "31": "افحص قدمك", "22": "متى الطبيب؟"};window.GROUP_TITLES={"0": "البداية", "3": "أنواع السكري", "8": "اكتشف العلامات", "10": "السكر التراكمي", "12": "السكر والوقاية", "14": "أدوات السكري والحقن", "16": "الهبوط والارتفاع", "18": "حياة يومية آمنة", "19": "أثر السكر في الجسم", "21": "القدم السكرية", "32": "الختام"};
+window.VERT=true;window.VMAX=1.7;window.SLIDE_SEQ=[28, 8, 10, 12, 14, 29];window.SLIDE_GROUPS=[[8, 9], [10, 11], [12, 13], [14, 15]];window.NOBAR=[0,32];window.PART_NAMES={"3": "النوع الأول", "4": "النوع الثاني", "5": "سكري الحمل", "6": "المقارنة", "8": "من يفحص؟", "9": "الغرفة", "10": "التراكمي", "11": "اقرأ النتيجة", "12": "المشروبات", "13": "ما قبل السكري", "14": "الأدوات", "15": "أماكن الحقن", "16": "الهبوط", "17": "الارتفاع", "18": "زميلك", "23": "رمضان والسفر", "19": "الأوعية", "20": "الجسم", "21": "ما هي؟", "31": "افحص قدمك", "22": "متى الطبيب؟"};window.GROUP_TITLES={"0": "البداية", "3": "أنواع السكري", "8": "اكتشف العلامات", "10": "السكر التراكمي", "12": "السكر والوقاية", "14": "أدوات السكري والحقن", "16": "الهبوط والارتفاع", "18": "حياة يومية آمنة", "19": "أثر السكر في الجسم", "21": "القدم السكرية", "32": "الختام"};
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

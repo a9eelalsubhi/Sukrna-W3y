@@ -26,7 +26,7 @@ for (const k of want) {
     await ev(`DECK.go(${i}, 0); 1`); await sleep(300); await ev(`DECK.go(${i}, ${at}); 1`); await sleep(2600);
     const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 });
     fs.writeFileSync(path.join(out, `p${String(k).padStart(2, '0')}${offs.length > 1 ? String.fromCharCode(97 + q) : ''}.jpg`), Buffer.from(shot.result.data, 'base64'));
-    const ov = await ev(`(()=>{const a=document.querySelector('.part.on');return a?Math.round(a.getBoundingClientRect().bottom)+' z='+a.style.transform:'-'})()`);
+    const ov = await ev(`(()=>{const a=document.querySelector('.slide.active .part.on');let w=0;a.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.left<-2||r.right>innerWidth+2))w++});return a.style.transform+' outside='+w})()`);
     console.log(k, i, q, await ev(`DECK.title(${i})`), 'at', at, ov);
   }
 }

@@ -712,6 +712,67 @@ body.vert .bignum{display:none}
 .vend .stw{gap:22px}
 body.vert .partners img.dh{height:62px}
 
+/* corner opening: each corner has its own colour and opens with its own interactive question */
+.k1{--acc:#FF5DB1}.k2{--acc:#4FB3FF}.k3{--acc:#2ECC8F}
+.vst .stw{gap:26px}
+.sthead{display:flex;align-items:center;justify-content:center;gap:30px;width:100%}
+.vst .stbadge{width:230px;height:230px;margin:0}
+.vst .stbadge::before{inset:18px}.vst .stbadge::after,.vst .stnum{inset:40px}
+.vst .stnum b{font-size:96px}.vst .stnum small{font-size:23px;color:var(--acc)}
+.vst .stdial{background:conic-gradient(var(--acc) 0 calc(var(--p) * 120deg),rgba(255,255,255,.12) 0)}
+.vst .stico{width:78px;height:78px;left:0;bottom:6px;background:var(--acc)}
+.vst .stico .icon{width:38px;height:38px}
+.sttl{text-align:start}
+.vst .stk{color:var(--acc);font-size:26px;margin:0 0 4px}
+.vst .sth{font-size:84px!important}
+.vst .sth em{color:var(--acc)}
+.vst .sttrack span.on{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 20%,transparent)}
+.hook{width:100%;max-width:820px;padding:32px 28px;border-radius:34px;background:linear-gradient(165deg,#161C63,#0C1145);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.25);text-align:center}
+.hq{font-size:46px;font-weight:800;line-height:1.35;margin:0}
+.hq em{font-style:normal;color:var(--acc)}
+.hs2{font-size:26px;color:#AEB6E2;margin:8px 0 24px}
+.hook .sqa{text-align:center;font-size:28px;margin-top:22px}
+.hook .sqa b{color:var(--acc)}
+.hk3{grid-template-columns:repeat(3,1fr)}
+.hk3 button{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px 8px 20px}
+.hv{height:150px;display:flex;align-items:center;justify-content:center;position:relative}
+.hv .icon{width:116px;height:116px;color:#8FCBFF;stroke-width:1.5}
+.spn{height:132px;width:auto;fill:#8FCBFF}
+.hv .spn+.spn{margin-inline-start:-22px}
+.hv em{position:absolute;bottom:-6px;font-style:normal;font-weight:800;font-size:30px;background:var(--acc);color:#fff;border-radius:999px;padding:0 14px}
+.ppl{grid-template-columns:repeat(5,1fr);gap:10px}
+.ppl button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 4px 14px;text-align:center;position:relative}
+.av{width:118px;height:118px;border-radius:50%;overflow:hidden;background:#1A2370;border:3px solid rgba(255,255,255,.16);margin-bottom:6px}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.ppl button:first-child .av img{transform:scale(1.9) translateY(16%)}
+.ppl b{font-size:25px}.ppl small{font-size:20px;color:#AEB6E2;font-weight:600}
+.ppl i{position:absolute;top:8px;font-style:normal;font-size:18px;font-weight:800;background:#fff;color:#1E9E62;border-radius:999px;padding:2px 10px;opacity:0;transition:opacity .4s}
+.sq:has(.sqa.shown) .ppl i{opacity:1}
+.sq:has(.sqa.shown) .ppl small{color:#E4FFF1}
+.clk{position:relative;width:560px;max-width:100%;aspect-ratio:1;margin:14px auto 20px}
+.clk svg{width:100%;height:100%;overflow:visible}
+.cface{fill:#0B1050;stroke:rgba(255,255,255,.12);stroke-width:2}
+.cticks line{stroke:rgba(255,255,255,.4);stroke-width:3;stroke-linecap:round}
+.cdot{display:none}
+.hand{stroke:var(--acc);stroke-width:12;stroke-linecap:round}
+.clk .hs,.clk .hs.reveal,.clk .hs.pnl{opacity:1!important;visibility:visible!important;cursor:pointer}
+.clk .hs text{font-size:34px}
+.k3 .hs.on circle:not(.hr){fill:var(--acc)}
+.k3 .hs .hr{stroke:var(--acc)}
+.k3 .hs circle{stroke:#9FE3BF}
+.clkc{position:absolute;inset:31%;display:grid;place-items:center;text-align:center;pointer-events:none}
+.clkc .pnl{display:flex;flex-direction:column;align-items:center;gap:2px}
+.clkc .icon{width:58px;height:58px;color:var(--acc)}
+.clkc b{font-size:50px;line-height:1.1}.clkc small{font-size:24px;color:#AEB6E2}
+.clc{padding:24px 26px;text-align:start}
+.clc h3{font-size:34px;margin:0 0 8px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.clc h3 span{font-size:24px;color:var(--acc)}
+.clc p{font-size:26px;line-height:1.55;color:#DCE2F8;margin:0}
+.ppl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ppl button{width:148px;flex:none}
+.hv em{bottom:-14px;font-size:26px}
+.ppl button{width:200px}
+
 </style>
 </head>
 <body class="vert">
@@ -1047,11 +1108,11 @@ body.vert .partners img.dh{height:62px}
   <template class="note">ثلاث بطاقات: ما يجب فعله، وما يجب تجنبه، ومتى نتوجه إلى الطوارئ. علامات الطوارئ هنا هي علامات الحماض الكيتوني، وهو نقص شديد في الإنسولين يحتاج إلى علاج فوري في المستشفى. المصدر: ADA وCDC ووزارة الصحة.</template>
 </section>
 
-<section class="slide" id="mate" data-title="زميلك المصاب بالسكري" data-steps="4">
-  <h2>زميلك عنده سكري. <em>كيف تكون سندًا له؟</em></h2>
+<section class="slide" id="mate" data-title="قريبك المصاب بالسكري" data-steps="4">
+  <h2>قريبك أو صاحبك عنده سكري. <em>كيف تكون سندًا له؟</em></h2>
   <p class="lead big">السكري لا ينتقل بالعدوى، والنوع الأول لا يحدث بسبب أكل الحلويات.</p>
-  <div class="mtg"><img src="assets/img/type1-child.webp" alt="طالب مصاب بالنوع الأول"><ul class="dfl"><li class="bl reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-meter"/></svg></span><div><b>لا تستغرب جهازه أو إبرته</b><small>قد يقيس سكره أو يأخذ الإنسولين في المدرسة، وهذا جزء من علاجه.</small></div></li><li class="am reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>اعرف علامات الهبوط</b><small>رجفة، وتعرّق، ودوخة، وتغيّر مفاجئ في تصرفه.</small></div></li><li class="re reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-hand"/></svg></span><div><b>لا تتركه يذهب وحده</b><small>إذا شعر بهبوط، ابقَ معه وبلّغ المعلم فورًا.</small></div></li><li class="gr reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-walk"/></svg></span><div><b>العب معه، ولا تسخر منه</b><small>يستطيع الرياضة مثلك، ومعه وجبة خفيفة قريبة منه.</small></div></li></ul></div>
-  <template class="note">هذه الشريحة للطلاب أنفسهم. اسأل: هل عندكم زميل مصاب بالسكري؟ ثم اعرض النقاط الأربع. أهم رسالة: من يشعر بهبوط لا يُترك يمشي وحده إلى العيادة أو الإدارة، لأن الهبوط قد يشتد في الطريق. المصدر: ADA Safe at School وIDF.</template>
+  <div class="mtg"><img src="assets/img/type1-child.webp" alt="طفل مصاب بالنوع الأول"><ul class="dfl"><li class="bl reveal" data-step="1"><span class="ibox"><svg class="icon"><use href="#i-meter"/></svg></span><div><b>لا تستغرب جهازه أو إبرته</b><small>قد يقيس سكره أو يأخذ الإنسولين أمامك في أي مكان، وهذا جزء من علاجه.</small></div></li><li class="am reveal" data-step="2"><span class="ibox"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>اعرف علامات الهبوط</b><small>رجفة، وتعرّق، ودوخة، وتغيّر مفاجئ في تصرفه.</small></div></li><li class="re reveal" data-step="3"><span class="ibox"><svg class="icon"><use href="#i-hand"/></svg></span><div><b>لا تتركه يذهب وحده</b><small>إذا شعر بهبوط، ابقَ معه، وساعده يأخذ شيئًا سكريًا سريعًا، واطلب المساعدة.</small></div></li><li class="gr reveal" data-step="4"><span class="ibox"><svg class="icon"><use href="#i-walk"/></svg></span><div><b>شاركه حياته، ولا تسخر منه</b><small>يستطيع أن يلعب ويعمل ويسافر مثلك، ومعه وجبة خفيفة قريبة منه.</small></div></li></ul></div>
+  <template class="note">اسأل الزائر: هل في أهلك أو أصحابك أحد مصاب بالسكري؟ ثم اعرض النقاط الأربع. أهم رسالة: من يشعر بهبوط لا يُترك وحده، لأن الهبوط قد يشتد. المصدر: ADA وIDF.</template>
 </section>
 
 <section class="slide" id="vessel" data-title="أثر السكر في الأوعية" data-steps="2">
@@ -1144,17 +1205,25 @@ body.vert .partners img.dh{height:62px}
 </section>
 
 <!-- slides used only by the three vertical screens (vertical-1/2/3.html) -->
-<section class="slide vst" data-title="الركن الأول" data-steps="0">
+<section class="slide vst k1" data-chap="1" data-ctitle="نفهم السكري" data-title="الركن الأول" data-steps="1">
   <div class="stw">
-    <div class="stbadge" style="--p:1"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>١</b></div><span class="stico"><svg class="icon"><use href="#i-drop"/></svg></span></div>
-    <h2 class="sth">نفهم <em>السكري</em></h2>
-    <p class="lead big">ماذا يحدث للسكر في الجسم، ولماذا يختلف كل نوع عن الآخر.</p>
-    <div class="stimg"><img src="assets/img/ch-family.webp" alt=""></div>
-    <ol class="stdo"><li><span class="ibox"><svg class="icon"><use href="#i-family"/></svg></span><b>خمّن كم شخصًا يعيش مع السكري</b></li><li><span class="ibox"><svg class="icon"><use href="#i-key"/></svg></span><b>تابع رحلة السكر في الجسم</b></li><li><span class="ibox"><svg class="icon"><use href="#i-dna"/></svg></span><b>فرّق بين أنواع السكري</b></li><li><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><b>شخّص حالة أبو ناصر</b></li></ol>
-    <button class="sttap" data-skip><svg class="icon"><use href="#i-hand"/></svg>المس هنا لتبدأ</button>
+    <div class="sthead">
+      <div class="stbadge" style="--p:1"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>١</b></div><span class="stico"><svg class="icon"><use href="#i-drop"/></svg></span></div>
+      <div class="sttl"><p class="stk">الركن الأول من ثلاثة</p><h2 class="sth">نفهم <em>السكري</em></h2></div>
+    </div>
+    <div class="sq hook">
+      <p class="hq">كم ملعقة سكر في <em>كل الدم</em> الذي في جسمك الآن؟</p>
+      <p class="hs2">خمّن، والمس جوابك</p>
+      <div class="sqo hk3">
+        <button><span class="hv"><svg class="icon"><use href="#i-glass"/></svg></span><b>كوب كامل</b></button>
+        <button data-ok="1"><span class="hv"><svg class="spn" viewBox="0 0 44 130"><ellipse cx="22" cy="26" rx="18" ry="23"/><path d="M8 22a14 10 0 0 1 28 0z" fill="#fff"/><rect x="18.5" y="46" width="7" height="80" rx="3.5"/></svg></span><b>ملعقة صغيرة</b></button>
+        <button><span class="hv"><svg class="spn" viewBox="0 0 44 130"><ellipse cx="22" cy="26" rx="18" ry="23"/><path d="M8 22a14 10 0 0 1 28 0z" fill="#fff"/><rect x="18.5" y="46" width="7" height="80" rx="3.5"/></svg><svg class="spn" viewBox="0 0 44 130"><ellipse cx="22" cy="26" rx="18" ry="23"/><path d="M8 22a14 10 0 0 1 28 0z" fill="#fff"/><rect x="18.5" y="46" width="7" height="80" rx="3.5"/></svg><svg class="spn" viewBox="0 0 44 130"><ellipse cx="22" cy="26" rx="18" ry="23"/><path d="M8 22a14 10 0 0 1 28 0z" fill="#fff"/><rect x="18.5" y="46" width="7" height="80" rx="3.5"/></svg><em>١٠×</em></span><b>عشر ملاعق</b></button>
+      </div>
+      <p class="sqa reveal" data-step="1"><b>ملعقة صغيرة واحدة تقريبًا!</b> كل الدم في جسم الشخص البالغ فيه نحو ٤ غرامات فقط من السكر، وعلبة مشروب غازي واحدة فيها نحو ٩ ملاعق. فكيف يحافظ الجسم على هذا التوازن؟ تعال نعرف.</p>
+    </div>
     <div class="sttrack"><span class="on">١</span><i></i><span class="">٢</span><i></i><span class="">٣</span></div>
   </div>
-  <template class="note">رحّب بالزائر، واسأله: هل تعرف أحدًا عنده سكري؟ ثم ابدأ.</template>
+  <template class="note">اسأل الزائر قبل أن يلمس: كم تتوقع؟ الجواب نحو ٤ غرامات من الجلوكوز في دم البالغ كله (Wasserman 2009). ثم انتقل إلى رحلة السكر في الجسم.</template>
 </section>
 
 <section class="slide vend" data-title="أنهيت الركن الأول" data-steps="1">
@@ -1173,17 +1242,21 @@ body.vert .partners img.dh{height:62px}
   <template class="note">اطلب من الزائر أن يختار الجواب بنفسه، ثم وجّهه إلى الركن الثاني.</template>
 </section>
 
-<section class="slide vst" data-title="الركن الثاني" data-steps="0">
+<section class="slide vst k2" data-chap="2" data-ctitle="نكتشفه مبكرًا" data-title="الركن الثاني" data-steps="1">
   <div class="stw">
-    <div class="stbadge" style="--p:2"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٢</b></div><span class="stico"><svg class="icon"><use href="#i-search"/></svg></span></div>
-    <h2 class="sth">نكتشفه <em>مبكرًا</em></h2>
-    <p class="lead big">كثيرون عندهم سكري ولا يعرفون. هنا تعرف متى تفحص، وكيف تقرأ النتيجة.</p>
-    <div class="stimg"><img src="assets/img/ch-test.webp" alt=""></div>
-    <ol class="stdo"><li><span class="ibox"><svg class="icon"><use href="#i-search"/></svg></span><b>اعثر على ٧ علامات في الغرفة</b></li><li><span class="ibox"><svg class="icon"><use href="#i-meter"/></svg></span><b>اقرأ نتيجة السكر التراكمي</b></li><li><span class="ibox"><svg class="icon"><use href="#i-juice"/></svg></span><b>خمّن كم ملعقة سكر في مشروبك</b></li><li><span class="ibox"><svg class="icon"><use href="#i-sensor"/></svg></span><b>تعرّف على أدوات السكري</b></li></ol>
-    <button class="sttap" data-skip><svg class="icon"><use href="#i-hand"/></svg>المس هنا لتبدأ</button>
+    <div class="sthead">
+      <div class="stbadge" style="--p:2"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٢</b></div><span class="stico"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="sttl"><p class="stk">الركن الثاني من ثلاثة</p><h2 class="sth">نكتشفه <em>مبكرًا</em></h2></div>
+    </div>
+    <div class="sq hook">
+      <p class="hq">مَن منهم قد يكون <em>عنده سكري</em>؟</p>
+      <p class="hs2">المس الشخص الذي تظنه</p>
+      <div class="sqo ppl"><button data-ok="1"><span class="av"><img src="assets/img/type1-child.webp" alt="طفل"></span><b>طفل</b><small>٨ سنوات</small><i>ممكن</i></button><button data-ok="1"><span class="av"><img src="assets/img/case-reem.webp" alt="شابة"></span><b>شابة</b><small>١٧ سنة</small><i>ممكن</i></button><button data-ok="1"><span class="av"><img src="assets/img/case-majed.webp" alt="شاب"></span><b>شاب</b><small>٢٥ سنة</small><i>ممكن</i></button><button data-ok="1"><span class="av"><img src="assets/img/case-hind.webp" alt="أم"></span><b>أم</b><small>٤٢ سنة</small><i>ممكن</i></button><button data-ok="1"><span class="av"><img src="assets/img/case-nasser.webp" alt="جد"></span><b>جد</b><small>٦٥ سنة</small><i>ممكن</i></button></div>
+      <p class="sqa reveal" data-step="1"><b>أي واحد منهم!</b> السكري لا يظهر في الشكل. يصيب الطفل والكبير، والنحيف وصاحب الوزن الزائد، وكثيرون مصابون ولا يعرفون. الفحص البسيط هو الذي يكشفه.</p>
+    </div>
     <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="on">٢</span><i></i><span class="">٣</span></div>
   </div>
-  <template class="note">اسأل الزائر: متى آخر مرة فحصت السكر؟ ثم ابدأ.</template>
+  <template class="note">كل اختيار صحيح، فالرسالة أن الشكل لا يكشف السكري. النوع الأول يصيب الأطفال غالبًا، والنوع الثاني قد يصيب أصحاب الوزن الطبيعي أيضًا.</template>
 </section>
 
 <section class="slide vend" data-title="أنهيت الركن الثاني" data-steps="1">
@@ -1202,17 +1275,23 @@ body.vert .partners img.dh{height:62px}
   <template class="note">اطلب من الزائر أن يختار الجواب بنفسه، ثم وجّهه إلى الركن الثالث.</template>
 </section>
 
-<section class="slide vst" data-title="الركن الثالث" data-steps="0">
+<section class="slide vst k3" data-chap="3" data-ctitle="نعيش معه بأمان" data-title="الركن الثالث" data-steps="5">
   <div class="stw">
-    <div class="stbadge" style="--p:3"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٣</b></div><span class="stico"><svg class="icon"><use href="#i-shield"/></svg></span></div>
-    <h2 class="sth">نعيش معه <em>بأمان</em></h2>
-    <p class="lead big">كيف تتصرف في الهبوط والارتفاع، وكيف تحمي جسمك وقدميك.</p>
-    <div class="stimg"><img src="assets/img/ch-life.webp" alt=""></div>
-    <ol class="stdo"><li><span class="ibox"><svg class="icon"><use href="#i-candy"/></svg></span><b>ساعد أبو فهد حين يهبط سكره</b></li><li><span class="ibox"><svg class="icon"><use href="#i-heart"/></svg></span><b>كن سندًا لزميلك المصاب</b></li><li><span class="ibox"><svg class="icon"><use href="#i-foot"/></svg></span><b>افحص قدمك بنفسك</b></li><li><span class="ibox"><svg class="icon"><use href="#i-help"/></svg></span><b>صواب أم خطأ؟ اختبر نفسك</b></li></ol>
-    <button class="sttap" data-skip><svg class="icon"><use href="#i-hand"/></svg>المس هنا لتبدأ</button>
+    <div class="sthead">
+      <div class="stbadge" style="--p:3"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٣</b></div><span class="stico"><svg class="icon"><use href="#i-shield"/></svg></span></div>
+      <div class="sttl"><p class="stk">الركن الثالث من ثلاثة</p><h2 class="sth">نعيش معه <em>بأمان</em></h2></div>
+    </div>
+    <div class="hook">
+      <p class="hq">يوم مع <em>أبو سعد</em></p>
+      <div class="clk">
+        <svg viewBox="-300 -300 600 600" aria-label="ساعة يوم أبو سعد"><circle class="cface" r="268"/><g class="cticks"><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(0)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(6)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(12)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(18)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(24)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(30)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(36)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(42)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(48)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(54)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(60)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(66)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(72)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(78)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(84)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(90)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(96)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(102)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(108)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(114)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(120)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(126)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(132)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(138)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(144)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(150)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(156)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(162)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(168)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(174)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(180)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(186)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(192)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(198)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(204)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(210)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(216)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(222)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(228)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(234)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(240)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(246)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(252)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(258)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(264)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(270)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(276)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(282)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(288)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(294)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(300)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(306)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(312)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(318)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(324)"/><line x1="0" y1="-262" x2="0" y2="-232" transform="rotate(330)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(336)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(342)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(348)"/><line x1="0" y1="-262" x2="0" y2="-246" transform="rotate(354)"/></g><g class="pnl" data-from="1" data-to="1"><line class="hand" x1="0" y1="-120" x2="0" y2="-150" transform="rotate(210)"/></g><g class="pnl" data-from="2" data-to="2"><line class="hand" x1="0" y1="-120" x2="0" y2="-150" transform="rotate(30)"/></g><g class="pnl" data-from="3" data-to="3"><line class="hand" x1="0" y1="-120" x2="0" y2="-150" transform="rotate(150)"/></g><g class="pnl" data-from="4" data-to="4"><line class="hand" x1="0" y1="-120" x2="0" y2="-150" transform="rotate(270)"/></g><g class="pnl" data-from="5" data-to="5"><line class="hand" x1="0" y1="-120" x2="0" y2="-150" transform="rotate(330)"/></g><circle class="cdot" r="12"/><g transform="rotate(210) translate(0 -200) rotate(-210)"><g class="hs tapstep reveal pnl" data-step="1" data-from="1" data-to="1"><circle class="hr" r="46"/><circle r="34"/><text y="12">٧</text><path class="ck" d="M-12 1l8 8 16-17"/></g></g><g transform="rotate(30) translate(0 -200) rotate(-30)"><g class="hs tapstep reveal pnl" data-step="2" data-from="2" data-to="2"><circle class="hr" r="46"/><circle r="34"/><text y="12">١</text><path class="ck" d="M-12 1l8 8 16-17"/></g></g><g transform="rotate(150) translate(0 -200) rotate(-150)"><g class="hs tapstep reveal pnl" data-step="3" data-from="3" data-to="3"><circle class="hr" r="46"/><circle r="34"/><text y="12">٥</text><path class="ck" d="M-12 1l8 8 16-17"/></g></g><g transform="rotate(270) translate(0 -200) rotate(-270)"><g class="hs tapstep reveal pnl" data-step="4" data-from="4" data-to="4"><circle class="hr" r="46"/><circle r="34"/><text y="12">٩</text><path class="ck" d="M-12 1l8 8 16-17"/></g></g><g transform="rotate(330) translate(0 -200) rotate(-330)"><g class="hs tapstep reveal pnl" data-step="5" data-from="5" data-to="5"><circle class="hr" r="46"/><circle r="34"/><text y="12">١١</text><path class="ck" d="M-12 1l8 8 16-17"/></g></g></svg>
+        <div class="clkc pnls"><div class="pnl" data-from="0" data-to="0"><svg class="icon"><use href="#i-hand"/></svg><b>المس الساعات</b><small>بالترتيب</small></div><div class="pnl" data-from="1" data-to="1"><svg class="icon"><use href="#i-meter"/></svg><b>٧</b><small>صباحًا</small></div><div class="pnl" data-from="2" data-to="2"><svg class="icon"><use href="#i-plate"/></svg><b>١</b><small>ظهرًا</small></div><div class="pnl" data-from="3" data-to="3"><svg class="icon"><use href="#i-walk"/></svg><b>٥</b><small>عصرًا</small></div><div class="pnl" data-from="4" data-to="4"><svg class="icon"><use href="#i-foot"/></svg><b>٩</b><small>مساءً</small></div><div class="pnl" data-from="5" data-to="5"><svg class="icon"><use href="#i-moon"/></svg><b>١١</b><small>ليلًا</small></div></div>
+      </div>
+      <div class="pnls"><div class="pnl clc panel" data-from="0" data-to="0"><h3>عنده سكري من عشر سنوات</h3><p>ويعمل ويخرج مع أهله مثل أي شخص. السر في عادات صغيرة كل يوم.</p></div><div class="pnl clc panel" data-from="1" data-to="1"><h3><span>٧ صباحًا</span>يقيس سكره ويفطر</h3><p>يقيس السكر قبل الفطور كما وصف له طبيبه، ويأكل فطورًا فيه بروتين وحبوب كاملة، ويأخذ دواءه في وقته.</p></div><div class="pnl clc panel" data-from="2" data-to="2"><h3><span>١ ظهرًا</span>غداء في طبق متوازن</h3><p>نصف الطبق خضار، وربعه بروتين، وربعه نشويات. ويشرب الماء بدل العصير والمشروبات الغازية.</p></div><div class="pnl clc panel" data-from="3" data-to="3"><h3><span>٥ عصرًا</span>يمشي نصف ساعة</h3><p>المشي يساعد على خفض السكر. ويحمل معه ٣ تمرات أو عصيرًا صغيرًا تحسبًا للهبوط.</p></div><div class="pnl clc panel" data-from="4" data-to="4"><h3><span>٩ مساءً</span>يفحص قدميه</h3><p>ينظر إلى قدميه وبين الأصابع، ويجففهما ويرطبهما، ولا يضع الكريم بين الأصابع.</p></div><div class="pnl clc panel" data-from="5" data-to="5"><h3><span>١١ ليلًا</span>ينام مبكرًا</h3><p>النوم الكافي، ٧ ساعات أو أكثر، يساعد الجسم على ضبط السكر.</p></div></div>
+    </div>
     <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="ok">٢</span><i class="ok"></i><span class="on">٣</span></div>
   </div>
-  <template class="note">اسأل الزائر: لو طاح أحد قدامك وسكره هابط، وش تسوي؟ ثم ابدأ.</template>
+  <template class="note">اطلب من الزائر أن يلمس الساعات بالترتيب. الرسالة: المصاب بالسكري يعيش حياة طبيعية بعادات يومية بسيطة. المصادر: ADA 2026 (طريقة الطبق، النشاط، النوم ٧ ساعات أو أكثر)، وIWGDF للعناية بالقدم.</template>
 </section>
 
 <section class="slide" id="footChk" data-title="افحص قدمك" data-steps="7">
@@ -1286,7 +1365,7 @@ body.vert .partners img.dh{height:62px}
 
 <script src="assets/js/gsap.min.js"></script>
 <script>
-window.VERT=true;window.VMAX=1.7;window.SLIDE_SEQ=[28, 8, 10, 12, 14, 29];window.SLIDE_GROUPS=[[8, 9], [10, 11], [12, 13], [14, 15]];window.NOBAR=[0,32];window.PART_NAMES={"3": "النوع الأول", "4": "النوع الثاني", "5": "سكري الحمل", "6": "المقارنة", "8": "من يفحص؟", "9": "الغرفة", "10": "التراكمي", "11": "اقرأ النتيجة", "12": "المشروبات", "13": "ما قبل السكري", "14": "الأدوات", "15": "أماكن الحقن", "16": "الهبوط", "17": "الارتفاع", "18": "زميلك", "23": "رمضان والسفر", "19": "الأوعية", "20": "الجسم", "21": "ما هي؟", "31": "افحص قدمك", "22": "متى الطبيب؟"};window.GROUP_TITLES={"0": "البداية", "3": "أنواع السكري", "8": "اكتشف العلامات", "10": "السكر التراكمي", "12": "السكر والوقاية", "14": "أدوات السكري والحقن", "16": "الهبوط والارتفاع", "18": "حياة يومية آمنة", "19": "أثر السكر في الجسم", "21": "القدم السكرية", "32": "الختام"};
+window.VERT=true;window.VMAX=1.7;window.SLIDE_SEQ=[28, 8, 10, 12, 14, 29];window.SLIDE_GROUPS=[[8, 9], [10, 11], [12, 13], [14, 15]];window.NOBAR=[0,32];window.PART_NAMES={"3": "النوع الأول", "4": "النوع الثاني", "5": "سكري الحمل", "6": "المقارنة", "8": "من يفحص؟", "9": "الغرفة", "10": "التراكمي", "11": "اقرأ النتيجة", "12": "المشروبات", "13": "ما قبل السكري", "14": "الأدوات", "15": "أماكن الحقن", "16": "الهبوط", "17": "الارتفاع", "18": "قريبك", "23": "رمضان والسفر", "19": "الأوعية", "20": "الجسم", "21": "ما هي؟", "31": "افحص قدمك", "22": "متى الطبيب؟"};window.GROUP_TITLES={"0": "البداية", "3": "أنواع السكري", "8": "اكتشف العلامات", "10": "السكر التراكمي", "12": "السكر والوقاية", "14": "أدوات السكري والحقن", "16": "الهبوط والارتفاع", "18": "حياة يومية آمنة", "19": "أثر السكر في الجسم", "21": "القدم السكرية", "32": "الختام"};
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

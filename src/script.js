@@ -11,7 +11,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage = $('#stage');
 function fit() {
   const vw = window.visualViewport ? visualViewport.width : innerWidth, vh = window.visualViewport ? visualViewport.height : innerHeight;
-  const port = vw / vh < .85; document.body.classList.toggle('portrait', port);
+  const port = !!window.VERT || vw / vh < .85; document.body.classList.toggle('portrait', port);
   const W = port ? 900 : 1600, H = port ? 1600 : 900;
   stage.style.transform = `translate(-50%,-50%) scale(${Math.min(vw / W, vh / H)})`;
 }
@@ -28,6 +28,34 @@ const SEQ = (window.SLIDE_SEQ || slides.map((_, i) => i)).filter(i => i < slides
 const pos = () => SEQ.indexOf(cur);
 let cur = SEQ[0], step = 0;
 const prog = $('#progress');
+/* vertical screens: each slide plays inside .part boxes; a group of slides plays as parts of one slide (SLIDE_GROUPS) */
+const GROUP = {};
+if (window.VERT) {
+  const groups = window.SLIDE_GROUPS || [];
+  SEQ.forEach(i => { const g = groups.find(g => g[0] === i) || [i]; const host = slides[i]; let off = 0;
+    const wrap = document.createElement('div'); wrap.className = 'parts';
+    const parts = g.map((m, k) => { const el = document.createElement('div'); el.className = 'part';
+      if (m !== i) { el.className += ' ' + [...slides[m].classList].filter(c => c !== 'slide').join(' '); if (slides[m].id) { el.id = slides[m].id; slides[m].id = ''; } }
+      [...slides[m].childNodes].forEach(n => el.appendChild(n)); wrap.appendChild(el);
+      const p = { i: m, el, off, n: +(slides[m].dataset.steps || 0) }; off += p.n + 1; return p; });
+    const G = { parts, act: null, bar: null };
+    if (g.length > 1 && !(window.NOBAR || []).includes(i)) { G.bar = document.createElement('div'); G.bar.className = 'partbar';
+      G.bar.innerHTML = parts.map((p, k) => `<button><b>${ar(k + 1)}</b>${(window.PART_NAMES || {})[p.i] || slides[p.i].dataset.title}</button>`).join('');
+      [...G.bar.children].forEach((b, k) => b.onclick = () => goStep(parts[k].off)); host.appendChild(G.bar); }
+    host.appendChild(wrap); host.dataset.steps = off - 1; if ((window.GROUP_TITLES || {})[i]) host.dataset.title = window.GROUP_TITLES[i];
+    GROUP[i] = G; });
+}
+/* scale a part up to fill the screen: narrow it, then enlarge, until its height fits */
+/* on later steps a part may grow; it can then only shrink (keep), so it never jumps bigger mid-slide */
+function fitPart(p, keep) {
+  const el = p.el, box = el.parentElement; const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+  if (keep && p.z) { el.style.width = W / p.z + 'px'; if (el.scrollHeight * p.z <= H + 1) return; }
+  el.style.transform = ''; el.style.width = '';
+  let z = keep && p.z ? p.z : (window.VMAX || 1.45);
+  for (; z > 1; z -= .05) { el.style.width = W / z + 'px'; if (el.scrollHeight * z <= H) break; }
+  if (z <= 1) { z = Math.min(1, H / el.scrollHeight); el.style.width = W / z + 'px'; }
+  p.z = z; const h = el.scrollHeight * z; el.style.transform = `translateY(${Math.max(0, (H - h) / 2)}px) scale(${z})`;
+}
 /* drops are grouped by chapter: a wider gap where a chapter (or the closing slide) starts */
 SEQ.forEach(i => { prog.insertAdjacentHTML('beforeend', `<svg${slides[i].dataset.chap || i === slides.length - 1 ? ' style="margin-inline-start:12px"' : ''} viewBox="0 0 14 18"><path d="M7 0s7 7.6 7 11a7 7 0 0 1-14 0C0 7.6 7 0 7 0z"/></svg>`); });
 const hooks = {};
@@ -35,14 +63,26 @@ const K = n => slides.findIndex(s => s.dataset.orig == n); /* original slide num
 const chapOf = i => { for (; i >= 0; i--) if (slides[i].dataset.chap) return slides[i]; return null; };
 const stepsOf = i => +(slides[i].dataset.steps || 0);
 function applySteps() {
-  $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
-  $$('.pnl', slides[cur]).forEach(p => p.classList.toggle('on', step >= +p.dataset.from && step <= +p.dataset.to));
-  hooks[cur]?.step?.(step); markTaps();
+  const G = GROUP[cur];
+  if (G) {
+    G.parts.forEach((p, k) => { const ls = clamp(step - p.off, 0, p.n), act = step >= p.off && step <= p.off + p.n;
+      $$('.reveal[data-step]', p.el).forEach(el => el.classList.toggle('shown', +el.dataset.step <= ls));
+      $$('.pnl', p.el).forEach(q => q.classList.toggle('on', ls >= +q.dataset.from && ls <= +q.dataset.to));
+      p.el.classList.toggle('on', act);
+      if (act) { if (G.act !== k) { if (G.act != null) hooks[G.parts[G.act].i]?.leave?.(); G.act = k; hooks[p.i]?.enter?.(); p.z = 0; fitPart(p); } hooks[p.i]?.step?.(ls); setTimeout(() => fitPart(p, true), 700); } });
+    G.bar && [...G.bar.children].forEach((b, k) => b.classList.toggle('on', k === G.act));
+  } else {
+    $$('.reveal[data-step]', slides[cur]).forEach(el => el.classList.toggle('shown', +el.dataset.step <= step));
+    $$('.pnl', slides[cur]).forEach(p => p.classList.toggle('on', step >= +p.dataset.from && step <= +p.dataset.to));
+    hooks[cur]?.step?.(step);
+  }
+  markTaps();
 }
 function show(i, atEnd = false) {
-  slides[cur].classList.remove('active'); hooks[cur]?.leave?.();
+  slides[cur].classList.remove('active');
+  const G0 = GROUP[cur]; if (G0) { if (G0.act != null) hooks[G0.parts[G0.act].i]?.leave?.(); G0.act = null; } else hooks[cur]?.leave?.();
   cur = SEQ.includes(i) ? i : SEQ[0]; step = atEnd ? stepsOf(cur) : 0;
-  slides[cur].classList.add('active'); hooks[cur]?.enter?.();
+  slides[cur].classList.add('active'); if (!GROUP[cur]) hooks[cur]?.enter?.();
   applySteps(); ui();
   history.replaceState(null, '', '#' + (pos() + 1));
 }
@@ -379,9 +419,15 @@ const TAPS = {
 };
 function markTaps() {
   $$('[data-go],[data-wrong]').forEach(e => { delete e.dataset.go; delete e.dataset.wrong; });
-  const sl = slides[cur], set = (el, v) => { if (v === 'x') el.dataset.wrong = ''; else if (v != null) el.dataset.go = v; };
-  $$('.tc,.cmpq,.cmpc,.a1,.hi,.fc,.factor,.stepn', sl).forEach(el => set(el, on(+el.dataset.step > step, +el.dataset.step)));
-  (TAPS[cur]?.(step) || []).forEach(([sel, f]) => $$(sel, sl).forEach((el, i) => set(el, f(el, i))));
+  const G = GROUP[cur];
+  const list = G ? G.parts.filter(p => step >= p.off && step <= p.off + p.n).map(p => [p.el, p.i, step - p.off, p.off]) : [[slides[cur], cur, step, 0]];
+  list.forEach(([sl, idx, st, off]) => {
+    const set = (el, v) => { if (v === 'x') el.dataset.wrong = ''; else if (v != null) el.dataset.go = +v + off; };
+    $$('.tc,.cmpq,.cmpc,.a1,.hi,.fc,.factor,.stepn', sl).forEach(el => set(el, on(+el.dataset.step > st, +el.dataset.step)));
+    $$('.tapstep', sl).forEach(el => set(el, +el.dataset.step));
+    if (st === 0) $$('.sqo button', sl).forEach(el => set(el, el.dataset.ok ? 1 : 'x'));
+    (TAPS[idx]?.(st) || []).forEach(([sel, f]) => $$(sel, sl).forEach((el, i) => set(el, f(el, i))));
+  });
 }
 function goStep(n) { step = clamp(n, 0, stepsOf(cur)); applySteps(); ui(); }
 stage.addEventListener('click', e => {
@@ -399,7 +445,7 @@ function toggleIndex(v = !ixEl.classList.contains('on')) {
 }
 $('#ttl').onclick = () => toggleIndex(true); $('#ixClose').onclick = () => toggleIndex(false);
 $('#ixg').onclick = e => { const b = e.target.closest('button'); if (b) { toggleIndex(false); show(SEQ[+b.dataset.p]); } };
-window.DECK = { slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
+window.DECK = { group: i => GROUP[i] && GROUP[i].parts.map(p => p.off), slides: slides.length, stepsOf, go(i, s) { show(i); step = s; applySteps(); ui(); }, index: toggleIndex, title: i => slides[i].dataset.title, note: i => $('template.note', slides[i])?.content.textContent.trim() || '', seq: SEQ };
 
 /* ---------- start ---------- */
 const h = parseInt(location.hash.slice(1)); slides[cur].classList.add('active');

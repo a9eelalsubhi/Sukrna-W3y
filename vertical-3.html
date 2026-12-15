@@ -791,6 +791,32 @@ body.vert .partners img.dh{height:62px}
 .stcover .sth{font-size:112px!important;white-space:nowrap}
 .k3 .stcover .sth{font-size:84px!important}
 
+/* corner title card */
+.stcover{padding:30px 6px 20px}
+.ccard{position:relative;overflow:hidden;width:100%;max-width:780px;padding:36px 44px 44px;border-radius:52px;display:flex;flex-direction:column;align-items:center;gap:24px;
+  background:linear-gradient(175deg,color-mix(in srgb,var(--acc) 30%,#141A5E) 0%,#141B66 34%,#0B1050 100%);
+  border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 40px 90px rgba(0,0,0,.45)}
+.ccard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.8px);background-size:26px 26px;-webkit-mask:linear-gradient(180deg,#000,transparent 55%);mask:linear-gradient(180deg,#000,transparent 55%);pointer-events:none}
+.cc-top{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between}
+.cc-top img{height:58px}
+.cc-chip{font-size:24px;font-weight:800;color:#fff;background:color-mix(in srgb,var(--acc) 85%,#000);border-radius:999px;padding:8px 22px}
+.stcover .ccard .stbadge{width:400px;height:400px;margin-top:6px}
+.stcover .ccard .stbadge::before{inset:28px}
+.stcover .ccard .stbadge::after,.stcover .ccard .stnum{inset:66px}
+.stcover .ccard .stbadge::after{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--acc) 35%,#1E2A8A),#0B1050 75%)}
+.stcover .ccard .stnum b{font-size:210px;font-weight:800;line-height:1;font-family:"Thmanyah Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.cc-name{position:relative;margin:4px 0 0;font-size:64px;font-weight:800;color:#fff;line-height:1}
+.cc-cut{position:relative;width:calc(100% + 88px);margin:8px -44px;border-top:3px dashed rgba(255,255,255,.2)}
+.cc-cut::before,.cc-cut::after{content:"";position:absolute;top:-30px;width:58px;height:58px;border-radius:50%;background:#080B2E;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent)}
+.cc-cut::before{right:-29px}.cc-cut::after{left:-29px}
+.cc-title{position:relative;display:flex;align-items:center;justify-content:center;gap:22px}
+.cc-title .stico{position:static;width:104px;height:104px;border:0;flex:none;box-shadow:0 12px 30px color-mix(in srgb,var(--acc) 40%,transparent)}
+.cc-title .stico .icon{width:54px;height:54px}
+.stcover .cc-title .sth{font-size:86px!important;white-space:nowrap}
+.k3 .stcover .cc-title .sth{font-size:72px!important}
+.ccard .sttrack{margin-top:10px}
+.ccard .sttrack span{font-family:"Thmanyah Sans",system-ui,sans-serif}
+
 </style>
 </head>
 <body class="vert">
@@ -1225,10 +1251,14 @@ body.vert .partners img.dh{height:62px}
 <!-- slides used only by the three vertical screens (vertical-1/2/3.html) -->
 <section class="slide vst k1" data-chap="1" data-ctitle="نفهم السكري" data-title="الركن الأول" data-steps="0">
   <div class="stw stcover" data-skip>
-    <div class="stbadge" style="--p:1"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>١</b></div><span class="stico"><svg class="icon"><use href="#i-drop"/></svg></span></div>
-    <p class="stk">الركن الأول من ثلاثة</p>
-    <h2 class="sth">نفهم <em>السكري</em></h2>
-    <div class="sttrack"><span class="on">١</span><i></i><span class="">٢</span><i></i><span class="">٣</span></div>
+    <div class="ccard">
+      <div class="cc-top"><img src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><span class="cc-chip">الركن 1 من 3</span></div>
+      <div class="stbadge" style="--p:1"><div class="stdial"></div><div class="stnum"><b>1</b></div></div>
+      <p class="cc-name">الركن الأول</p>
+      <div class="cc-cut"></div>
+      <div class="cc-title"><span class="stico"><svg class="icon"><use href="#i-drop"/></svg></span><h2 class="sth">نفهم <em>السكري</em></h2></div>
+      <div class="sttrack"><span class="on">1</span><i></i><span class="">2</span><i></i><span class="">3</span></div>
+    </div>
   </div>
   <template class="note">صفحة عنوان الركن. المس الشاشة أو اضغط «التالي» للبدء.</template>
 </section>
@@ -1251,10 +1281,14 @@ body.vert .partners img.dh{height:62px}
 
 <section class="slide vst k2" data-chap="2" data-ctitle="نكتشفه مبكرًا" data-title="الركن الثاني" data-steps="0">
   <div class="stw stcover" data-skip>
-    <div class="stbadge" style="--p:2"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٢</b></div><span class="stico"><svg class="icon"><use href="#i-search"/></svg></span></div>
-    <p class="stk">الركن الثاني من ثلاثة</p>
-    <h2 class="sth">نكتشفه <em>مبكرًا</em></h2>
-    <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="on">٢</span><i></i><span class="">٣</span></div>
+    <div class="ccard">
+      <div class="cc-top"><img src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><span class="cc-chip">الركن 2 من 3</span></div>
+      <div class="stbadge" style="--p:2"><div class="stdial"></div><div class="stnum"><b>2</b></div></div>
+      <p class="cc-name">الركن الثاني</p>
+      <div class="cc-cut"></div>
+      <div class="cc-title"><span class="stico"><svg class="icon"><use href="#i-search"/></svg></span><h2 class="sth">نكتشفه <em>مبكرًا</em></h2></div>
+      <div class="sttrack"><span class="ok">1</span><i class="ok"></i><span class="on">2</span><i></i><span class="">3</span></div>
+    </div>
   </div>
   <template class="note">صفحة عنوان الركن. المس الشاشة أو اضغط «التالي» للبدء.</template>
 </section>
@@ -1277,10 +1311,14 @@ body.vert .partners img.dh{height:62px}
 
 <section class="slide vst k3" data-chap="3" data-ctitle="نعيش معه بأمان" data-title="الركن الثالث" data-steps="0">
   <div class="stw stcover" data-skip>
-    <div class="stbadge" style="--p:3"><div class="stdial"></div><div class="stnum"><small>الركن</small><b>٣</b></div><span class="stico"><svg class="icon"><use href="#i-shield"/></svg></span></div>
-    <p class="stk">الركن الثالث من ثلاثة</p>
-    <h2 class="sth">نعيش معه <em>بأمان</em></h2>
-    <div class="sttrack"><span class="ok">١</span><i class="ok"></i><span class="ok">٢</span><i class="ok"></i><span class="on">٣</span></div>
+    <div class="ccard">
+      <div class="cc-top"><img src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><span class="cc-chip">الركن 3 من 3</span></div>
+      <div class="stbadge" style="--p:3"><div class="stdial"></div><div class="stnum"><b>3</b></div></div>
+      <p class="cc-name">الركن الثالث</p>
+      <div class="cc-cut"></div>
+      <div class="cc-title"><span class="stico"><svg class="icon"><use href="#i-shield"/></svg></span><h2 class="sth">نعيش معه <em>بأمان</em></h2></div>
+      <div class="sttrack"><span class="ok">1</span><i class="ok"></i><span class="ok">2</span><i class="ok"></i><span class="on">3</span></div>
+    </div>
   </div>
   <template class="note">صفحة عنوان الركن. المس الشاشة أو اضغط «التالي» للبدء.</template>
 </section>

@@ -161,3 +161,21 @@ body.vert .partners img.dh{height:62px}
 .ppl button{width:148px;flex:none}
 .hv em{bottom:-14px;font-size:26px}
 .ppl button{width:200px}
+
+/* corner title page: number, icon and title only */
+.stcover{gap:30px;padding:60px 10px 30px;cursor:pointer}
+.stcover .stbadge{width:440px;height:440px}
+.stcover .stbadge::before{inset:30px}
+.stcover .stbadge::after,.stcover .stnum{inset:72px}
+.stcover .stbadge::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 90px color-mix(in srgb,var(--acc) 35%,transparent)}
+.stcover .stnum small{font-size:40px;margin-bottom:10px}
+.stcover .stnum b{font-size:190px}
+.stcover .stdial{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 16px),#000 calc(100% - 15px));mask:radial-gradient(farthest-side,transparent calc(100% - 16px),#000 calc(100% - 15px))}
+.stcover .stico{width:124px;height:124px;left:6px;bottom:14px;border-width:8px}
+.stcover .stico .icon{width:60px;height:60px}
+.stcover .stk{font-size:34px;margin:16px 0 0}
+.stcover .sth{font-size:128px!important;line-height:1.1}
+.stcover .sttrack{margin-top:40px}
+.vh .stw{padding-top:30px}
+.stcover .sth{font-size:112px!important;white-space:nowrap}
+.k3 .stcover .sth{font-size:84px!important}

@@ -52,7 +52,7 @@ function fitPart(p, keep) {
   if (keep && p.z) { el.style.width = W / p.z + 'px'; if (el.scrollHeight * p.z <= H + 1) return; }
   el.style.transform = ''; el.style.width = '';
   let z = keep && p.z ? p.z : (window.VMAX || 1.45);
-  for (; z > 1; z -= .05) { el.style.width = W / z + 'px'; if (el.scrollHeight * z <= H) break; }
+  for (; z > 1; z -= .05) { el.style.width = W / z + 'px'; if (el.scrollHeight * z <= H && el.scrollWidth <= el.clientWidth + 1) break; }
   if (z <= 1) { z = Math.min(1, H / el.scrollHeight); el.style.width = W / z + 'px'; }
   p.z = z; const h = el.scrollHeight * z; el.style.transform = `translateY(${Math.max(0, (H - h) / 2)}px) scale(${z})`;
 }

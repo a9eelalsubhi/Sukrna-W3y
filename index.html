@@ -1098,7 +1098,7 @@ if (window.VERT) {
   SEQ.forEach(i => { const g = groups.find(g => g[0] === i) || [i]; const host = slides[i]; let off = 0;
     const wrap = document.createElement('div'); wrap.className = 'parts';
     const parts = g.map((m, k) => { const el = document.createElement('div'); el.className = 'part';
-      if (m !== i) { el.className += ' ' + [...slides[m].classList].filter(c => c !== 'slide').join(' '); if (slides[m].id) { el.id = slides[m].id; slides[m].id = ''; } }
+      if (m !== i) { el.className += ' ' + [...slides[m].classList].filter(c => c !== 'slide').join(' '); if (slides[m].id) { el.id = slides[m].id; slides[m].dataset.pid = slides[m].id; slides[m].id = ''; } }
       [...slides[m].childNodes].forEach(n => el.appendChild(n)); wrap.appendChild(el);
       const p = { i: m, el, off, n: +(slides[m].dataset.steps || 0) }; off += p.n + 1; return p; });
     const G = { parts, act: null, bar: null };
@@ -1396,7 +1396,7 @@ function celebrate() {
 
 
 /* ---------- added slides (found by id, so their numbers can move) ---------- */
-const ix = id => slides.indexOf(document.getElementById(id));
+const ix = id => slides.findIndex(s => s.id === id || s.dataset.pid === id); /* a slide merged into a group keeps its id on its part */
 
 /* diabetic foot: nerves, vessels, the wound, then the protection */
 const listStep = (sel, s) => $$(sel).forEach((l, i) => { l.classList.toggle('on', i < s); l.classList.toggle('cur', i === s - 1); });

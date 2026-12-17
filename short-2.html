@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكّرنا وعي · الركن 2: نكتشفه مبكرًا</title><meta name="theme-color" content="#070A26">
+<style>@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Black.woff2) format("woff2");font-weight:900}
+:root{--bg:#070A2E;--card:#141B66;--card2:#1B2480;--line:rgba(255,255,255,.12);--ink:#F4F7FF;--mute:#C3CAEE;--pink:#FF5DB1;--pink2:#CC338B;--sky:#4FB3FF;--gold:#FFC94D;--green:#2ECC8F;--red:#FF6B6B;--t1:#4FB3FF;--t2:#FF9B42;--gd:#B98CFF;--pre:#FFC94D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#04061C;color:var(--ink);font-family:"Thmanyah Sans",Tahoma,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center;overflow:hidden;
+  background:radial-gradient(90% 50% at 50% 0%,#1B2C9A 0%,#0D1462 45%,#070A2E 100%)}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s}
+/* header and footer */
+.hd{flex:none;height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:2px solid var(--line);background:rgba(5,8,40,.55)}
+.hd .lg{display:flex;align-items:center;gap:26px}
+.hd .lg img{height:62px}
+.hd .lg i{width:2px;height:48px;background:var(--line)}
+.hd .brand{height:58px}
+.ft{flex:none;height:104px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;border-top:2px solid var(--line);background:rgba(5,8,40,.55)}
+.ft .nav{display:flex;gap:16px}
+.ft .nav button{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--pink);box-shadow:0 6px 0 var(--pink2)}
+.ft .nav button.pv{background:rgba(255,255,255,.1);box-shadow:none;border:2px solid var(--line)}
+.ft .nav svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ft .where{font-size:24px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:18px}
+.ft .dots{display:flex;gap:10px}
+.ft .dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ft .dots i.on{background:var(--pink);width:40px;border-radius:9px}
+/* body */
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:26px;padding:34px 48px}
+h1{font-size:58px;font-weight:900;line-height:1.15}
+h1 em,h2 em{font-style:normal;color:var(--pink)}
+h2{font-size:42px;font-weight:900;line-height:1.2}
+.lead{font-size:27px;color:var(--mute);line-height:1.45;margin-top:6px}
+.sec{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:24px 28px}
+.row{display:flex;gap:18px}.row>*{flex:1;min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+p,li{font-size:26px;line-height:1.45}
+b.k{color:var(--gold)}
+.tag{display:inline-block;padding:6px 18px;border-radius:999px;font-weight:900;font-size:22px}
+.cr{position:absolute;bottom:6px;left:10px;font-size:13px;color:rgba(255,255,255,.7);direction:ltr;background:rgba(0,0,0,.45);padding:1px 8px;border-radius:6px}
+/* corner title band */
+.corner{display:flex;align-items:center;gap:34px;padding:28px 34px;border-radius:36px;background:linear-gradient(135deg,#1E2BA0,#121A6B);border:2px solid var(--line)}
+.corner .num{flex:none;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;font-size:130px;font-weight:900;line-height:1;border:10px solid var(--kc);color:#fff}
+.corner small{display:block;font-size:26px;color:var(--kc);font-weight:900}
+.corner b{display:block;font-size:76px;font-weight:900;line-height:1.1}
+.corner .path{display:flex;gap:12px;margin-top:14px}
+.corner .path i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;background:rgba(255,255,255,.1)}
+.corner .path i.on{background:var(--kc);color:#06103A}
+/* tap questions */
+.quiz{display:flex;flex-direction:column;gap:14px}
+.quiz .qq{font-size:34px;font-weight:900;line-height:1.3}
+.ops{display:flex;flex-direction:column;gap:12px}
+.ops.h{flex-direction:row}.ops.h>*{flex:1}
+.op{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:12px 20px;border-radius:22px;background:var(--card2);border:3px solid rgba(255,255,255,.16);font-size:27px;font-weight:700;text-align:center;transition:background .2s,border-color .2s,opacity .2s}
+.op:active{transform:scale(.98)}
+.quiz.done .op{opacity:.4}
+.quiz.done .op.ok{opacity:1;background:#167A50;border-color:#7FF0B9}
+.quiz.done .op.no{opacity:1;background:#9B2B3A;border-color:#FFB3B6}
+.ans{display:none;padding:18px 22px;border-radius:20px;background:rgba(46,204,143,.14);border:2px solid rgba(127,240,185,.45);font-size:26px;line-height:1.45}
+.ans b{color:#7FF0B9}
+.quiz.done .ans{display:block;animation:up .3s}
+.hint{font-size:22px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.hint:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgba(255,93,177,.25)}
+.quiz.done .hint{display:none}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+/* stats */
+.stat{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:24px}
+.stat b{font-size:84px;font-weight:900;line-height:1;direction:ltr;white-space:nowrap}
+.stat b small{font-size:30px}
+.stat p{font-size:26px;line-height:1.35}
+/* numbered steps */
+.steps{display:grid;gap:12px}
+.st{display:flex;gap:16px;align-items:flex-start}
+.st>i{flex:none;font-style:normal;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:26px;background:var(--pink);color:#fff}
+.st p{font-size:28px}
+.st p b{display:block;font-size:31px}
+/* types table */
+.tt{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:8px}
+.tt>div{padding:14px 16px;border-radius:16px;font-size:24px;line-height:1.38;background:var(--card)}
+.tt .rh{background:transparent;font-weight:900;font-size:23px;color:var(--gold);display:flex;align-items:center;padding:8px 4px}
+.tt .ch{padding:0;background:transparent;text-align:center}
+.tt .ch img{width:100%;height:250px;object-fit:contain;object-position:50% 100%;display:block}
+.tt .ch b{display:block;margin-top:6px;padding:8px;border-radius:14px;font-size:26px;font-weight:900;color:#06103A}
+.tt .c1{border-top:4px solid var(--t1)}.tt .c2{border-top:4px solid var(--t2)}.tt .c3{border-top:4px solid var(--gd)}
+/* cases */
+.case{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px;background:var(--card);border:2px solid var(--line)}
+.case .top{display:flex;gap:14px;align-items:center}
+.case .top img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#E7F0FF;flex:none}
+.case .top b{font-size:28px;font-weight:900}
+.case ul{list-style:none;display:grid;gap:4px}
+.case li{font-size:21px;line-height:1.35;padding-inline-start:20px;position:relative}
+.case li:before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.case .ops{gap:8px}.case .op{min-height:58px;font-size:22px;padding:6px 8px;border-radius:16px}
+.case .ans{font-size:21px;padding:12px 14px}
+/* lists with icons */
+.chk{list-style:none;display:grid;gap:10px}
+.chk li{display:flex;gap:12px;align-items:flex-start;font-size:24px}
+.chk li:before{content:"";flex:none;width:14px;height:14px;margin-top:12px;border-radius:50%;background:var(--c,var(--pink))}
+.pic{position:relative;border-radius:24px;overflow:hidden;background:#E7F0FF}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.mini{font-size:21px;color:var(--mute);line-height:1.4}
+.ctr{text-align:center}
+.myth{perspective:1200px;height:220px}
+.myth .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.myth.flip .in{transform:rotateY(180deg)}
+.myth .f{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--card2);border:2px solid var(--line)}
+.myth .f p{font-size:23px;line-height:1.35}
+.myth .f.b{transform:rotateY(180deg);background:#5A1C2C;border-color:#FF8A95}
+.myth .f.b.y{background:#0F5A3B;border-color:#7FF0B9}
+.myth .f.b p{font-size:20px}
+.myth .badge{align-self:flex-start;font-size:20px;font-weight:900;padding:2px 14px;border-radius:999px;background:var(--red);color:#fff}
+.myth .f.b.y .badge{background:var(--green);color:#06301F}
+.myth .front .num{font-size:20px;color:var(--gold);font-weight:900}
+/* big corner title (first slide of each screen) */
+.corner.big{flex-direction:column;text-align:center;gap:22px;padding:44px 34px}
+.corner.big .num{width:300px;height:300px;font-size:210px;border-width:14px}
+.corner.big small{font-size:32px}
+.corner.big b{font-size:104px}
+.corner.big .path{justify-content:center}
+.corner.big .path i{width:60px;height:60px;font-size:28px}
+.fill{flex:1;min-height:0}
+.tt.big>div{font-size:28px;padding:18px 16px}.tt.big>div b{font-size:30px}.tt.big .rh{font-size:27px}
+.g2.fill>.card,.g3.fill>.card{display:flex;flex-direction:column;justify-content:center}
+.g3.fill .chk li{font-size:27px}
+.g2.fill>.card p{font-size:27px!important}
+.myth .f p{font-size:26px}.myth .f.b p{font-size:22px}
+</style></head>
+<body><div id="stage"><section class="slide" data-title="البداية"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="corner big" style="--kc:var(--sky)">
+  <div class="num">2</div>
+  <div><small>الركن 2 من 3</small><b>نكتشفه مبكرًا</b><div class="path"><i class="on">1</i><i class="on">2</i><i>3</i></div></div>
+</div>
+<div class="card quiz fill" data-all="1" style="justify-content:center;gap:22px;padding:34px">
+  <div class="qq ctr" style="font-size:48px">مَن منهم قد يكون عنده <em style="font-style:normal;color:var(--sky)">سكري</em>؟</div>
+  <div class="hint" style="justify-content:center">المس الشخص الذي تظنه</div>
+  <div class="ops h" style="gap:12px">
+    <button class="op" style="flex-direction:column;padding:10px 4px;gap:4px"><img src="assets/img/type1-child.webp" alt="" style="width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#E7F0FF">طفل<small style="font-size:20px">٨ سنوات</small></button>
+    <button class="op" style="flex-direction:column;padding:10px 4px;gap:4px"><img src="assets/img/case-reem.webp" alt="" style="width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#E7F0FF">شابة<small style="font-size:20px">١٧ سنة</small></button>
+    <button class="op" style="flex-direction:column;padding:10px 4px;gap:4px"><img src="assets/img/case-majed.webp" alt="" style="width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#E7F0FF">شاب<small style="font-size:20px">٢٥ سنة</small></button>
+    <button class="op" style="flex-direction:column;padding:10px 4px;gap:4px"><img src="assets/img/case-hind.webp" alt="" style="width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#E7F0FF">أم<small style="font-size:20px">٤٢ سنة</small></button>
+    <button class="op" style="flex-direction:column;padding:10px 4px;gap:4px"><img src="assets/img/case-nasser.webp" alt="" style="width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#E7F0FF">جد<small style="font-size:20px">٦٥ سنة</small></button>
+  </div>
+  <div class="ans" style="font-size:30px"><b>أي واحد منهم!</b> السكري لا يظهر في الشكل. يصيب الطفل والكبير، والنحيف وصاحب الوزن الزائد، وكثيرون مصابون ولا يعرفون. الفحص البسيط هو الذي يكشفه.</div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 2 · نكتشفه مبكرًا</span><span class="dots"></span></div></footer></section><section class="slide" data-title="من يفحص؟ والعلامات"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <div><h1>من يحتاج إلى <em>فحص السكر</em>؟</h1><p class="lead">كل من بلغ ٣٥ سنة. وقبل ذلك من زاد وزنه ولديه عامل خطر آخر.</p></div>
+  <div class="g2" style="gap:10px">
+    <div class="card" style="padding:14px 20px"><p><b>العمر ٣٥ سنة فأكثر</b><br><span class="mini">الخطر يزيد مع العمر</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>أحد الوالدين أو الإخوة مصاب</b><br><span class="mini">الوراثة والتاريخ العائلي</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>زيادة الوزن أو السمنة</b><br><span class="mini">خاصة حول البطن</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>قلة الحركة</b><br><span class="mini">رياضة أقل من ٣ مرات أسبوعيًا</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>غذاء غير صحي</b><br><span class="mini">غني بالسكريات والدهون</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>سكري حمل سابق</b><br><span class="mini">أو ولادة طفل وزنه فوق ٤ كجم</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>ارتفاع الضغط أو الكوليسترول</b><br><span class="mini">من عوامل الخطر المعروفة</span></p></div>
+    <div class="card" style="padding:14px 20px"><p><b>متلازمة تكيّس المبايض</b><br><span class="mini">ترتبط بمقاومة الإنسولين</span></p></div>
+  </div>
+  <div class="card" style="background:rgba(255,201,77,.12);border-color:var(--gold);padding:16px 22px"><p><b class="k">عامل واحد يكفي لتسأل طبيبك</b> متى تفحص سكرك، حتى إن لم تشعر بأي عرض. الفحص تحليل دم بسيط.</p></div>
+</div>
+<div class="sec fill">
+  <h2>في هذه الغرفة <em>٧ علامات</em> للسكري</h2>
+  <div class="row fill">
+    <div class="pic" style="flex:1"><img src="assets/img/room-scene.webp" alt="غرفة فيها علامات السكري"></div>
+    <div class="steps" style="flex:1;gap:6px;align-content:start">
+      <div class="st"><i>١</i><p><b>عطش شديد</b>أكواب فارغة، وما زال يشرب</p></div>
+      <div class="st"><i>٢</i><p><b>كثرة التبول ليلًا</b>الساعة ٣ فجرًا، وباب الحمام مفتوح</p></div>
+      <div class="st"><i>٣</i><p><b>تشوّش الرؤية</b>يبعد الجوال ويفرك عينه</p></div>
+      <div class="st"><i>٤</i><p><b>بطء التئام الجروح</b>جرح قديم لم يلتئم</p></div>
+      <div class="st"><i>٥</i><p><b>نقص الوزن دون سبب</b>الملابس أصبحت واسعة</p></div>
+      <div class="st"><i>٦</i><p><b>تعب وإرهاق دائم</b>إرهاق لا يزول بالنوم</p></div>
+      <div class="st"><i>٧</i><p><b>تنميل ووخز في القدمين</b>إحساس كالوخز في أصابع القدم</p></div>
+    </div>
+  </div>
+  <p class="mini">وأيضًا: جوع دائم، وجفاف وحكة في الجلد، والتهابات متكررة. أعراض النوع الأول تظهر سريعًا، والنوع الثاني قد لا تظهر له أعراض. ووجود الأعراض يستدعي مراجعة الطبيب.</p>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 2 · نكتشفه مبكرًا</span><span class="dots"></span></div></footer></section><section class="slide" data-title="التراكمي واقرأ النتيجة"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <div><h1>السكر التراكمي: <em>ذاكرة ثلاثة أشهر</em></h1><p class="lead">يلتصق السكر بكريات الدم الحمراء. كلما ارتفع سكر الدم، زاد السكر الملتصق بها.</p></div>
+  <div class="row">
+    <div class="pic" style="flex:.8;background:transparent"><img src="assets/img/gen/hba1c.webp" alt="كريات دم حمراء يلتصق بها السكر" style="border-radius:24px"></div>
+    <div style="flex:1.2;display:grid;gap:10px">
+      <div class="card" style="padding:14px 20px"><p><b>تحليل دم بسيط</b><br>لا يحتاج إلى صيام، ويُجرى في أي وقت.</p></div>
+      <div class="card" style="padding:14px 20px"><p><b>لماذا ٣ أشهر؟</b><br>تعيش كرية الدم نحو ٣ أشهر، فيعكس التحليل متوسط السكر خلالها، لا وجبة الأمس.</p></div>
+      <div class="card" style="padding:14px 20px"><p><b>للمصاب</b><br>يعيده كل ٣ إلى ٦ أشهر ليعرف هل علاجه ناجح.</p></div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <h2>كيف تقرأ <em>النتيجة</em>؟</h2>
+  <div class="tt big" style="grid-template-columns:200px 1fr 1fr 1fr;gap:8px">
+    <div class="rh"></div>
+    <div class="rh" style="justify-content:center;color:#fff">السكر الصائم<br><span class="mini" style="font-weight:400">بعد ٨ ساعات دون طعام · mg/dL</span></div>
+    <div class="rh" style="justify-content:center;color:#fff">تحمّل الجلوكوز<br><span class="mini" style="font-weight:400">بعد ساعتين في المختبر · mg/dL</span></div>
+    <div class="rh" style="justify-content:center;color:#fff">التراكمي<br><span class="mini" style="font-weight:400">متوسط ٣ أشهر · %</span></div>
+    <div class="rh" style="color:#FF8A95">سكري</div><div style="background:#5A1C2C"><b>١٢٦ فأكثر</b></div><div style="background:#5A1C2C"><b>٢٠٠ فأكثر</b></div><div style="background:#5A1C2C"><b>٦٫٥٪ فأكثر</b></div>
+    <div class="rh">ما قبل السكري</div><div style="background:#5B4512"><b>١٠٠ إلى ١٢٥</b></div><div style="background:#5B4512"><b>١٤٠ إلى ١٩٩</b></div><div style="background:#5B4512"><b>٥٫٧ إلى ٦٫٤٪</b></div>
+    <div class="rh" style="color:var(--green)">طبيعي</div><div style="background:#0F4A35"><b>٧٠ إلى ٩٩</b></div><div style="background:#0F4A35"><b>أقل من ١٤٠</b></div><div style="background:#0F4A35"><b>أقل من ٥٫٧٪</b></div>
+    <div class="rh" style="color:var(--sky)">هبوط</div><div style="background:#12366B"><b>أقل من ٧٠</b></div><div style="background:transparent"></div><div style="background:transparent"></div>
+  </div>
+  <p class="mini">في اختبار تحمّل الجلوكوز يشرب الشخص ٧٥ غرامًا من الجلوكوز ويُقاس سكره بعد ساعتين. والتشخيص يكون بتحليل المختبر، ويحتاج عادة إلى نتيجة ثانية تؤكده، ولا يُعتمد على جهاز المنزل وحده.</p>
+</div>
+<div class="card quiz" style="margin-top:auto;border-color:var(--gold)">
+  <div class="qq">نتيجة السكر التراكمي ٦٪. ماذا تعني؟</div>
+  <div class="ops h"><button class="op">طبيعي</button><button class="op" data-ok>ما قبل السكري</button><button class="op">سكري</button></div>
+  <div class="ans"><b>صح.</b> من ٥٫٧٪ إلى ٦٫٤٪ ما قبل السكري، وهي فرصة للعودة بالحركة والغذاء وإنقاص الوزن.</div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 2 · نكتشفه مبكرًا</span><span class="dots"></span></div></footer></section><section class="slide" data-title="المشروبات وما قبل السكري"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <div><h1>كم ملعقة سكر في <em>مشروبك</em>؟</h1><p class="lead">الملعقة الصغيرة فيها نحو ٤ غرامات. والحد الأفضل في اليوم كله نحو ٦ ملاعق.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+    <div class="card ctr" style="padding:14px 8px;border-color:var(--red)"><b style="font-size:60px;color:var(--red);line-height:1">٩</b><p style="font-size:22px">ملاعق</p><p style="font-size:23px"><b>مشروب غازي</b></p><p class="mini">علبة ٣٣٠ مل</p></div>
+    <div class="card ctr" style="padding:14px 8px;border-color:var(--red)"><b style="font-size:60px;color:var(--red);line-height:1">٧</b><p style="font-size:22px">ملاعق</p><p style="font-size:23px"><b>مشروب طاقة</b></p><p class="mini">٢٥٠ مل</p></div>
+    <div class="card ctr" style="padding:14px 8px;border-color:var(--t2)"><b style="font-size:60px;color:var(--t2);line-height:1">٦</b><p style="font-size:22px">ملاعق</p><p style="font-size:23px"><b>عصير معلّب</b></p><p class="mini">٢٥٠ مل</p></div>
+    <div class="card ctr" style="padding:14px 8px;border-color:var(--t2)"><b style="font-size:60px;color:var(--t2);line-height:1">٥</b><p style="font-size:22px">ملاعق</p><p style="font-size:23px"><b>حليب بنكهة</b></p><p class="mini">٢٠٠ مل</p></div>
+    <div class="card ctr" style="padding:14px 8px;border-color:var(--green)"><b style="font-size:60px;color:var(--green);line-height:1">٠</b><p style="font-size:22px">صفر</p><p style="font-size:23px"><b>ماء</b></p><p class="mini">أي كمية</p></div>
+  </div>
+  <p><b class="k">علبة واحدة تتجاوز حد اليوم كله.</b> اجعل الماء مشروبك الأول. <span class="mini">الأرقام تقريبية وتختلف بين الأنواع (WHO وCDC).</span></p>
+</div>
+<div class="sec fill">
+  <div><h1>ما قبل السكري: <em>فرصة للعودة</em></h1><p class="lead">السكر أعلى من الطبيعي ولم يصل إلى حد السكري: الصائم ١٠٠ إلى ١٢٥، أو التراكمي ٥٫٧ إلى ٦٫٤٪. ويمكن غالبًا العودة إلى الطبيعي.</p></div>
+  <div class="g3">
+    <div class="stat card" style="flex-direction:column;align-items:flex-start;gap:6px"><b style="font-size:40px;color:var(--gold)">أكثر من ٨ من ١٠</b><p>مصابون به ولا يعلمون</p></div>
+    <div class="stat card" style="flex-direction:column;align-items:flex-start;gap:6px"><b style="font-size:40px;color:var(--red)">دون تغيير</b><p>يزيد خطر النوع الثاني</p></div>
+    <div class="stat card" style="flex-direction:column;align-items:flex-start;gap:6px"><b style="font-size:40px;color:var(--green)">ينخفض ٥٨٪</b><p>بخفض الوزن ٧٪ و١٥٠ دقيقة نشاط أسبوعيًا (DPP)</p></div>
+  </div>
+  <h2>خمس خطوات للوقاية</h2>
+  <div class="fill" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+    <div class="card ctr" style="padding:10px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:150px"><img src="assets/img/scale.webp" alt="" style="object-fit:contain"></div><p style="font-size:23px"><b>وزن صحي</b></p><p class="mini">حتى النقص البسيط يفيد</p></div>
+    <div class="card ctr" style="padding:10px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:150px"><img src="assets/img/walk.webp" alt="" style="object-fit:contain"></div><p style="font-size:23px"><b>تحرّك بانتظام</b></p><p class="mini">١٥٠ دقيقة أسبوعيًا: ٣٠ دقيقة ٥ أيام</p></div>
+    <div class="card ctr" style="padding:10px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:150px"><img src="assets/img/plate.webp" alt="" style="object-fit:contain"></div><p style="font-size:23px"><b>غذاء متوازن</b></p><p class="mini">أقل سكريات ودهون مشبعة</p></div>
+    <div class="card ctr" style="padding:10px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:150px"><img src="assets/img/nosmoke.webp" alt="" style="object-fit:contain"></div><p style="font-size:23px"><b>أقلع عن التدخين</b></p><p class="mini">يحمي قلبك وأوعيتك</p></div>
+    <div class="card ctr" style="padding:10px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:150px"><img src="assets/img/self-check.webp" alt="" style="object-fit:contain"></div><p style="font-size:23px"><b>افحص دوريًا</b></p><p class="mini">خاصة بعد ٣٥ أو مع عوامل الخطر</p></div>
+  </div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 2 · نكتشفه مبكرًا</span><span class="dots"></span></div></footer></section><section class="slide" data-title="أدوات السكري والحقن"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div><h1>أدوات حديثة: <em>هل تعرفها؟</em></h1><p class="lead">المس الجواب تحت كل صورة.</p></div>
+<div class="g2" style="align-items:start">
+  <div class="card quiz" style="padding:12px;gap:8px"><div class="pic" style="height:120px"><img src="assets/img/real/cgm.webp" alt=""><span class="cr">Thirunavukkarasye-Raveendran · CC BY 4.0</span></div>
+    <div class="qq" style="font-size:25px">ما هذا القرص الأبيض على الذراع؟</div>
+    <div class="ops h" style="gap:6px"><button class="op" style="font-size:20px;min-height:54px;padding:4px">لصقة جروح</button><button class="op" data-ok style="font-size:20px;min-height:54px;padding:4px">حسّاس السكر</button><button class="op" style="font-size:20px;min-height:54px;padding:4px">ساعة ذكية</button></div>
+    <div class="ans" style="font-size:20px"><b>حسّاس السكر المستمر.</b> يُلصق على الذراع ١٠ إلى ١٤ يومًا، وتحته إبرة دقيقة جدًا تقيس السكر كل بضع دقائق، ويرسل القراءة إلى الجوال وينبّه إذا هبط أو ارتفع.</div></div>
+  <div class="card quiz" style="padding:12px;gap:8px"><div class="pic" style="height:120px"><img src="assets/img/real/pens.webp" alt=""><span class="cr">Marius Vassnes · CC BY-SA 4.0</span></div>
+    <div class="qq" style="font-size:25px">تشبه الأقلام، لكنها لا تكتب. ما هي؟</div>
+    <div class="ops h" style="gap:6px"><button class="op" style="font-size:20px;min-height:54px;padding:4px">أقلام تلوين</button><button class="op" data-ok style="font-size:20px;min-height:54px;padding:4px">أقلام إنسولين</button><button class="op" style="font-size:20px;min-height:54px;padding:4px">مقاييس حرارة</button></div>
+    <div class="ans" style="font-size:20px"><b>أقلام الإنسولين.</b> يدير المصاب الزر ليحدد جرعته ثم يحقنها، بإبرة جديدة قصيرة ورفيعة لكل حقنة. نوع سريع مع الوجبات، ونوع أطول مفعولًا يغطي اليوم.</div></div>
+  <div class="card quiz" style="padding:12px;gap:8px"><div class="pic" style="height:120px"><img src="assets/img/real/pump.webp" alt=""><span class="cr">MallardTV · CC0</span></div>
+    <div class="qq" style="font-size:25px">جهاز صغير يلازم صاحبه. ما وظيفته؟</div>
+    <div class="ops h" style="gap:6px"><button class="op" data-ok style="font-size:20px;min-height:54px;padding:4px">يضخ الإنسولين</button><button class="op" style="font-size:20px;min-height:54px;padding:4px">يقيس الضغط</button><button class="op" style="font-size:20px;min-height:54px;padding:4px">يعدّ الخطوات</button></div>
+    <div class="ans" style="font-size:20px"><b>مضخة الإنسولين.</b> بحجم الكف، تعطي الإنسولين طوال اليوم عبر أنبوب رفيع تحت الجلد يُغيَّر كل يومين أو ثلاثة، وقبل الوجبة يضغط صاحبها زرًا ليأخذ جرعتها.</div></div>
+  <div class="card quiz" style="padding:12px;gap:8px"><div class="pic" style="height:120px"><img src="assets/img/real/dates.webp" alt=""><span class="cr">Douglas P. Perkins · CC BY-SA 3.0</span></div>
+    <div class="qq" style="font-size:25px">هبط سكره، ومعه ٣ تمرات صغيرة. هل تكفي للبداية؟</div>
+    <div class="ops h" style="gap:6px"><button class="op" data-ok style="font-size:20px;min-height:54px;padding:4px">نعم، تكفي</button><button class="op" style="font-size:20px;min-height:54px;padding:4px">لا، يحتاج ١٠</button></div>
+    <div class="ans" style="font-size:20px"><b>قاعدة ١٥ و١٥.</b> ٣ تمرات صغيرة فيها نحو ١٥ غرامًا من السكر، ومثلها نصف كوب عصير. يأكلها، وينتظر ١٥ دقيقة، ثم يقيس. إذا بقي أقل من ٧٠ يكرر.</div></div>
+</div>
+<div class="sec fill">
+  <h2>أين يُحقن <em>الإنسولين</em>؟</h2>
+  <p style="font-size:24px">في الدهون تحت الجلد، لا في العضلة. وتختلف سرعة امتصاصه من مكان إلى آخر.</p>
+  <div class="row">
+    <div class="pic" style="flex:.8;background:#E7F0FF;height:300px"><img src="assets/img/real/abdomen.webp" alt=""><span class="cr">Marcus Martell · CC0</span></div>
+    <div style="flex:1.2;display:grid;gap:8px;align-content:start">
+      <div class="st"><i>١</i><p><b>البطن</b>الأسرع امتصاصًا. ابتعد ٥ سم عن السرة.</p></div>
+      <div class="st"><i>٢</i><p><b>أعلى الذراع من الخلف</b>امتصاص متوسط. قد تحتاج إلى من يساعدك.</p></div>
+      <div class="st"><i>٣</i><p><b>الفخذ</b>الأمامي الخارجي بعيدًا عن الركبة. أبطأ.</p></div>
+      <div class="st"><i>٤</i><p><b>أعلى الأرداف</b>العلوي الخارجي. الأبطأ امتصاصًا.</p></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card" style="border-color:var(--red);padding:14px 20px"><p><b style="color:#FF8A95">لا تحقن هنا</b><br><span style="font-size:23px">حول السرة، أو فوق ندبة أو شامة، أو كدمة أو جلد ملتهب، أو كتلة تحت الجلد.</span></p></div>
+    <div class="card" style="border-color:var(--green);padding:14px 20px"><p><b style="color:#7FF0B9">غيّر الموضع كل مرة</b><br><span style="font-size:23px">باتجاه عقارب الساعة، وابتعد إصبعين عن آخر حقنة، حتى لا تتكون كتل تخرب الامتصاص.</span></p></div>
+  </div>
+</div>
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 2 · نكتشفه مبكرًا</span><span class="dots"></span></div></footer></section></div>
+<script>(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const stage = $('#stage'), slides = $$('.slide');
+  let cur = 0;
+  function fit() { const k = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+  fit(); addEventListener('resize', fit);
+  // footer dots
+  $$('.ft .dots').forEach(d => d.innerHTML = slides.map(() => '<i></i>').join(''));
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    $$('.slide.on .ft .dots i').forEach((d, k) => d.classList.toggle('on', k === cur));
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function reset(s) { s.querySelectorAll('.quiz').forEach(q => { q.classList.remove('done'); q.querySelectorAll('.op').forEach(o => o.classList.remove('ok', 'no')); }); s.querySelectorAll('.myth').forEach(m => m.classList.remove('flip')); }
+  const next = () => { if (cur === slides.length - 1) { slides.forEach(reset); show(0); } else show(cur + 1); };
+  const prev = () => show(cur - 1);
+  $$('.ft .nx').forEach(b => b.addEventListener('click', next));
+  $$('.ft .pv').forEach(b => b.addEventListener('click', prev));
+  addEventListener('keydown', e => {
+    if (['ArrowLeft', 'Space', 'PageDown', 'Enter', 'ArrowDown'].includes(e.code)) { e.preventDefault(); next(); }
+    else if (['ArrowRight', 'PageUp', 'ArrowUp', 'Backspace'].includes(e.code)) { e.preventDefault(); prev(); }
+    else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+    else if (e.code === 'Home') show(0);
+  });
+  // swipe
+  let sx = null;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 80) dx < 0 ? next() : prev(); sx = null; });
+  // tap questions: every option answers; data-ok marks the right one (a quiz with data-all="1" accepts any option)
+  $$('.quiz').forEach(q => q.querySelectorAll('.op').forEach(o => o.addEventListener('click', () => {
+    if (q.classList.contains('done')) return;
+    q.classList.add('done');
+    q.querySelectorAll('.op').forEach(x => { if (x.dataset.ok != null || q.dataset.all) x.classList.add('ok'); });
+    if (o.dataset.ok == null && !q.dataset.all) o.classList.add('no');
+  })));
+  $$('.myth').forEach(m => m.addEventListener('click', () => m.classList.toggle('flip')));
+  const h = parseInt(location.hash.slice(1)); show(h > 0 ? h - 1 : 0);
+})();
+</script></body></html>

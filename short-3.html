@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكّرنا وعي · الركن 3: نعيش معه بأمان</title><meta name="theme-color" content="#070A26">
+<style>@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Black.woff2) format("woff2");font-weight:900}
+:root{--bg:#070A2E;--card:#141B66;--card2:#1B2480;--line:rgba(255,255,255,.12);--ink:#F4F7FF;--mute:#C3CAEE;--pink:#FF5DB1;--pink2:#CC338B;--sky:#4FB3FF;--gold:#FFC94D;--green:#2ECC8F;--red:#FF6B6B;--t1:#4FB3FF;--t2:#FF9B42;--gd:#B98CFF;--pre:#FFC94D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#04061C;color:var(--ink);font-family:"Thmanyah Sans",Tahoma,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center;overflow:hidden;
+  background:radial-gradient(90% 50% at 50% 0%,#1B2C9A 0%,#0D1462 45%,#070A2E 100%)}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s}
+/* header and footer */
+.hd{flex:none;height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:2px solid var(--line);background:rgba(5,8,40,.55)}
+.hd .lg{display:flex;align-items:center;gap:26px}
+.hd .lg img{height:62px}
+.hd .lg i{width:2px;height:48px;background:var(--line)}
+.hd .brand{height:58px}
+.ft{flex:none;height:104px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;border-top:2px solid var(--line);background:rgba(5,8,40,.55)}
+.ft .nav{display:flex;gap:16px}
+.ft .nav button{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--pink);box-shadow:0 6px 0 var(--pink2)}
+.ft .nav button.pv{background:rgba(255,255,255,.1);box-shadow:none;border:2px solid var(--line)}
+.ft .nav svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ft .where{font-size:24px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:18px}
+.ft .dots{display:flex;gap:10px}
+.ft .dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ft .dots i.on{background:var(--pink);width:40px;border-radius:9px}
+/* body */
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:26px;padding:34px 48px}
+h1{font-size:58px;font-weight:900;line-height:1.15}
+h1 em,h2 em{font-style:normal;color:var(--pink)}
+h2{font-size:42px;font-weight:900;line-height:1.2}
+.lead{font-size:27px;color:var(--mute);line-height:1.45;margin-top:6px}
+.sec{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:24px 28px}
+.row{display:flex;gap:18px}.row>*{flex:1;min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+p,li{font-size:26px;line-height:1.45}
+b.k{color:var(--gold)}
+.tag{display:inline-block;padding:6px 18px;border-radius:999px;font-weight:900;font-size:22px}
+.cr{position:absolute;bottom:6px;left:10px;font-size:13px;color:rgba(255,255,255,.7);direction:ltr;background:rgba(0,0,0,.45);padding:1px 8px;border-radius:6px}
+/* corner title band */
+.corner{display:flex;align-items:center;gap:34px;padding:28px 34px;border-radius:36px;background:linear-gradient(135deg,#1E2BA0,#121A6B);border:2px solid var(--line)}
+.corner .num{flex:none;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;font-size:130px;font-weight:900;line-height:1;border:10px solid var(--kc);color:#fff}
+.corner small{display:block;font-size:26px;color:var(--kc);font-weight:900}
+.corner b{display:block;font-size:76px;font-weight:900;line-height:1.1}
+.corner .path{display:flex;gap:12px;margin-top:14px}
+.corner .path i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;background:rgba(255,255,255,.1)}
+.corner .path i.on{background:var(--kc);color:#06103A}
+/* tap questions */
+.quiz{display:flex;flex-direction:column;gap:14px}
+.quiz .qq{font-size:34px;font-weight:900;line-height:1.3}
+.ops{display:flex;flex-direction:column;gap:12px}
+.ops.h{flex-direction:row}.ops.h>*{flex:1}
+.op{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:12px 20px;border-radius:22px;background:var(--card2);border:3px solid rgba(255,255,255,.16);font-size:27px;font-weight:700;text-align:center;transition:background .2s,border-color .2s,opacity .2s}
+.op:active{transform:scale(.98)}
+.quiz.done .op{opacity:.4}
+.quiz.done .op.ok{opacity:1;background:#167A50;border-color:#7FF0B9}
+.quiz.done .op.no{opacity:1;background:#9B2B3A;border-color:#FFB3B6}
+.ans{display:none;padding:18px 22px;border-radius:20px;background:rgba(46,204,143,.14);border:2px solid rgba(127,240,185,.45);font-size:26px;line-height:1.45}
+.ans b{color:#7FF0B9}
+.quiz.done .ans{display:block;animation:up .3s}
+.hint{font-size:22px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.hint:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px rgba(255,93,177,.25)}
+.quiz.done .hint{display:none}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+/* stats */
+.stat{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:24px}
+.stat b{font-size:84px;font-weight:900;line-height:1;direction:ltr;white-space:nowrap}
+.stat b small{font-size:30px}
+.stat p{font-size:26px;line-height:1.35}
+/* numbered steps */
+.steps{display:grid;gap:12px}
+.st{display:flex;gap:16px;align-items:flex-start}
+.st>i{flex:none;font-style:normal;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:26px;background:var(--pink);color:#fff}
+.st p{font-size:28px}
+.st p b{display:block;font-size:31px}
+/* types table */
+.tt{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:8px}
+.tt>div{padding:14px 16px;border-radius:16px;font-size:24px;line-height:1.38;background:var(--card)}
+.tt .rh{background:transparent;font-weight:900;font-size:23px;color:var(--gold);display:flex;align-items:center;padding:8px 4px}
+.tt .ch{padding:0;background:transparent;text-align:center}
+.tt .ch img{width:100%;height:250px;object-fit:contain;object-position:50% 100%;display:block}
+.tt .ch b{display:block;margin-top:6px;padding:8px;border-radius:14px;font-size:26px;font-weight:900;color:#06103A}
+.tt .c1{border-top:4px solid var(--t1)}.tt .c2{border-top:4px solid var(--t2)}.tt .c3{border-top:4px solid var(--gd)}
+/* cases */
+.case{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px;background:var(--card);border:2px solid var(--line)}
+.case .top{display:flex;gap:14px;align-items:center}
+.case .top img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#E7F0FF;flex:none}
+.case .top b{font-size:28px;font-weight:900}
+.case ul{list-style:none;display:grid;gap:4px}
+.case li{font-size:21px;line-height:1.35;padding-inline-start:20px;position:relative}
+.case li:before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.case .ops{gap:8px}.case .op{min-height:58px;font-size:22px;padding:6px 8px;border-radius:16px}
+.case .ans{font-size:21px;padding:12px 14px}
+/* lists with icons */
+.chk{list-style:none;display:grid;gap:10px}
+.chk li{display:flex;gap:12px;align-items:flex-start;font-size:24px}
+.chk li:before{content:"";flex:none;width:14px;height:14px;margin-top:12px;border-radius:50%;background:var(--c,var(--pink))}
+.pic{position:relative;border-radius:24px;overflow:hidden;background:#E7F0FF}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.mini{font-size:21px;color:var(--mute);line-height:1.4}
+.ctr{text-align:center}
+.myth{perspective:1200px;height:220px}
+.myth .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.myth.flip .in{transform:rotateY(180deg)}
+.myth .f{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--card2);border:2px solid var(--line)}
+.myth .f p{font-size:23px;line-height:1.35}
+.myth .f.b{transform:rotateY(180deg);background:#5A1C2C;border-color:#FF8A95}
+.myth .f.b.y{background:#0F5A3B;border-color:#7FF0B9}
+.myth .f.b p{font-size:20px}
+.myth .badge{align-self:flex-start;font-size:20px;font-weight:900;padding:2px 14px;border-radius:999px;background:var(--red);color:#fff}
+.myth .f.b.y .badge{background:var(--green);color:#06301F}
+.myth .front .num{font-size:20px;color:var(--gold);font-weight:900}
+/* big corner title (first slide of each screen) */
+.corner.big{flex-direction:column;text-align:center;gap:22px;padding:44px 34px}
+.corner.big .num{width:300px;height:300px;font-size:210px;border-width:14px}
+.corner.big small{font-size:32px}
+.corner.big b{font-size:104px}
+.corner.big .path{justify-content:center}
+.corner.big .path i{width:60px;height:60px;font-size:28px}
+.fill{flex:1;min-height:0}
+.tt.big>div{font-size:28px;padding:18px 16px}.tt.big>div b{font-size:30px}.tt.big .rh{font-size:27px}
+.g2.fill>.card,.g3.fill>.card{display:flex;flex-direction:column;justify-content:center}
+.g3.fill .chk li{font-size:27px}
+.g2.fill>.card p{font-size:27px!important}
+.myth .f p{font-size:26px}.myth .f.b p{font-size:22px}
+</style></head>
+<body><div id="stage"><section class="slide" data-title="البداية ويوم أبو سعد"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="corner" style="--kc:var(--gold)">
+  <div class="num">3</div>
+  <div><small>الركن 3 من 3</small><b>نعيش معه بأمان</b><div class="path"><i class="on">1</i><i class="on">2</i><i class="on">3</i></div></div>
+</div>
+<div><h1>يوم مع <em>أبو سعد</em></h1><p class="lead">عنده سكري من عشر سنوات، ويعمل ويخرج مع أهله مثل أي شخص. السر في عادات صغيرة كل يوم.</p></div>
+<div class="fill" style="display:grid;grid-template-rows:repeat(5,1fr);gap:12px">
+  <div class="card" style="display:flex;gap:20px;align-items:center;padding:12px 18px"><img src="assets/img/abu-7am.webp" alt="" style="width:190px;height:100%;max-height:220px;object-fit:cover;border-radius:18px;flex:none"><div><span class="tag" style="background:var(--gold);color:#3A2700">٧ صباحًا</span><p style="margin-top:6px"><b>يقيس سكره ويفطر.</b> يقيس السكر قبل الفطور كما وصف له طبيبه، ويأكل فطورًا فيه بروتين وحبوب كاملة، ويأخذ دواءه في وقته.</p></div></div>
+  <div class="card" style="display:flex;gap:20px;align-items:center;padding:12px 18px"><img src="assets/img/abu-1pm.webp" alt="" style="width:190px;height:100%;max-height:220px;object-fit:cover;border-radius:18px;flex:none"><div><span class="tag" style="background:var(--gold);color:#3A2700">١ ظهرًا</span><p style="margin-top:6px"><b>غداء في طبق متوازن.</b> نصف الطبق خضار، وربعه بروتين، وربعه نشويات. ويشرب الماء بدل العصير والمشروبات الغازية.</p></div></div>
+  <div class="card" style="display:flex;gap:20px;align-items:center;padding:12px 18px"><img src="assets/img/abu-5pm.webp" alt="" style="width:190px;height:100%;max-height:220px;object-fit:cover;border-radius:18px;flex:none"><div><span class="tag" style="background:var(--gold);color:#3A2700">٥ عصرًا</span><p style="margin-top:6px"><b>يمشي نصف ساعة.</b> المشي يساعد على خفض السكر. ويحمل معه ٣ تمرات أو عصيرًا صغيرًا تحسبًا للهبوط.</p></div></div>
+  <div class="card" style="display:flex;gap:20px;align-items:center;padding:12px 18px"><img src="assets/img/abu-9pm.webp" alt="" style="width:190px;height:100%;max-height:220px;object-fit:cover;border-radius:18px;flex:none"><div><span class="tag" style="background:var(--gold);color:#3A2700">٩ مساءً</span><p style="margin-top:6px"><b>يفحص قدميه.</b> ينظر إلى قدميه وبين الأصابع، ويجففهما ويرطبهما، ولا يضع الكريم بين الأصابع.</p></div></div>
+  <div class="card" style="display:flex;gap:20px;align-items:center;padding:12px 18px"><img src="assets/img/abu-11pm.webp" alt="" style="width:190px;height:100%;max-height:220px;object-fit:cover;border-radius:18px;flex:none"><div><span class="tag" style="background:var(--gold);color:#3A2700">١١ ليلًا</span><p style="margin-top:6px"><b>ينام مبكرًا.</b> النوم الكافي، ٧ ساعات أو أكثر، يساعد الجسم على ضبط السكر.</p></div></div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section><section class="slide" data-title="هبوط السكر وارتفاعه"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <h1>أبو فهد <em>هبط سكره</em>. كيف تساعده؟</h1>
+  <div class="row">
+    <div class="pic" style="flex:.7;height:300px"><img src="assets/img/hypo.webp" alt=""></div>
+    <div class="card quiz" style="flex:1.3;padding:18px 22px;gap:10px">
+      <p style="font-size:24px">أخذ جرعة الإنسولين، ثم تأخر عن الغداء. عنده: <b class="k">رجفة، وتعرّق، ودوار، وجوع شديد</b>. هو واعٍ ويستطيع البلع. ماذا تعطيه؟</p>
+      <div class="g2" style="gap:8px"><button class="op" style="min-height:60px;font-size:23px">جرعة إنسولين أخرى</button><button class="op" data-ok style="min-height:60px;font-size:23px">نصف كوب عصير أو ٣ تمرات</button><button class="op" style="min-height:60px;font-size:23px">ماء</button><button class="op" style="min-height:60px;font-size:23px">ننتظر موعد الطعام</button></div>
+      <div class="ans" style="font-size:22px"><b>١٥ غرامًا من السكر السريع.</b> الإنسولين يزيد الهبوط، والماء لا يرفع السكر، والانتظار خطر.</div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card" style="border-color:var(--gold)"><p><b style="color:var(--gold);font-size:28px">قاعدة ١٥ في ١٥</b></p>
+      <div class="steps" style="gap:6px;margin-top:8px">
+        <div class="st"><i style="width:40px;height:40px;font-size:21px">١</i><p style="font-size:23px">تناول ١٥ غرامًا من السكر السريع</p></div>
+        <div class="st"><i style="width:40px;height:40px;font-size:21px">٢</i><p style="font-size:23px">انتظر ١٥ دقيقة، ثم قِس السكر</p></div>
+        <div class="st"><i style="width:40px;height:40px;font-size:21px">٣</i><p style="font-size:23px">إذا بقي أقل من ٧٠ فكرّر</p></div>
+        <div class="st"><i style="width:40px;height:40px;font-size:21px">٤</i><p style="font-size:23px">إذا ارتفع فتناول وجبة خفيفة</p></div>
+      </div></div>
+    <div class="card" style="border-color:var(--red);background:#3A1426"><p><b style="color:#FF8A95;font-size:28px">وإذا فقد الوعي؟</b></p>
+      <ul class="chk" style="--c:var(--red);margin-top:8px"><li style="font-size:23px"><span>اتصل بالإسعاف <b>997</b> فورًا</span></li><li style="font-size:23px"><span>لا تضع شيئًا في فمه، فقد يختنق</span></li><li style="font-size:23px"><span>ضعه على جنبه وراقب تنفسه</span></li><li style="font-size:23px"><span>أعطه الجلوكاجون إن توفر وكنت تعرف استخدامه</span></li></ul></div>
+  </div>
+</div>
+<div class="sec fill">
+  <div><h2>وماذا إذا <em>ارتفع السكر</em>؟</h2><p class="lead">علاماته: عطش شديد، وكثرة تبول، وتعب، وتشوش في الرؤية.</p></div>
+  <div class="g3 fill">
+    <div class="card" style="border-color:var(--green)"><p><b style="color:#7FF0B9;font-size:29px">افعل</b></p><ul class="chk" style="--c:var(--green);margin-top:8px"><li><span>اشرب الماء بكثرة</span></li><li><span>خذ دواءك كما وصفه الطبيب</span></li><li><span>قِس سكرك بانتظام</span></li></ul></div>
+    <div class="card" style="border-color:var(--t2)"><p><b style="color:var(--t2);font-size:29px">لا تفعل</b></p><ul class="chk" style="--c:var(--t2);margin-top:8px"><li><span>لا تزد جرعتك دون خطة طبيبك</span></li><li><span>لا تشرب العصير والمشروبات الغازية</span></li><li><span>لا توقف دواءك</span></li></ul></div>
+    <div class="card" style="border-color:var(--red);background:#3A1426"><p><b style="color:#FF8A95;font-size:29px">إلى الطوارئ فورًا</b></p><ul class="chk" style="--c:var(--red);margin-top:8px"><li><span>غثيان وتقيؤ</span></li><li><span>تنفس سريع، أو رائحة فم كالفاكهة</span></li><li><span>نعاس شديد أو تشوش ذهني</span></li><li><span>بقاء السكر فوق ٣٠٠ رغم العلاج</span></li></ul></div>
+  </div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section><section class="slide" data-title="الأوعية والأعضاء"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <div><h1>لماذا يضر <em>السكر المرتفع</em>؟</h1><p class="lead">لأنه يمر بكل أوعية الجسم. ومع السنين يؤذي جدرانها فتضيق.</p></div>
+  <div class="g2">
+    <div class="card" style="padding:12px;border-color:var(--green)"><div class="pic" style="height:230px"><img src="assets/img/vessel-healthy.webp" alt=""></div><p style="margin-top:8px"><b style="color:#7FF0B9">وعاء سليم</b><br>جدار أملس، والدم يمر بسهولة.</p></div>
+    <div class="card" style="padding:12px;border-color:var(--red)"><div class="pic" style="height:230px"><img src="assets/img/vessel-damaged.webp" alt=""></div><p style="margin-top:8px"><b style="color:#FF8A95">بعد سنوات من السكر المرتفع</b><br>جدار متضرر وترسبات، والدم يمر بصعوبة.</p></div>
+  </div>
+  <div class="g2">
+    <div class="card"><p><b class="k">الأوعية الكبيرة</b><br>القلب والدماغ والساقان</p></div>
+    <div class="card"><p><b class="k">الأوعية الدقيقة</b><br>العينان والكليتان والأعصاب</p></div>
+  </div>
+</div>
+<div class="sec fill">
+  <div><h2>أين يظهر الأثر؟ <em>وما الفحص الذي يحمي؟</em></h2><p class="lead">يحميها ضبط السكر، وتحليل التراكمي كل ٣ إلى ٦ أشهر، وفحص كل عضو في موعده.</p></div>
+  <div class="g2 fill">
+    <div class="card"><p><b style="font-size:29px">العين</b><br>تتضرر أوعية الشبكية، وقد يضعف البصر.</p><p style="color:#7FF0B9;margin-top:6px">فحص قاع العين كل سنة</p></div>
+    <div class="card"><p><b style="font-size:29px">الفم والأسنان</b><br>تلتهب اللثة وتنزف بسهولة.</p><p style="color:#7FF0B9;margin-top:6px">تنظيف الأسنان مرتين يوميًا وزيارة الطبيب</p></div>
+    <div class="card"><p><b style="font-size:29px">القلب والشرايين</b><br>يزيد خطر جلطات القلب والدماغ.</p><p style="color:#7FF0B9;margin-top:6px">الضغط والوزن كل مراجعة، والكوليسترول كل سنة</p></div>
+    <div class="card"><p><b style="font-size:29px">الكلى</b><br>تضعف وظيفتها ببطء ودون ألم.</p><p style="color:#7FF0B9;margin-top:6px">تحليل الكلى كل سنة</p></div>
+    <div class="card"><p><b style="font-size:29px">الأعصاب</b><br>يبدأ بتنميل ووخز، ثم يضعف الإحساس.</p><p style="color:#7FF0B9;margin-top:6px">فحص الإحساس كل سنة، وأبلغ طبيبك بأي تنميل</p></div>
+    <div class="card"><p><b style="font-size:29px">القدم</b><br>جروح لا يشعر بها المصاب ولا تلتئم بسهولة.</p><p style="color:#7FF0B9;margin-top:6px">افحصهما كل يوم، وعند الطبيب كل سنة</p></div>
+  </div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section><section class="slide" data-title="القدم السكرية"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <div><h1>ما هي <em>القدم السكرية</em>؟</h1><p class="lead">جرح أو تلف في قدم المصاب بالسكري، سببه ضعف الأعصاب أو ضعف وصول الدم.</p></div>
+  <div class="row">
+    <div class="card ctr" style="flex:.6;padding:10px"><div class="pic" style="height:250px;background:#fff"><img src="assets/img/foot-healthy.webp" alt="" style="object-fit:contain"></div><p style="font-size:22px"><b>قدم سليمة</b></p></div>
+    <div class="card ctr" style="flex:.6;padding:10px"><div class="pic" style="height:250px;background:#fff"><img src="assets/img/foot-affected.webp" alt="" style="object-fit:contain"></div><p style="font-size:22px"><b>قدم متأثرة بالسكري</b></p></div>
+    <div class="steps" style="flex:1.3;gap:8px">
+      <div class="st"><i>١</i><p style="font-size:23px">تضعف الأعصاب فلا يشعر المصاب بالألم أو الحرارة.</p></div>
+      <div class="st"><i>٢</i><p style="font-size:23px">تضيق الأوعية فيقل الدم الذي يساعد الجرح على الالتئام.</p></div>
+      <div class="st"><i>٣</i><p style="font-size:23px">يُصاب بجرح لا ينتبه له قد يلتهب ويتعمق، وإهماله قد ينتهي بالبتر.</p></div>
+      <div class="st"><i>٤</i><p style="font-size:23px"><b style="font-size:24px;display:inline">الفحص اليومي يحمي القدم.</b> اكتشاف الجرح وعلاجه مبكرًا يقلل خطر البتر كثيرًا.</p></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="display:flex;gap:26px;align-items:center;background:#3A1426;border-color:var(--red)">
+  <b style="font-size:60px;color:#FF8A95;white-space:nowrap;line-height:1">كل ٢٠ ثانية</b>
+  <p style="font-size:24px">يفقد شخص في العالم قدمه أو جزءًا من ساقه بسبب السكري. وأغلب حالات البتر، نحو <b class="k">٨٥٪</b>، تبدأ بقرحة في القدم. ويمكن منع كثير منها بالفحص والعناية.</p>
+</div>
+<div class="sec">
+  <h2>ست عادات <em>تحمي قدميك</em></h2>
+  <div class="g3" style="gap:10px">
+    <div class="card" style="padding:14px 16px"><p style="font-size:23px"><b>افحصهما كل يوم</b><br>الأعلى والأسفل وبين الأصابع، واستعن بمرآة</p></div>
+    <div class="card" style="padding:14px 16px"><p style="font-size:23px"><b>اغسلهما بماء فاتر</b><br>وجففهما جيدًا، خاصة بين الأصابع</p></div>
+    <div class="card" style="padding:14px 16px"><p style="font-size:23px"><b>رطّب الجلد</b><br>وتجنّب وضع الكريم بين الأصابع</p></div>
+    <div class="card" style="padding:14px 16px"><p style="font-size:23px"><b>قص الأظافر باستقامة</b><br>ولا تقص زواياها</p></div>
+    <div class="card" style="padding:14px 16px"><p style="font-size:23px"><b>البس حذاءً مريحًا</b><br>تفقّده من الداخل، ولا تمشِ حافيًا</p></div>
+    <div class="card" style="padding:14px 16px;border-color:var(--red)"><p style="font-size:23px"><b style="color:#FF8A95">جرح أو احمرار أو تورم؟</b><br>راجع الطبيب في اليوم نفسه</p></div>
+  </div>
+</div>
+<div class="sec fill">
+  <h2>مواقف يومية <em>تؤذي القدم</em></h2>
+  <div class="g2 fill" style="gap:10px">
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>المشي حافيًا على الرخام أو الرمل الحار</b><br>في الحرم أو على الشاطئ. قد يحترق الجلد دون أن يشعر.</p></div>
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>تدفئة القدم بالمدفأة أو بالماء الحار</b><br>جرّب حرارة الماء بيدك أو بمرفقك، لا بقدمك.</p></div>
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>إزالة الجلد السميك أو مسمار القدم بنفسك</b><br>بالشفرة أو المقص أو اللصقات. يعالجه الطبيب.</p></div>
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>حذاء جديد ضيق لساعات طويلة</b><br>البسه ساعة أو ساعتين في البداية، ثم افحص قدمك.</p></div>
+  </div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section><section class="slide" data-title="افحص قدمك"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div><h1>افحص قدمك <em>في دقيقة</em></h1><p class="lead">ست أماكن تنظر إليها كل يوم. تحتاج إلى إضاءة جيدة ومرآة، أو اطلب من أحد أهلك أن ينظر معك.</p></div>
+<div class="g2" style="gap:12px">
+  <div class="card" style="display:flex;gap:14px;padding:12px"><img src="assets/img/foot-toes.webp" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:16px;flex:none"><div><p style="font-size:24px"><b>١. بين الأصابع</b></p><p style="font-size:20px">ابحث عن جلد أبيض رطب، أو تشقق، أو احمرار. جفّف ما بين الأصابع جيدًا بعد الغسل، والفطريات تحتاج علاجًا من الصيدلي أو الطبيب.</p></div></div>
+  <div class="card" style="display:flex;gap:14px;padding:12px"><img src="assets/img/foot-nail.webp" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:16px;flex:none"><div><p style="font-size:24px"><b>٢. الأظافر</b></p><p style="font-size:20px">ظفر يدخل في الجلد، أو احمرار وتورم حوله، أو ظفر سميك تغيّر لونه. قصه مستقيمًا ولا تتعمق في الزوايا، وإن كان محمرًا أو يؤلم فراجع المختص.</p></div></div>
+  <div class="card" style="display:flex;gap:14px;padding:12px"><img src="assets/img/foot-mirror.webp" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:16px;flex:none"><div><p style="font-size:24px"><b>٣. الباطن والكعب</b></p><p style="font-size:20px">فقاعة، أو جلد سميك، أو مسمار، أو تشققات. استعن بالمرآة. لا تزل المسمار بنفسك ولا بشفرة، ورطّب الكعب كل يوم.</p></div></div>
+  <div class="card" style="display:flex;gap:14px;padding:12px"><img src="assets/img/foot-hurt.webp" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:16px;flex:none"><div><p style="font-size:24px"><b>٤. أي جرح، حتى لو صغير</b></p><p style="font-size:20px">قد لا تشعر به أبدًا. اغسله بلطف وغطّه بشاش نظيف وأخبر طبيبك. وإن لم يتحسن خلال أيام، أو فيه صديد أو رائحة، فراجع فورًا.</p></div></div>
+  <div class="card" style="display:flex;gap:14px;padding:12px"><img src="assets/img/foot-check.webp" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:16px;flex:none"><div><p style="font-size:24px"><b>٥. اللون والحرارة</b></p><p style="font-size:20px">قارن بين القدمين: هل إحداهما حمراء، أو أسخن، أو متورمة، أو لونها داكن؟ إن وجدت ذلك فراجع الطبيب في اليوم نفسه.</p></div></div>
+  <div class="card" style="display:flex;gap:14px;padding:12px;border-color:var(--gold)"><img src="assets/img/gen/monofilament.webp" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:16px;flex:none"><div><p style="font-size:24px"><b>٦. الإحساس: اختبار اللمس</b></p><p style="font-size:20px">أغمض عينيك، ويلمس شخص بطرف إصبعه رأس الإصبع الأول والثالث والخامس في كل قدم لثانية أو ثانيتين. إن لم تشعر بلمستين أو أكثر من الست فأخبر طبيبك.</p></div></div>
+</div>
+<div class="card" style="background:rgba(255,201,77,.12);border-color:var(--gold);padding:14px 22px"><p><b class="k">دورك الآن:</b> جرّب اختبار اللمس مع من معك: ست لمسات في عشر ثوانٍ.</p></div>
+<div class="sec fill">
+  <div><h2>متى تراجع الطبيب <em>في اليوم نفسه</em>؟</h2><p class="lead">لا تنتظر الألم، فالقدم المتأثرة قد لا تشعر به.</p></div>
+  <div class="g2" style="gap:10px">
+    <div class="card" style="padding:14px 18px;border-color:var(--red)"><p style="font-size:23px"><b>جرح أو تشقق لا يلتئم</b><br>حتى لو كان صغيرًا، أو في أسفل القدم.</p></div>
+    <div class="card" style="padding:14px 18px;border-color:var(--red)"><p style="font-size:23px"><b>احمرار أو سخونة أو تورم</b><br>في جزء من القدم أو فيها كلها.</p></div>
+    <div class="card" style="padding:14px 18px;border-color:var(--red)"><p style="font-size:23px"><b>تغيّر لون الجلد</b><br>إلى الأزرق أو الأسود.</p></div>
+    <div class="card" style="padding:14px 18px;border-color:var(--red)"><p style="font-size:23px"><b>صديد أو رائحة</b><br>من جرح، أو من تحت الظفر.</p></div>
+  </div>
+  <div class="card" style="border-color:var(--green)"><p style="font-size:24px"><b style="color:#7FF0B9">وفحص الطبيب مرة في السنة على الأقل:</b> يلمس القدم بخيط نايلون رفيع ليختبر الإحساس، ويتحسس النبض، ويفحص الحذاء. ومن عنده جرح سابق يُفحص أكثر.</p></div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section><section class="slide" data-title="السند ورمضان والحج والسفر"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div class="sec">
+  <div><h1>قريبك عنده سكري. <em>كيف تكون سندًا له؟</em></h1><p class="lead">السكري لا ينتقل بالعدوى، والنوع الأول لا يحدث بسبب أكل الحلويات.</p></div>
+  <div class="g2" style="gap:10px">
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>لا تستغرب جهازه أو إبرته</b><br>قد يقيس سكره أو يأخذ الإنسولين أمامك في أي مكان، وهذا جزء من علاجه.</p></div>
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>اعرف علامات الهبوط</b><br>رجفة، وتعرّق، ودوخة، وتغيّر مفاجئ في تصرفه.</p></div>
+    <div class="card" style="padding:14px 18px;border-color:var(--gold)"><p style="font-size:23px"><b class="k">لا تتركه يذهب وحده</b><br>إذا شعر بهبوط، ابقَ معه، وساعده يأخذ شيئًا سكريًا سريعًا، واطلب المساعدة.</p></div>
+    <div class="card" style="padding:14px 18px"><p style="font-size:23px"><b>شاركه حياته، ولا تسخر منه</b><br>يستطيع أن يلعب ويعمل ويسافر مثلك، ومعه وجبة خفيفة قريبة منه.</p></div>
+  </div>
+</div>
+<div class="sec fill">
+  <h2>السكري في <em>رمضان والحج والسفر</em></h2>
+  <div class="g3 fill" style="gap:12px">
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:170px"><img src="assets/img/ramadan.webp" alt=""></div><p style="font-size:27px"><b class="k">رمضان</b></p><ul class="chk" style="gap:6px"><li style="font-size:20px"><span>راجع الطبيب قبل رمضان لمعرفة إمكانية الصيام وضبط الجرعات</span></li><li style="font-size:20px"><span>أفطر فورًا إذا قلّ السكر عن ٧٠ أو زاد على ٣٠٠، أو شعرت بأعراض الهبوط</span></li><li style="font-size:20px"><span>افحص السكر قبل الإفطار وبعده بساعتين، وقبل السحور</span></li><li style="font-size:20px"><span>تناول الدواء بانتظام وحسب تعليمات الطبيب</span></li><li style="font-size:20px"><span>قلّل السكريات والدهون، وقسّم الإفطار إلى عدة وجبات</span></li></ul></div>
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:170px"><img src="assets/img/hajj.webp" alt=""></div><p style="font-size:27px"><b class="k">الحج</b></p><ul class="chk" style="gap:6px"><li style="font-size:20px"><span>البس حذاءً مريحًا، ولا تمشِ حافيًا، وافحص قدميك كل يوم</span></li><li style="font-size:20px"><span>اشرب الماء باستمرار</span></li><li style="font-size:20px"><span>خذ الدواء بانتظام في وقته</span></li><li style="font-size:20px"><span>احمل وجبة خفيفة وسكرًا للطوارئ</span></li></ul></div>
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><div class="pic" style="height:170px"><img src="assets/img/travel.webp" alt=""></div><p style="font-size:27px"><b class="k">السفر</b></p><ul class="chk" style="gap:6px"><li style="font-size:20px"><span>احمل بطاقة تعريف بالمرض</span></li><li style="font-size:20px"><span>ضع الإنسولين في حقيبة اليد مبرّدًا دون تجميد، لا مع الأمتعة</span></li><li style="font-size:20px"><span>افحص السكر بانتظام أثناء السفر</span></li><li style="font-size:20px"><span>احمل وجبات خفيفة وسكرًا للطوارئ</span></li></ul></div>
+  </div>
+  <h2>ماذا تضع في <em>حقيبتك</em>؟</h2>
+  <div class="g3" style="gap:10px">
+    <div class="card" style="padding:10px 14px;border-color:var(--green)"><p style="font-size:21px"><b style="color:#7FF0B9">✓ إنسولين في حافظة باردة</b><br>يُحفظ باردًا بعيدًا عن الشمس، ولا يُجمّد أبدًا.</p></div>
+    <div class="card" style="padding:10px 14px;border-color:var(--green)"><p style="font-size:21px"><b style="color:#7FF0B9">✓ جهاز القياس والشرائح</b><br>لقياس السكر بانتظام.</p></div>
+    <div class="card" style="padding:10px 14px;border-color:var(--green)"><p style="font-size:21px"><b style="color:#7FF0B9">✓ بطاقة تعريف بالمرض</b><br>تساعد المسعفين وقت الطوارئ.</p></div>
+    <div class="card" style="padding:10px 14px;border-color:var(--green)"><p style="font-size:21px"><b style="color:#7FF0B9">✓ عصير أو تمر للطوارئ</b><br>لعلاج هبوط السكر بسرعة.</p></div>
+    <div class="card" style="padding:10px 14px;border-color:var(--red)"><p style="font-size:21px"><b style="color:#FF8A95">✗ علبة حلويات كبيرة</b><br>ترفع السكر. يكفي سكر بسيط للطوارئ.</p></div>
+    <div class="card" style="padding:10px 14px;border-color:var(--red)"><p style="font-size:21px"><b style="color:#FF8A95">✗ حذاء جديد ضيّق</b><br>يجرح القدم. اختر حذاءً مريحًا ومجرّبًا.</p></div>
+  </div>
+</div>
+
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section><section class="slide" data-title="صح أو خطأ والختام"><header class="hd"><img class="brand" src="assets/logos/sukkarna-white.svg" alt="سكّرنا وعي"><div class="lg"><img src="assets/logos/uqu-med-white.png" alt="كلية الطب بجامعة أم القرى"><i></i><img src="assets/logos/club-white.png" alt="النادي الطلابي الطبي"><i></i><img src="assets/logos/surgery-white.png" alt="فريق الجراحة"><i></i><img src="assets/logos/derham-white.png" alt="جمعية درهم وقاية"></div></header><div class="bd">
+<div><h1>صح أم <em>خطأ</em>؟</h1><p class="lead">المس البطاقة لتعرف الجواب.</p></div>
+<div class="g2" style="gap:12px">
+  <div class="myth"><div class="in"><div class="f front"><span class="num">١</span><p>«السكري سببه أكل السكر فقط»</p></div><div class="f b"><span class="badge">خرافة ✗</span><p>السكر وحده لا يسبب المرض مباشرة. الإفراط في السعرات وزيادة الوزن يرفعان خطر النوع الثاني.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٢</span><p>«مريض السكري ممنوع من أي حلويات»</p></div><div class="f b"><span class="badge">خرافة ✗</span><p>يمكنه تناول كميات محدودة ضمن نظام متوازن، بإشراف الطبيب أو أخصائي التغذية.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٣</span><p>«النوع الثاني قد يبدأ دون أي أعراض»</p></div><div class="f b y"><span class="badge">حقيقة ✓</span><p>قد يتطور ببطء لسنوات دون أعراض واضحة، ولهذا يُعد الفحص الدوري مهمًا.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٤</span><p>«الإنسولين يسبب الإدمان»</p></div><div class="f b"><span class="badge">خرافة ✗</span><p>الإنسولين هرمون طبيعي يحتاجه الجسم ليعيش، ولا يسبب أي إدمان.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٥</span><p>«استخدام الإنسولين يعني أن الحالة خطيرة»</p></div><div class="f b"><span class="badge">خرافة ✗</span><p>الإنسولين علاج أساسي في بعض الحالات، وليس دليلًا على تدهور المرض.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٦</span><p>«الأعشاب والخلطات علاج للسكري»</p></div><div class="f b"><span class="badge">خرافة ✗</span><p>لا يوجد دليل على ذلك، وقد تضر. لا تترك دواءك واستشر طبيبك.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٧</span><p>«الرياضة تساعد في ضبط السكر»</p></div><div class="f b y"><span class="badge">حقيقة ✓</span><p>الرياضة المنتظمة تحسّن ضبط السكر وصحة القلب، مع قياس السكر قبل النشاط وبعده.</p></div></div></div>
+  <div class="myth"><div class="in"><div class="f front"><span class="num">٨</span><p>«السكري مرض بسيط بلا مضاعفات»</p></div><div class="f b"><span class="badge">خرافة ✗</span><p>إذا لم يُضبط قد يسبب مشاكل في القلب والكلى والعينين والأعصاب.</p></div></div></div>
+</div>
+<div class="card quiz" style="border-color:var(--gold)">
+  <div class="hint" style="color:var(--gold)">السؤال الأخير: أنهيت الأركان الثلاثة</div>
+  <div class="qq">مريض السكري، كم مرة يفحص قدميه؟</div>
+  <div class="ops h"><button class="op">إذا تألمت فقط</button><button class="op">مرة في الشهر</button><button class="op" data-ok>كل يوم</button></div>
+  <div class="ans"><b>صح.</b> كل يوم، لأن القدم المتأثرة قد لا تشعر بالجرح. اكتشافه مبكرًا يحمي من البتر.</div>
+</div>
+<div class="row fill" style="align-items:stretch">
+  <div class="pic" style="flex:.8"><img src="assets/img/family.webp" alt=""></div>
+  <div class="card" style="flex:1.2;display:flex;flex-direction:column;gap:10px;justify-content:center">
+    <p style="font-size:40px;font-weight:900;line-height:1.2">شكرًا لك. <em style="font-style:normal;color:var(--pink)">صحتك تبدأ بخطوة</em></p>
+    <p>افحص سكرك، وتحرّك كل يوم، وشارك ما تعلّمته مع أهلك.</p>
+    <p class="mini" style="font-size:16px">المصادر: الدليل التوعوي الوطني لداء السكري (المجلس الصحي السعودي) · معايير الرعاية ٢٠٢٦ (ADA) · أطلس السكري ٢٠٢٥ (IDF) · توصيات حقن الإنسولين (FITTER Forward 2025) · وزارة الصحة السعودية · منظمة الصحة العالمية (WHO) · مراكز السيطرة على الأمراض (CDC) · الفريق الدولي للقدم السكري (IWGDF) · برنامج الوقاية من السكري (DPP). الصور الحقيقية من ويكيميديا كومنز برخص مفتوحة.</p>
+  </div>
+</div>
+</div><footer class="ft"><div class="nav"><button class="nx" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pv" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="where"><span>الركن 3 · نعيش معه بأمان</span><span class="dots"></span></div></footer></section></div>
+<script>(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const stage = $('#stage'), slides = $$('.slide');
+  let cur = 0;
+  function fit() { const k = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+  fit(); addEventListener('resize', fit);
+  // footer dots
+  $$('.ft .dots').forEach(d => d.innerHTML = slides.map(() => '<i></i>').join(''));
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    $$('.slide.on .ft .dots i').forEach((d, k) => d.classList.toggle('on', k === cur));
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function reset(s) { s.querySelectorAll('.quiz').forEach(q => { q.classList.remove('done'); q.querySelectorAll('.op').forEach(o => o.classList.remove('ok', 'no')); }); s.querySelectorAll('.myth').forEach(m => m.classList.remove('flip')); }
+  const next = () => { if (cur === slides.length - 1) { slides.forEach(reset); show(0); } else show(cur + 1); };
+  const prev = () => show(cur - 1);
+  $$('.ft .nx').forEach(b => b.addEventListener('click', next));
+  $$('.ft .pv').forEach(b => b.addEventListener('click', prev));
+  addEventListener('keydown', e => {
+    if (['ArrowLeft', 'Space', 'PageDown', 'Enter', 'ArrowDown'].includes(e.code)) { e.preventDefault(); next(); }
+    else if (['ArrowRight', 'PageUp', 'ArrowUp', 'Backspace'].includes(e.code)) { e.preventDefault(); prev(); }
+    else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+    else if (e.code === 'Home') show(0);
+  });
+  // swipe
+  let sx = null;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 80) dx < 0 ? next() : prev(); sx = null; });
+  // tap questions: every option answers; data-ok marks the right one (a quiz with data-all="1" accepts any option)
+  $$('.quiz').forEach(q => q.querySelectorAll('.op').forEach(o => o.addEventListener('click', () => {
+    if (q.classList.contains('done')) return;
+    q.classList.add('done');
+    q.querySelectorAll('.op').forEach(x => { if (x.dataset.ok != null || q.dataset.all) x.classList.add('ok'); });
+    if (o.dataset.ok == null && !q.dataset.all) o.classList.add('no');
+  })));
+  $$('.myth').forEach(m => m.addEventListener('click', () => m.classList.toggle('flip')));
+  const h = parseInt(location.hash.slice(1)); show(h > 0 ? h - 1 : 0);
+})();
+</script></body></html>

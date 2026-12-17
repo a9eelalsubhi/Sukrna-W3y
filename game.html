@@ -203,7 +203,7 @@ main{grid-area:mid;position:relative;display:flex;flex-direction:column;align-it
     <div class="scr" id="sQ">
       <div class="qtop"><span class="chip" id="qChip"></span><span class="chip x2" id="qX2" hidden>النقاط ×2</span><span class="dots" id="qDots"></span><div class="timer" id="tm"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="tmFg" cx="50" cy="50" r="45"/></svg><b id="tmN"></b></div></div>
       <div class="qbody" id="qBody">
-        <figure class="media"><img id="qImg" alt=""><figcaption id="qCr"></figcaption></figure>
+        <figure class="media" id="qFig"></figure>
         <div class="qside">
           <div class="q" id="qText"></div>
           <div class="case" id="qCase"><b id="qCaseN"></b><ol id="qCaseD"></ol></div>
@@ -383,7 +383,7 @@ function readQ() {
   $('#qChip').textContent = CATEGORIES.find(c => c.k === q.g).n; $('#qChip').className = 'chip';
   $('#qX2').hidden = false; $('#qX2').textContent = AR(q.v) + ' نقطة';
   $('#qText').textContent = q.q; $('#qWhy').classList.remove('on');
-  $('#qBody').classList.toggle('img', !!q.img); $('#qImg').src = q.img || ''; $('#qCr').textContent = q.cr || '';
+  $('#qBody').classList.toggle('img', !!q.img); $('#qFig').innerHTML = q.img ? `<img src="${q.img}" alt=""><figcaption>${q.cr || ''}</figcaption>` : '';
   $('#qCase').classList.toggle('on', !!q.k);
   if (q.k) { $('#qCaseN').textContent = q.k.n; $('#qCaseD').innerHTML = q.k.d.map((d, i) => `<li><i>${AR(i + 1)}</i>${d}</li>`).join(''); } $('#qMsg').textContent = 'اقرأ السؤال...'; $('#qMsg').className = 'msg';
   const o = $('#qOpts'); o.className = 'opts off'; o.style.removeProperty('--pc');

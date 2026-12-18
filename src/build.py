@@ -51,10 +51,10 @@ PART_NAMES = {3: "النوع الأول", 4: "النوع الثاني", 5: "سك
 GROUP_TITLES = {0: "البداية", 3: "أنواع السكري", 8: "اكتشف العلامات", 10: "السكر التراكمي", 12: "السكر والوقاية", 14: "أدوات السكري والحقن",
                 16: "الهبوط والارتفاع", 18: "حياة يومية آمنة", 19: "أثر السكر في الجسم", 21: "القدم السكرية", 32: "الختام"}
 SCREENS = {
-    # shortened 17 Dec: dropped slides that repeat another one (6 comparison, 34 who-may-have, 19 vessel, 22 foot risk) and the end-of-corner quizzes (27, 29, 32)
-    1: ([26, 33, 1, 2, 3, 7], [[3, 4, 5]]),
-    2: ([28, 8, 10, 12, 14], [[8, 9], [10, 11], [12, 13], [14, 15]]),
-    3: ([30, 35, 16, 18, 20, 21, 24, 25], [[16, 17], [18, 23], [21, 31]]),
+    # full decks again (18 Dec): every slide, every question and the end-of-corner quizzes
+    1: ([26, 33, 1, 2, 3, 7, 27], [[3, 4, 5, 6]]),
+    2: ([28, 34, 8, 10, 12, 14, 29], [[8, 9], [10, 11], [12, 13], [14, 15]]),
+    3: ([30, 35, 16, 18, 19, 21, 24, 32], [[16, 17], [18, 23], [19, 20], [21, 31, 22], [32, 25]]),
 }
 for n, (seq, groups) in SCREENS.items():
     cfg = (f"window.VERT=true;window.VMAX=1.7;window.SLIDE_SEQ={seq};window.SLIDE_GROUPS={groups};window.NOBAR=[0,32];"
